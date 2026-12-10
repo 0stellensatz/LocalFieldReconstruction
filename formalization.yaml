@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "EtaSurjectivity"
+  description: "Statements of questions on filtered automorphisms of the maximal m-step solvable quotients of the absolute Galois group of a local field."
+  authors: ["Hyeon Seung-Hyeon"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Filtered automorphisms of the solvable quotients of the absolute Galois group of a local field"
+    authors: ["Hyeon Seung-Hyeon"]
+    type: "original-proof"
+    relationship: "other"
+    note: "Open questions posed by the author; the formalization states them."
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11S20", "11S15"]
+
+status:
+  scope: "Draft: the targets are stated in Challenge.lean; none is proved yet."
+  sorry_count: 8
+  sorry_in_definitions: 0
+  axioms: []
+  main_results: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-5"]
+      framework: "Claude Code"
+      tool_setup: "lean-lsp-mcp"
+      prompting_notes: "Statements drafted by an agent from questions posed by the author."
+
+review:
+  status: unchecked

@@ -1,0 +1,27 @@
+name = "EtaSurjectivity"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["EtaSurjectivity"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+weak.linter.style.header = false # not a Mathlib contribution, so no copyright header
+maxSynthPendingDepth = 3
+
+# Mathlib and Tau Ceti move together, at one Tau Ceti release tag and the Mathlib release it pins.
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "EtaSurjectivity"
+# every module on its own, so that `Challenge.lean`, which the root never imports, is built too
+globs = ["EtaSurjectivity.*"]
