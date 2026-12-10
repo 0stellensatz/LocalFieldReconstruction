@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "ELFReconstruction"
+  description: "Statements of reconstruction questions for equicharacteristic local fields from the filtered maximal m-step solvable quotients of their absolute Galois groups."
+  authors: ["Hyeon Seung-Hyeon"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "The m-step solvable anabelian geometry of mixed-characteristic local fields"
+    authors: ["Hyeon Seung-Hyeon"]
+    id: "J. Lond. Math. Soc. (2) 112 (2025), no. 6"
+    type: "article"
+    location: "Thms. 1.4 and 1.5"
+    relationship: "background"
+    note: "The targets are the equal-characteristic counterparts of these theorems."
+    author_endorsement: "participated"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11S20", "11S15"]
+
+status:
+  scope: "Draft: the targets are stated in Challenge.lean; none is proved yet."
+  sorry_count: 6
+  sorry_in_definitions: 0
+  axioms: []
+  main_results: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-5"]
+      framework: "Claude Code"
+      tool_setup: "lean-lsp-mcp"
+      prompting_notes: "Statements drafted by an agent from questions posed by the author."
+
+review:
+  status: unchecked
