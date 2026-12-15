@@ -8,6 +8,20 @@ and so how far the map `η^{m}` from field isomorphisms to filtered outer isomor
 
 **Status: draft.** The targets are stated; none is proved yet.
 
+## Scope
+
+The repository is meant to hold, for the map `η^{m} : Aut (K) → Out_filt (G_K^{m})`:
+
+- Theorems:
+  - `η²` is not surjective.
+  - `η³` is not surjective when `p ≠ 2`, in equal and in mixed characteristic.
+  - `η^{m}` is surjective for every `m ≥ 4` when `K` is a finite extension of `ℚ_p` with `p` odd.
+- Conjectures:
+  - `η³` is not surjective when `p = 2`.
+  - `η^{m}` is surjective for every `m ≥ 4` when `K` has positive characteristic.
+
+Of these, only the non-surjectivity of `η³` for `p ≠ 2` is stated so far (*The targets*).
+
 ## Layout
 
 - `EtaSurjectivity/Challenge.lean`: every target, stated over Mathlib and Tau Ceti alone, each
