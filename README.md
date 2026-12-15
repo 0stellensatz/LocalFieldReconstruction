@@ -20,15 +20,17 @@ The repository is meant to hold, for the map `η^{m} : Aut (K) → Out_filt (G_K
   - `η³` is not surjective when `p = 2`.
   - `η^{m}` is surjective for every `m ≥ 4` when `K` has positive characteristic.
 
-Of these, only the non-surjectivity of `η³` for `p ≠ 2` is stated so far (*The targets*).
+Of these, the non-surjectivity of `η²` in equal characteristic and that of `η³` for `p ≠ 2` are
+stated so far (*The targets*).
 
 ## Layout
 
 - `EtaSurjectivity/Challenge.lean`: every target, stated over Mathlib and Tau Ceti alone, each
   `sorry`, without documentation. This is the file to read against the literature.
 - `EtaSurjectivity/Main.lean`: the targets, documented, to be proved.
-- `EtaSurjectivity/Basic.lean`: `G_K^{m}`, its ramification filtration, and filtered, inner, and
-  level-preserving automorphisms.
+- `EtaSurjectivity/Basic.lean`: `G_K^{m}`, its ramification filtration, filtered isomorphisms,
+  inner and level-preserving automorphisms, geometric classes, and the two halves of the
+  bijectivity of `η^{m}`.
 - `EtaSurjectivity/Shifts.lean`: an arithmetic lemma used in the analysis of filtered classes,
   proved.
 
@@ -36,6 +38,9 @@ Of these, only the non-surjectivity of `η³` for `p ≠ 2` is stated so far (*T
 
 Each target states the answer to one part of a question.
 
+- `EtaSurjectivity.MetabelianEqualChar`, for equicharacteristic local fields `K∘`, `K∙`:
+  `not_forall_etaSurjective_and_etaInjective_two`: `η² : Isom (K∘, K∙) →
+  Out_filt (G_{K∘}^{2}, G_{K∙}^{2})` is not bijective for all `K∘`, `K∙`.
 - `EtaSurjectivity.FilteredWitnessEqualChar`, for `K = 𝔽_q((t))` with `p` odd:
   - (a) `exists_isFiltered_not_isInner_inducesIdentityAt_one`: `G_K^{3}` carries a
     filtration-preserving automorphism that is not inner and induces the identity on `G_K^{ab}`.

@@ -3,6 +3,40 @@ import TauCeti.NumberTheory.LocalField.Herbrand.AbsoluteFiltration
 import EtaSurjectivity.Basic
 
 /-!
+# Metabelian geometricity in equal characteristic
+
+For equicharacteristic local fields `K∘`, `K∙`, `η² : Isom (K∘, K∙) → Out_filt (G_{K∘}^{2},
+G_{K∙}^{2})` is not bijective in general.
+
+## Main statements
+
+* `not_forall_etaSurjective_and_etaInjective_two`: `η²` is not bijective for all pairs of
+  equicharacteristic local fields.
+
+## Implementation notes
+
+* An equicharacteristic local field is a field `K` with `[ValuativeRel K] [TopologicalSpace K]
+  [IsNonarchimedeanLocalField K]` and `ringChar K ≠ 0`. The fields range over `Type`: every local
+  field is isomorphic to one there, and every notion here is carried across a field isomorphism.
+* The statement is the negation of the bijectivity of `η²` for all pairs `K∘`, `K∙`, as the
+  question was posed; what fails is the surjectivity.
+-/
+
+namespace EtaSurjectivity.MetabelianEqualChar
+
+open EtaSurjectivity
+
+/-- `η²` is not bijective for all equicharacteristic local fields `K∘`, `K∙`. -/
+theorem not_forall_etaSurjective_and_etaInjective_two :
+    ¬ ∀ (K₀ K₁ : Type) [Field K₀] [ValuativeRel K₀] [TopologicalSpace K₀]
+      [IsNonarchimedeanLocalField K₀] [Field K₁] [ValuativeRel K₁] [TopologicalSpace K₁]
+      [IsNonarchimedeanLocalField K₁], ringChar K₀ ≠ 0 → ringChar K₁ ≠ 0 →
+        EtaSurjective K₀ K₁ 2 ∧ EtaInjective K₀ K₁ 2 :=
+  sorry
+
+end EtaSurjectivity.MetabelianEqualChar
+
+/-!
 # A filtered witness on `G_K^{3}` in equal characteristic
 
 For every equicharacteristic local field `K` with `p` odd, `ker ρ^{filt}_{3, r} ≠ 1` for `r = 1`
