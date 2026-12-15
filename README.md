@@ -17,7 +17,9 @@ complete discrete valuation fields `E`, `E'` with finite residue fields of chara
 every continuous isomorphism `Γ_E (p) ≃ Γ_{E'} (p)` of the Galois groups of their maximal
 `p`-extensions that respects the upper ramification filtrations comes from a field isomorphism
 (V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck conjecture*, J. Théor.
-Nombres Bordeaux **22** (2010), no. 1). It is not stated yet; the targets so far are those below.
+Nombres Bordeaux **22** (2010), no. 1); and the corresponding statement for the absolute Galois
+groups `Γ_E ≃ Γ_{E'}` and the separable closures, which, Abrashkin remarks without proof, follows
+easily from it [Abrashkin 2010, p.2]. Neither is stated yet; the targets so far are those below.
 
 ## Layout
 
