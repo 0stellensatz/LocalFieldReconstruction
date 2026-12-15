@@ -20,7 +20,7 @@ classification:
 
 status:
   scope: "Draft: the targets are stated in Challenge.lean; none is proved yet."
-  sorry_count: 8
+  sorry_count: 5
   sorry_in_definitions: 0
   axioms: []
   main_results: []

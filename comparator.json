@@ -1,0 +1,6 @@
+{
+    "challenge_module": "EtaSurjectivity.Challenge",
+    "solution_module": "EtaSurjectivity.Main",
+    "theorem_names": [],
+    "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
