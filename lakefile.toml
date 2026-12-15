@@ -1,7 +1,7 @@
-name = "EtaSurjectivity"
+name = "LocalFieldReconstruction"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["EtaSurjectivity"]
+defaultTargets = ["LocalFieldReconstruction"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -22,6 +22,6 @@ git = "https://github.com/TauCetiProject/TauCeti"
 rev = "v4.36.0"
 
 [[lean_lib]]
-name = "EtaSurjectivity"
+name = "LocalFieldReconstruction"
 # every module on its own, so that `Challenge.lean`, which the root never imports, is built too
-globs = ["EtaSurjectivity.*"]
+globs = ["LocalFieldReconstruction.*"]

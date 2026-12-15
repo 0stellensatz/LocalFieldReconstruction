@@ -1,7 +1,7 @@
 import Mathlib
 import TauCeti.NumberTheory.LocalField.Herbrand.AbsoluteFiltration
 
-namespace EtaSurjectivity
+namespace LocalFieldReconstruction
 
 noncomputable abbrev closedDerived (K : Type*) [Field K] (m : ℕ) :
     Subgroup (Field.absoluteGaloisGroup K) :=
@@ -75,11 +75,24 @@ def EtaInjective (K₀ K₁ : Type*) [Field K₀] [TopologicalSpace K₀] [Field
           QuotientGroup.mk (conjugate f' θ' hθ' σ)) →
         f = f'
 
-end EtaSurjectivity
+noncomputable abbrev solvableField (K : Type*) [Field K] (m : ℕ) :
+    IntermediateField K (AlgebraicClosure K) :=
+  IntermediateField.fixedField (closedDerived K m) ⊓ separableClosure K (AlgebraicClosure K)
 
-namespace EtaSurjectivity.MetabelianEqualChar
+def Realizes {K₀ K₁ : Type*} [Field K₀] [Field K₁] {n r : ℕ}
+    (α : SolvableQuotient K₀ n ≃ₜ* SolvableQuotient K₁ n)
+    (θ : solvableField K₀ r ≃+* solvableField K₁ r) : Prop :=
+  (∃ f : K₀ ≃+* K₁, ∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a)) ∧
+    ∀ (σ : Field.absoluteGaloisGroup K₀) (τ : Field.absoluteGaloisGroup K₁),
+      α (QuotientGroup.mk σ) = QuotientGroup.mk τ →
+        ∀ x y : solvableField K₀ r,
+          galoisAut σ x = y → galoisAut τ (θ x) = θ y
 
-open EtaSurjectivity
+end LocalFieldReconstruction
+
+namespace LocalFieldReconstruction.MetabelianEqualChar
+
+open LocalFieldReconstruction
 
 theorem not_forall_etaSurjective_and_etaInjective_two :
     ¬ ∀ (K₀ K₁ : Type) [Field K₀] [ValuativeRel K₀] [TopologicalSpace K₀]
@@ -88,11 +101,11 @@ theorem not_forall_etaSurjective_and_etaInjective_two :
         EtaSurjective K₀ K₁ 2 ∧ EtaInjective K₀ K₁ 2 :=
   sorry
 
-end EtaSurjectivity.MetabelianEqualChar
+end LocalFieldReconstruction.MetabelianEqualChar
 
-namespace EtaSurjectivity.FilteredWitnessEqualChar
+namespace LocalFieldReconstruction.FilteredWitnessEqualChar
 
-open EtaSurjectivity
+open LocalFieldReconstruction
 
 theorem exists_isFiltered_not_isInner_inducesIdentityAt_one (K : Type) [Field K]
     [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
@@ -108,11 +121,11 @@ theorem exists_isFiltered_not_isInner_inducesIdentityAt_two (K : Type) [Field K]
       IsFiltered α ∧ ¬ IsInner α ∧ InducesIdentityAt α 2 :=
   sorry
 
-end EtaSurjectivity.FilteredWitnessEqualChar
+end LocalFieldReconstruction.FilteredWitnessEqualChar
 
-namespace EtaSurjectivity.FilteredWitnessMixedChar
+namespace LocalFieldReconstruction.FilteredWitnessMixedChar
 
-open EtaSurjectivity
+open LocalFieldReconstruction
 
 theorem exists_isFiltered_not_isInner_inducesIdentityAt_one (K : Type) [Field K]
     [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
@@ -130,4 +143,38 @@ theorem exists_isFiltered_not_isInner_inducesIdentityAt_two (K : Type) [Field K]
       IsFiltered α ∧ ¬ IsInner α ∧ InducesIdentityAt α 2 :=
   sorry
 
-end EtaSurjectivity.FilteredWitnessMixedChar
+end LocalFieldReconstruction.FilteredWitnessMixedChar
+
+namespace LocalFieldReconstruction.MetabelianLossOfTwoLevels
+
+open LocalFieldReconstruction
+
+theorem exists_realizes_of_isFiltered (m : ℕ) (K₀ K₁ : Type) [Field K₀] [ValuativeRel K₀]
+    [TopologicalSpace K₀] [IsNonarchimedeanLocalField K₀] [Field K₁] [ValuativeRel K₁]
+    [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁] (h₀ : ringChar K₀ ≠ 0)
+    (h₁ : ringChar K₁ ≠ 0)
+    (α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3)) (hα : IsFiltered α) :
+    ∃ θ : solvableField K₀ (m + 1) ≃+* solvableField K₁ (m + 1), Realizes α θ :=
+  sorry
+
+theorem eq_of_realizes_of_realizes (m : ℕ) (hm : 1 ≤ m) (K₀ K₁ : Type) [Field K₀] [ValuativeRel K₀]
+    [TopologicalSpace K₀] [IsNonarchimedeanLocalField K₀] [Field K₁] [ValuativeRel K₁]
+    [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁] (h₀ : ringChar K₀ ≠ 0)
+    (h₁ : ringChar K₁ ≠ 0)
+    (α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3)) (hα : IsFiltered α)
+    {θ θ' : solvableField K₀ (m + 1) ≃+* solvableField K₁ (m + 1)} (hθ : Realizes α θ)
+    (hθ' : Realizes α θ') :
+    θ = θ' :=
+  sorry
+
+theorem apply_algebraMap_eq_of_realizes_of_realizes (K₀ K₁ : Type) [Field K₀] [ValuativeRel K₀]
+    [TopologicalSpace K₀] [IsNonarchimedeanLocalField K₀] [Field K₁] [ValuativeRel K₁]
+    [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁] (h₀ : ringChar K₀ ≠ 0)
+    (h₁ : ringChar K₁ ≠ 0)
+    (α : SolvableQuotient K₀ 3 ≃ₜ* SolvableQuotient K₁ 3) (hα : IsFiltered α)
+    {θ θ' : solvableField K₀ 1 ≃+* solvableField K₁ 1} (hθ : Realizes α θ)
+    (hθ' : Realizes α θ') (a : K₀) :
+    θ (algebraMap K₀ _ a) = θ' (algebraMap K₀ _ a) :=
+  sorry
+
+end LocalFieldReconstruction.MetabelianLossOfTwoLevels

@@ -2,8 +2,8 @@
 version: "v0.4"
 
 project:
-  name: "EtaSurjectivity"
-  description: "Statements of questions on filtered automorphisms of the maximal m-step solvable quotients of the absolute Galois group of a local field."
+  name: "LocalFieldReconstruction"
+  description: "Statements on the anabelian reconstruction of local fields from their absolute Galois groups and the filtered maximal m-step solvable quotients of these groups."
   authors: ["Hyeon Seung-Hyeon"]
   license: "Apache-2.0"
 
@@ -12,7 +12,15 @@ sources:
     authors: ["Hyeon Seung-Hyeon"]
     type: "original-proof"
     relationship: "other"
-    note: "Open questions posed by the author; the formalization states them."
+    note: "Questions posed by the author; the formalization states them."
+  - title: "The m-step solvable anabelian geometry of mixed-characteristic local fields"
+    authors: ["Hyeon Seung-Hyeon"]
+    id: "J. Lond. Math. Soc. (2) 112 (2025), no. 6"
+    type: "article"
+    location: "Thm. 1.5"
+    relationship: "background"
+    note: "The reconstruction targets are the equal-characteristic counterpart of this theorem."
+    author_endorsement: "participated"
 
 classification:
   arxiv: ["math.NT"]
@@ -20,7 +28,7 @@ classification:
 
 status:
   scope: "Draft: the targets are stated in Challenge.lean; none is proved yet."
-  sorry_count: 5
+  sorry_count: 8
   sorry_in_definitions: 0
   axioms: []
   main_results: []

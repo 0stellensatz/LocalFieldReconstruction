@@ -9,7 +9,7 @@ It is the arithmetic step in the symbol of a filtered class of `G_K^{3}` over `G
 equal characteristic.
 -/
 
-namespace EtaSurjectivity
+namespace LocalFieldReconstruction
 
 /-- The denominator `(p : ℚ) ^ f - 1` is positive and has `p`-adic valuation zero. -/
 private lemma shifts_aux_den (p : ℕ) [Fact p.Prime] (f : ℕ) (hf : 0 < f) :
@@ -285,4 +285,4 @@ theorem shifts_connect (p : ℕ) [Fact p.Prime] (hp : p ≠ 2) (f : ℕ) (hf : 0
     rw [e]
     exact (hR K _ v' hv').symm
 
-end EtaSurjectivity
+end LocalFieldReconstruction

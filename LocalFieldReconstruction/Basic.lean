@@ -4,10 +4,11 @@ import TauCeti.NumberTheory.LocalField.Herbrand.AbsoluteFiltration
 /-!
 # Solvable quotients of the absolute Galois group of a local field, and their isomorphisms
 
-The maximal `m`-step solvable quotient `G_K^{m} = G_K / G_K^{[m]}` of the absolute Galois group of
-a nonarchimedean local field `K`, with the image `G_K^{m} (v)` of the upper ramification
-filtration, the isomorphisms between two of them that preserve it, and the map `η^{m}` from field
-isomorphisms to their classes.
+The objects the statements of this repository are made over: the maximal `m`-step solvable
+quotient `G_K^{m} = G_K / G_K^{[m]}` of the absolute Galois group of a nonarchimedean local field
+`K`, with the image `G_K^{m} (v)` of the upper ramification filtration; the isomorphisms between two
+of them that preserve it; the map `η^{m}` from field isomorphisms to their classes; and what it
+means for a field isomorphism to realize a group isomorphism.
 
 ## Main definitions
 
@@ -24,15 +25,35 @@ isomorphisms to their classes.
   algebraic closures extending a field isomorphism `f`, and the statement that `α` is one of these,
   read in `G^{m}`, for a continuous `f`; that is, that the class of `α` is geometric.
 * `EtaSurjective K₀ K₁ m` and `EtaInjective K₀ K₁ m`: the two halves of the bijectivity of `η^{m}`.
+* `solvableField K m` and `Realizes α θ`: the field `K^{m}` of the elements of `K^{sep}` fixed by
+  `G_K^{[m]}`, and the statement that an isomorphism `θ : K∘^{r} ≃+* K∙^{r}` maps `K∘` onto `K∙`
+  and induces the isomorphism of `G^{r}` that `α` induces.
 
 ## Implementation notes
 
+* A nonarchimedean local field is a field `K` with `[ValuativeRel K] [TopologicalSpace K]
+  [IsNonarchimedeanLocalField K]`: equicharacteristic when `ringChar K ≠ 0`, mixed characteristic
+  when `ringChar K = 0`. Mathlib's class says that the topology is the valuation's and is locally
+  compact and not discrete, which for a field is being complete for a discrete valuation with
+  finite residue field. The fields of the statements range over `Type`: every local field is
+  isomorphic to one there, and every notion here is carried across a field isomorphism.
+* `G_K` is `Field.absoluteGaloisGroup K`, the automorphisms of `AlgebraicClosure K` over `K` with
+  the Krull topology, not `Gal (K^sep / K)`. Restriction to the separable closure is an isomorphism
+  of topological groups, since a purely inseparable extension has no automorphism over its base,
+  and every finite Galois subextension, through which the filtration is read, lies in `K^sep`.
+* `closedDerived K m` is the closure of `Subgroup.derivedSeries G_K m`. It is the question's
+  closed derived series `G^{[m + 1]} = closure [G^{[m]}, G^{[m]}]`: by induction on `m`, since the
+  commutator of two elements of a closure is a limit of commutators, so lies in the closure of the
+  commutator subgroup.
+* The filtration is `TauCeti.localAbsoluteUpperRamificationGroup K v`, in Serre's normalization,
+  indexed by `v ∈ [-1, ∞)` with `G_K (0)` the inertia group: `σ ∈ G_K (v)` exactly when the
+  restriction of `σ` to every finite Galois subextension `M` lies in `Gal (M / K)^{v}`
+  ([Serre 1979, Chap. IV, §3][Serre1979]). The statements ask for `v ≥ 0`, as the question does.
+* A continuous group isomorphism of the profinite groups `G^{m}` is a `ContinuousMulEquiv`: a
+  continuous bijection between compact Hausdorff spaces has a continuous inverse.
 * `InducesIdentityAt` does not form the induced automorphism: a continuous automorphism of
   `G_K^{n}` preserves each closed derived subgroup, and the induced map is the identity exactly
   when `σ` and `τ` have the same image whenever `α` maps the image of `σ` to that of `τ`.
-* `G_K` is `Field.absoluteGaloisGroup K`, the automorphisms of `AlgebraicClosure K` over `K` with
-  the Krull topology, not `Gal (K^sep / K)`. Restriction to the separable closure is an isomorphism
-  of topological groups, since a purely inseparable extension has no automorphism over its base.
 * `Out_filt` and `η^{m}` are not formed as quotients. The class `η^{m} (f)` consists exactly of the
   isomorphisms `σ ↦ θ σ θ⁻¹` of `G^{m}` for the isomorphisms `θ` of algebraic closures extending
   `f`: two extensions differ by an element of `G_{K∙}`, which acts on `G_{K∙}^{m}` as an inner
@@ -41,9 +62,26 @@ isomorphisms to their classes.
   question's extensions to `K^{m}` give the same class. Hence the class of `α` is geometric
   exactly when `IsGeometric α` holds, and `η^{m} (f) = η^{m} (f')` exactly when some extensions of
   `f` and `f'` give the same isomorphism of `G^{m}`, which is how `EtaInjective` reads it.
+* `K^{m}` is taken inside `K^{sep} = separableClosure K (AlgebraicClosure K)`, as the question
+  takes it, and not as the whole fixed field of `G_K^{[m]}` in `AlgebraicClosure K`. Every
+  automorphism over `K` fixes every purely inseparable element (`x^{p^n} ∈ K` forces
+  `σ (x)^{p^n} = x^{p^n}`), so in characteristic `p` that fixed field is the perfect closure of
+  `K^{m}`; `solvableField K 0` would be the perfect closure of `K`, not `K`.
+* `Realizes` does not form the induced `α_{m + 1}`. The equation `α_{m + 1} (σ) = θ σ θ⁻¹` is asked
+  of every `σ ∈ G_{K∘}` and every `τ ∈ G_{K∙}` whose images in `G^{m + 3}` correspond under `α`,
+  since the image of `τ` in `G^{m + 1}` is then `α_{m + 1}` of that of `σ`, and it is read on
+  `K^{m + 1}`, where both act: `τ (θ x) = θ (σ x)`.
+* `θ (K∘) = K∙` is the existence of a field isomorphism `f : K₀ ≃+* K₁` with
+  `θ ∘ algebraMap = algebraMap ∘ f`, so `θ` maps `K∘` onto `K∙`; the question does not ask `f` to be
+  continuous, and neither does `Realizes`.
+
+## References
+
+* [Serre1979] J.-P. Serre, *Local Fields*, translated by M. J. Greenberg, Graduate Texts in
+  Mathematics **67**, Springer, New York (1979).
 -/
 
-namespace EtaSurjectivity
+namespace LocalFieldReconstruction
 
 /-- The closed `m`th derived subgroup `G_K^{[m]}` of the absolute Galois group `G_K`: the closure
 of its `m`th derived subgroup. -/
@@ -140,4 +178,23 @@ def EtaInjective (K₀ K₁ : Type*) [Field K₀] [TopologicalSpace K₀] [Field
           QuotientGroup.mk (conjugate f' θ' hθ' σ)) →
         f = f'
 
-end EtaSurjectivity
+/-- The field `K^{m}`: the elements of the separable closure `K^{sep}` of `K` in
+`AlgebraicClosure K` fixed by `G_K^{[m]}`, so that `G_K^{m} = Gal (K^{m} / K)`. -/
+noncomputable abbrev solvableField (K : Type*) [Field K] (m : ℕ) :
+    IntermediateField K (AlgebraicClosure K) :=
+  IntermediateField.fixedField (closedDerived K m) ⊓ separableClosure K (AlgebraicClosure K)
+
+/-- An isomorphism `θ : K∘^{r} ≃+* K∙^{r}` realizes `α : G_{K∘}^{n} ≃ₜ* G_{K∙}^{n}` at level `r`:
+`θ (K∘) = K∙`, and `α_{r} (σ) = θ σ θ⁻¹` for every `σ`, where `α_{r}` is the isomorphism `α`
+induces on `G^{r}`, read on `K^{r}`: `τ (θ x) = θ (σ x)` whenever `α` maps the image of `σ` to that
+of `τ`. -/
+def Realizes {K₀ K₁ : Type*} [Field K₀] [Field K₁] {n r : ℕ}
+    (α : SolvableQuotient K₀ n ≃ₜ* SolvableQuotient K₁ n)
+    (θ : solvableField K₀ r ≃+* solvableField K₁ r) : Prop :=
+  (∃ f : K₀ ≃+* K₁, ∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a)) ∧
+    ∀ (σ : Field.absoluteGaloisGroup K₀) (τ : Field.absoluteGaloisGroup K₁),
+      α (QuotientGroup.mk σ) = QuotientGroup.mk τ →
+        ∀ x y : solvableField K₀ r,
+          galoisAut σ x = y → galoisAut τ (θ x) = θ y
+
+end LocalFieldReconstruction
