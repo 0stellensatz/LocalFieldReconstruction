@@ -25,17 +25,13 @@ Nombres Bordeaux **22** (2010), no. 1). It is not stated yet; the targets so far
   `sorry`, without documentation. This is the file to read against the literature.
 - `ELFReconstruction/Main.lean`: the targets, documented, to be proved.
 - `ELFReconstruction/Basic.lean`: `G_K^{m}`, its ramification filtration, filtered isomorphisms,
-  geometric classes, the fields `K^{m}`, and what it means for a field isomorphism to realize a
-  group isomorphism.
+  the fields `K^{m}`, and what it means for a field isomorphism to realize a group isomorphism.
 
 ## The targets
 
 Each target states the answer to one part of a question.
 
 - `ELFReconstruction.MetabelianLossOfTwoLevels`, for equicharacteristic local fields `K∘`, `K∙`:
-  - (a) `not_forall_etaSurjective_and_etaInjective_two`: `η² : Isom (K∘, K∙) →
-    Out_filt (G_{K∘}^{2}, G_{K∙}^{2})` is not bijective for all `K∘`, `K∙` (cf. Hyeon 2025,
-    Thm. 1.4).
   - (b) `exists_realizes_of_isFiltered`: for every `m ≥ 0`, every filtered isomorphism
     `G_{K∘}^{m + 3} ≃ G_{K∙}^{m + 3}`, read at level `m + 1`, is realized by a field isomorphism
     `K∘^{m + 1} ≃ K∙^{m + 1}` mapping `K∘` onto `K∙` (cf. Hyeon 2025, Thm. 1.5).

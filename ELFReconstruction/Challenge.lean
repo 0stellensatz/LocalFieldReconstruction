@@ -32,40 +32,6 @@ def galoisAut {K : Type*} [Field K] (σ : Field.absoluteGaloisGroup K) :
     AlgebraicClosure K ≃ₐ[K] AlgebraicClosure K :=
   σ
 
-noncomputable def conjugate {K₀ K₁ : Type*} [Field K₀] [Field K₁] (f : K₀ ≃+* K₁)
-    (θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁)
-    (hθ : ∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a))
-    (σ : Field.absoluteGaloisGroup K₀) : Field.absoluteGaloisGroup K₁ :=
-  AlgEquiv.ofRingEquiv (f := (θ.symm.trans (galoisAut σ).toRingEquiv).trans θ) fun b => by
-    have h := hθ (f.symm b)
-    rw [RingEquiv.apply_symm_apply] at h
-    simp only [RingEquiv.trans_apply, AlgEquiv.coe_toRingEquiv]
-    rw [← h, RingEquiv.symm_apply_apply, AlgEquiv.commutes]
-
-def IsGeometric {K₀ K₁ : Type*} [Field K₀] [TopologicalSpace K₀] [Field K₁]
-    [TopologicalSpace K₁] {m : ℕ} (α : SolvableQuotient K₀ m ≃ₜ* SolvableQuotient K₁ m) :
-    Prop :=
-  ∃ f : K₀ ≃+* K₁, Continuous f ∧ ∃ θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁,
-    ∃ hθ : ∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a),
-      ∀ σ : Field.absoluteGaloisGroup K₀,
-        α (QuotientGroup.mk σ) = QuotientGroup.mk (conjugate f θ hθ σ)
-
-def EtaSurjective (K₀ K₁ : Type*) [Field K₀] [ValuativeRel K₀] [TopologicalSpace K₀]
-    [IsNonarchimedeanLocalField K₀] [Field K₁] [ValuativeRel K₁] [TopologicalSpace K₁]
-    [IsNonarchimedeanLocalField K₁] (m : ℕ) : Prop :=
-  ∀ α : SolvableQuotient K₀ m ≃ₜ* SolvableQuotient K₁ m, IsFiltered α → IsGeometric α
-
-def EtaInjective (K₀ K₁ : Type*) [Field K₀] [TopologicalSpace K₀] [Field K₁]
-    [TopologicalSpace K₁] (m : ℕ) : Prop :=
-  ∀ f f' : K₀ ≃+* K₁, Continuous f → Continuous f' →
-    ∀ (θ θ' : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁)
-      (hθ : ∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a))
-      (hθ' : ∀ a : K₀, θ' (algebraMap K₀ _ a) = algebraMap K₁ _ (f' a)),
-      (∀ σ : Field.absoluteGaloisGroup K₀,
-        (QuotientGroup.mk (conjugate f θ hθ σ) : SolvableQuotient K₁ m) =
-          QuotientGroup.mk (conjugate f' θ' hθ' σ)) →
-        f = f'
-
 noncomputable abbrev solvableField (K : Type*) [Field K] (m : ℕ) :
     IntermediateField K (AlgebraicClosure K) :=
   IntermediateField.fixedField (closedDerived K m) ⊓ separableClosure K (AlgebraicClosure K)
@@ -84,13 +50,6 @@ end ELFReconstruction
 namespace ELFReconstruction.MetabelianLossOfTwoLevels
 
 open ELFReconstruction
-
-theorem not_forall_etaSurjective_and_etaInjective_two :
-    ¬ ∀ (K₀ K₁ : Type) [Field K₀] [ValuativeRel K₀] [TopologicalSpace K₀]
-      [IsNonarchimedeanLocalField K₀] [Field K₁] [ValuativeRel K₁] [TopologicalSpace K₁]
-      [IsNonarchimedeanLocalField K₁], ringChar K₀ ≠ 0 → ringChar K₁ ≠ 0 →
-        EtaSurjective K₀ K₁ 2 ∧ EtaInjective K₀ K₁ 2 :=
-  sorry
 
 theorem exists_realizes_of_isFiltered (m : ℕ) (K₀ K₁ : Type) [Field K₀] [ValuativeRel K₀]
     [TopologicalSpace K₀] [IsNonarchimedeanLocalField K₀] [Field K₁] [ValuativeRel K₁]

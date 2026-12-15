@@ -3,24 +3,21 @@ import TauCeti.NumberTheory.LocalField.Herbrand.AbsoluteFiltration
 import ELFReconstruction.Basic
 
 /-!
-# Metabelian geometricity and reconstruction with a loss of two levels
+# Reconstruction with a loss of two levels
 
-For equicharacteristic local fields `K∘`, `K∙`: (a) `η²` is not bijective in general; (b) every
-filtered isomorphism `G_{K∘}^{m + 3} ≃ₜ* G_{K∙}^{m + 3}` induces at level `m + 1` an isomorphism
-realized by a field isomorphism `K∘^{m + 1} ≃+* K∙^{m + 1}` mapping `K∘` onto `K∙`, unique for
-`m ≥ 1` and unique on `K∘` for `m = 0`. These are the equal-characteristic counterparts of
-[Hyeon 2025, Thms. 1.4 and 1.5][Hyeon2025].
+For equicharacteristic local fields `K∘`, `K∙`, every filtered isomorphism
+`G_{K∘}^{m + 3} ≃ₜ* G_{K∙}^{m + 3}` induces at level `m + 1` an isomorphism realized by a field
+isomorphism `K∘^{m + 1} ≃+* K∙^{m + 1}` mapping `K∘` onto `K∙`, unique for `m ≥ 1` and unique on
+`K∘` for `m = 0`: the equal-characteristic counterpart of [Hyeon 2025, Thm. 1.5][Hyeon2025].
 
 ## Main statements
 
-* `not_forall_etaSurjective_and_etaInjective_two`: part (a).
 * `exists_realizes_of_isFiltered`: part (b), the existence of the realizing isomorphism.
 * `eq_of_realizes_of_realizes`, `apply_algebraMap_eq_of_realizes_of_realizes`: part (b), its
   uniqueness, for `m ≥ 1` and on `K∘` for `m = 0`.
 
 ## Implementation notes
 
-* Part (a) is stated as the negation of the question, as posed for all pairs `K∘`, `K∙`.
 * The uniqueness clause of part (b) is split in two by the value of `m`; the case `m = 0` is stated
   at level `3`, that is, with `m + 3` and `m + 1` evaluated.
 
@@ -33,15 +30,6 @@ realized by a field isomorphism `K∘^{m + 1} ≃+* K∙^{m + 1}` mapping `K∘`
 namespace ELFReconstruction.MetabelianLossOfTwoLevels
 
 open ELFReconstruction
-
-/-- Part (a), answered no: `η²` is not bijective for all equicharacteristic local fields `K∘`,
-`K∙`. -/
-theorem not_forall_etaSurjective_and_etaInjective_two :
-    ¬ ∀ (K₀ K₁ : Type) [Field K₀] [ValuativeRel K₀] [TopologicalSpace K₀]
-      [IsNonarchimedeanLocalField K₀] [Field K₁] [ValuativeRel K₁] [TopologicalSpace K₁]
-      [IsNonarchimedeanLocalField K₁], ringChar K₀ ≠ 0 → ringChar K₁ ≠ 0 →
-        EtaSurjective K₀ K₁ 2 ∧ EtaInjective K₀ K₁ 2 :=
-  sorry
 
 /-- Part (b), first clause: `S (m + 3, m + 1)` holds for every `m ≥ 0`. Every filtered isomorphism
 `α : G_{K∘}^{m + 3} ≃ₜ* G_{K∙}^{m + 3}` has an isomorphism `θ : K∘^{m + 1} ≃+* K∙^{m + 1}` with
