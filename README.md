@@ -9,6 +9,16 @@ mixed-characteristic local fields*, J. Lond. Math. Soc. (2) **112** (2025), no. 
 
 **Status: draft.** The targets are stated; none is proved yet.
 
+## Scope
+
+The repository is meant to hold reconstruction results for local fields from their Galois groups
+with the ramification filtration, among them Abrashkin's theorem [Abrashkin 2010, Thm. A]: for
+complete discrete valuation fields `E`, `E'` with finite residue fields of characteristic `p`,
+every continuous isomorphism `Γ_E (p) ≃ Γ_{E'} (p)` of the Galois groups of their maximal
+`p`-extensions that respects the upper ramification filtrations comes from a field isomorphism
+(V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck conjecture*, J. Théor.
+Nombres Bordeaux **22** (2010), no. 1). It is not stated yet; the targets so far are those below.
+
 ## Layout
 
 - `ELFReconstruction/Challenge.lean`: every target, stated over Mathlib and Tau Ceti alone, each
