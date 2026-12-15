@@ -12,9 +12,9 @@ sources:
     authors: ["Hyeon Seung-Hyeon"]
     id: "J. Lond. Math. Soc. (2) 112 (2025), no. 6"
     type: "article"
-    location: "Thms. 1.4 and 1.5"
+    location: "Thm. 1.5"
     relationship: "background"
-    note: "The targets are the equal-characteristic counterparts of these theorems."
+    note: "The targets are the equal-characteristic counterpart of this theorem."
     author_endorsement: "participated"
 
 classification:
@@ -23,7 +23,7 @@ classification:
 
 status:
   scope: "Draft: the targets are stated in Challenge.lean; none is proved yet."
-  sorry_count: 6
+  sorry_count: 3
   sorry_in_definitions: 0
   axioms: []
   main_results: []
