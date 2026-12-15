@@ -1,0 +1,6 @@
+{
+    "challenge_module": "ELFReconstruction.Challenge",
+    "solution_module": "ELFReconstruction.Main",
+    "theorem_names": [],
+    "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
