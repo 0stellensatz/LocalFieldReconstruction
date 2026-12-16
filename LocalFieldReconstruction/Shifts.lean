@@ -229,18 +229,17 @@ private lemma shifts_aux_shift (p : ℕ) [Fact p.Prime] {X : Type*} (lam : ℚ �
       rw [← c2, c3, c1]
 
 /-- The arithmetic of the shifts in the symbol of a filtered class of `SolvableQuotient K 3` over
-`SolvableQuotient K 2`: let `p` be an odd prime, `0 < f`, and `lam` a function on the rationals with
+`SolvableQuotient K 2`: let `p` be a prime, `0 < f`, and `lam` a function on the rationals with
 `lam (v + p ^ padicValRat p v / (p ^ f - 1)) = lam v` for every `0 < v`. Then `lam v' = lam v` for
 all positive `v`, `v'` whose difference is `m / ((p ^ f - 1) * p ^ k)` for an integer `m` and a
 natural number `k`. -/
-theorem shifts_connect (p : ℕ) [Fact p.Prime] (hp : p ≠ 2) (f : ℕ) (hf : 0 < f) {X : Type*}
+theorem shifts_connect (p : ℕ) [Fact p.Prime] (f : ℕ) (hf : 0 < f) {X : Type*}
     (lam : ℚ → X)
     (h : ∀ v : ℚ, 0 < v →
       lam (v + (p : ℚ) ^ (padicValRat p v) / ((p : ℚ) ^ f - 1)) = lam v) :
     ∀ v v' : ℚ, 0 < v → 0 < v' →
       (∃ (m : ℤ) (k : ℕ), v' - v = (m : ℚ) / (((p : ℚ) ^ f - 1) * (p : ℚ) ^ k)) →
       lam v' = lam v := by
-  -- the proof does not use the hypothesis `hp` that `p` is odd
   obtain ⟨hdpos, hvd⟩ := shifts_aux_den p f hf
   have hp0 : (0 : ℚ) < p := by exact_mod_cast (Fact.out : p.Prime).pos
   have hp0' : (p : ℚ) ≠ 0 := hp0.ne'
