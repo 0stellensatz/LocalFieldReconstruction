@@ -17,10 +17,23 @@ sources:
     authors: ["Hyeon Seung-Hyeon"]
     id: "J. Lond. Math. Soc. (2) 112 (2025), no. 6"
     type: "article"
-    location: "Thm. 1.5"
-    relationship: "background"
-    note: "The reconstruction targets are the equal-characteristic counterpart of this theorem."
+    location: "Thms. 1.4, 1.5"
+    relationship: "formalizes"
+    note: "Both theorems are stated; the reconstruction targets in equal characteristic are the counterpart of Thm. 1.5."
     author_endorsement: "participated"
+  - title: "A version of the Grothendieck conjecture for p-adic local fields"
+    authors: ["Shinichi Mochizuki"]
+    id: "Internat. J. Math. 8 (1997), no. 4, 499–506"
+    type: "article"
+    location: "Thm. 4.2"
+    relationship: "formalizes"
+  - title: "Modified proof of a local analogue of the Grothendieck conjecture"
+    authors: ["Victor A. Abrashkin"]
+    id: "J. Théor. Nombres Bordeaux 22 (2010), no. 1, 1–50"
+    type: "article"
+    location: "Thm. A; p.2"
+    relationship: "formalizes"
+    note: "Thm. A for the maximal p-extensions, and the remark on p.2 extending it to the absolute Galois groups."
 
 classification:
   arxiv: ["math.NT"]
@@ -28,7 +41,7 @@ classification:
 
 status:
   scope: "Draft: the targets are stated in Challenge.lean; none is proved yet."
-  sorry_count: 8
+  sorry_count: 20
   sorry_in_definitions: 0
   axioms: []
   main_results: []

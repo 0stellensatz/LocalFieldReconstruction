@@ -101,8 +101,8 @@ Each target states a published result, or the answer to one part of a question.
     open in [Hyeon 2025, p.5].
   - `not_etaSurjective_three`: η³ is not surjective, for every `K` of odd residue characteristic.
   - `etaSurjective_of_four_le_of_ringChar_eq_zero`, `etaSurjective_of_four_le_of_ringChar_ne_zero`:
-    ηᵐ is surjective for every `m ≥ 4`, for `K` finite over `ℚ_[p]` and for `K` of characteristic
-    `p`, `p` odd; and `etaSurjective_of_four_le`, the two together, proved from them.
+    ηᵐ is surjective for every `m ≥ 4`, for `K` finite over `ℚ_[p]` and, as conjectured, for `K` of
+    characteristic `p`, `p` odd; and `etaSurjective_of_four_le`, the two together, proved from them.
 - `LocalFieldReconstruction.FilteredWitnessEqualChar`, for an equicharacteristic local field `K`
   with `p` odd:
   - (a) `exists_isFiltered_not_isInner_inducesIdentityAt_one`: `SolvableQuotient K 3` carries a
@@ -117,8 +117,8 @@ Each target states a published result, or the answer to one part of a question.
   - (b) `exists_realizes_of_isFiltered_of_ringChar_ne_zero`: for every `m`, every filtered
     isomorphism `SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3)`, read at level
     `m + 1`, is realized by a field isomorphism
-    `solvableField K₀ (m + 1) ≃+* solvableField K₁ (m + 1)` mapping `K₀` onto `K₁` (cf. Hyeon 2025,
-    Thm. 1.5).
+    `solvableField K₀ (m + 1) ≃+* solvableField K₁ (m + 1)` mapping `K₀` onto `K₁`
+    (cf. [Hyeon 2025, Thm. 1.5]).
   - (b′) `eq_of_realizes_of_realizes_of_ringChar_ne_zero`,
     `apply_algebraMap_eq_of_realizes_of_realizes_of_ringChar_ne_zero`: that isomorphism is unique
     for `1 ≤ m`, and its restriction to `K₀` unique for `m = 0`.

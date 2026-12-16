@@ -127,7 +127,8 @@ there [Abrashkin 2010, p.2][Abrashkin2010].
 * The field isomorphism is asked to be continuous, as in the source: in positive characteristic a
   field isomorphism need not be.
 * Only the existence is stated, as the source states it; the uniqueness of `f` is not.
-* The theorem of the source for the maximal `p`-extensions, with their Galois groups, is not stated.
+* The theorem of the source for the maximal `p`-extensions, with their Galois groups, is stated in
+  `LocalFieldReconstruction.GaloisProP`, below.
 
 #### References
 
@@ -218,12 +219,12 @@ the maximal `p`-extensions mapping `K₀` onto `K₁` ([Abrashkin 2010, Thm. A][
   `ringChar K` is not restricted, as in the source.
 * The two cases restrict the characteristic of `K₀` alone, as the source's §6 and §7 do: each
   deduces that `K₁` has the same characteristic, from the isomorphism of the abelianizations.
-* The source asks for a continuous isomorphism `μ` of the maximal `p`-extensions with `μ(K₀) = K₁`.
-  That is stated as an isomorphism `θ : pExtension K₀ p ≃+* pExtension K₁ p` extending a continuous
-  `f : K₀ ≃+* K₁`: the valuation of `K₀` extends uniquely to the algebraic extension
+* The source asks for a continuous isomorphism of the maximal `p`-extensions mapping `K₀` onto
+  `K₁`. That is stated as an isomorphism `θ : pExtension K₀ p ≃+* pExtension K₁ p` extending a
+  continuous `f : K₀ ≃+* K₁`: the valuation of `K₀` extends uniquely to the algebraic extension
   `pExtension K₀ p`, so `θ` is continuous exactly when `f` is.
-* That `g` is the isomorphism `θ` induces, `g = μ_*` in the source, is stated as `Realizes` states
-  it, without forming the induced isomorphism (`LocalFieldReconstruction.Basic`).
+* That `g` is the isomorphism `θ` induces is stated as `Realizes` states it, without forming the
+  induced isomorphism (`LocalFieldReconstruction.Basic`).
 * Only the existence is stated, as the source states it.
 
 #### References
@@ -377,8 +378,9 @@ mapping `K₀` onto `K₁`, unique for `1 ≤ m` and unique on `K₀` for `m = 0
   their equal-characteristic counterparts, stated below, and are those with `ringChar K = 0` in
   place of `ringChar K ≠ 0`, told apart by the suffixes `_of_ringChar_eq_zero` and
   `_of_ringChar_ne_zero`; the conventions recorded there apply.
-* The source's `α_{m+1}(σ) = θ ∘ σ ∘ θ⁻¹` is stated through `Realizes`, without forming the induced
-  isomorphism `α_{m+1}` (`LocalFieldReconstruction.Basic`).
+* The source's identity between the isomorphism `α` induces at level `m + 1` and conjugation by `θ`
+  is stated through `Realizes`, without forming the induced isomorphism
+  (`LocalFieldReconstruction.Basic`).
 
 #### References
 
