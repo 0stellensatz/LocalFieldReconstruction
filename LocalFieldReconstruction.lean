@@ -8,3 +8,4 @@ import LocalFieldReconstruction.Main
 import LocalFieldReconstruction.ResidueCard
 import LocalFieldReconstruction.Rigidity
 import LocalFieldReconstruction.Shifts
+import LocalFieldReconstruction.Subextension
