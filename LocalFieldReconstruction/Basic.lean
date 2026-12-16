@@ -24,9 +24,9 @@ isomorphism; and the maximal pro-`p` quotient `ProPQuotient K p`, with its filtr
 * `IsInner α`: an automorphism of `SolvableQuotient K m` that is conjugation by an element.
 * `InducesIdentityAt α r`: the automorphism `α` of `SolvableQuotient K n` induces the identity on
   `SolvableQuotient K r`.
-* `conjugate f θ hθ σ` and `IsGeometric α`: the conjugate of `σ` by an isomorphism `θ` of algebraic
-  closures extending a field isomorphism `f`, and the statement that `α` is induced by these
-  conjugates for a continuous `f`; that is, that the class of `α` is geometric.
+* `conjugate hθ σ` and `IsGeometric α`: the conjugate of `σ` by an isomorphism `θ` of algebraic
+  closures extending a field isomorphism `f`, as `hθ` says, and the statement that `α` is induced by
+  these conjugates for some `f`; that is, that the class of `α` is geometric.
 * `EtaSurjective K₀ K₁ m` and `EtaInjective K₀ K₁ m`: the two halves of the bijectivity of ηᵐ.
 * `solvableField K m` and `Realizes α θ`: the field of the elements of
   `separableClosure K (AlgebraicClosure K)` fixed by `closedDerived K m`, and the statement that an
@@ -67,7 +67,7 @@ isomorphism; and the maximal pro-`p` quotient `ProPQuotient K p`, with its filtr
   `SolvableQuotient K n` preserves each closed derived subgroup, and the induced map is the identity
   exactly when `σ` and `τ` have the same image whenever `α` maps the image of `σ` to that of `τ`.
 * The filtered outer isomorphisms and ηᵐ are not formed as quotients. The class ηᵐ (f) consists
-  exactly of the isomorphisms of the quotients at level `m` induced by `conjugate f θ hθ`, for the
+  exactly of the isomorphisms of the quotients at level `m` induced by `conjugate hθ`, for the
   isomorphisms `θ` of algebraic closures extending `f`: two extensions differ by an element of
   `Field.absoluteGaloisGroup K₁`, which acts on `SolvableQuotient K₁ m` as an inner automorphism,
   and every inner automorphism arises so. An isomorphism `solvableField K₀ m ≃+* solvableField K₁ m`
@@ -87,8 +87,12 @@ isomorphism; and the maximal pro-`p` quotient `ProPQuotient K p`, with its filtr
   `r` is then the induced image of that of `σ`, and it is read on `solvableField K₀ r`, where both
   act: `galoisAut τ (θ x) = θ y` whenever `galoisAut σ x = y`.
 * That `θ` maps `K₀` onto `K₁` is stated as the existence of `f : K₀ ≃+* K₁` with
-  `θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a)` for every `a`; the question does not ask `f` to be
-  continuous, and neither does `Realizes`.
+  `θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a)` for every `a`.
+* No field isomorphism `f : K₀ ≃+* K₁` is asked to be continuous, though some of the sources ask
+  it: every one is. A field that is not separably closed is henselian for at most one rank-one
+  valuation up to equivalence, by F. K. Schmidt's theorem
+  ([Engler–Prestel 2005, Thm. 4.4.1][EnglerPrestel2005]), so `f` carries the valuation ring of `K₀`
+  onto that of `K₁`.
 * `proPKernel K p` is the intersection of the open normal subgroups `N` with `IsPGroup p` on the
   quotient by `N`, so that the quotient by it is the inverse limit of the finite `p`-group
   quotients, the Galois group of the maximal `p`-extension `pExtension K p`. Like
@@ -99,6 +103,8 @@ isomorphism; and the maximal pro-`p` quotient `ProPQuotient K p`, with its filtr
 
 ## References
 
+* [EnglerPrestel2005] A. J. Engler, A. Prestel, *Valued Fields*, Springer Monographs in
+  Mathematics, Springer, Berlin (2005).
 * [Serre1979] J.-P. Serre, *Local Fields*, translated by M. J. Greenberg, Graduate Texts in
   Mathematics **67**, Springer, New York (1979).
 -/
@@ -162,8 +168,8 @@ def galoisAut {K : Type*} [Field K] (σ : Field.absoluteGaloisGroup K) :
 /-- The conjugate of `σ` by an isomorphism `θ` of algebraic closures extending the field isomorphism
 `f`, as `hθ` says: the element of `Field.absoluteGaloisGroup K₁` that acts as `θ.symm`, then `σ`,
 then `θ`. -/
-noncomputable def conjugate {K₀ K₁ : Type*} [Field K₀] [Field K₁] (f : K₀ ≃+* K₁)
-    (θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁)
+noncomputable def conjugate {K₀ K₁ : Type*} [Field K₀] [Field K₁] {f : K₀ ≃+* K₁}
+    {θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁}
     (hθ : ∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a))
     (σ : Field.absoluteGaloisGroup K₀) : Field.absoluteGaloisGroup K₁ :=
   AlgEquiv.ofRingEquiv (f := (θ.symm.trans (galoisAut σ).toRingEquiv).trans θ) fun b => by
@@ -173,17 +179,16 @@ noncomputable def conjugate {K₀ K₁ : Type*} [Field K₀] [Field K₁] (f : K
     rw [← h, RingEquiv.symm_apply_apply, AlgEquiv.commutes]
 
 /-- The class of `α : SolvableQuotient K₀ m ≃ₜ* SolvableQuotient K₁ m` is geometric: `α` maps the
-image of each `σ` to that of `conjugate f θ hθ σ`, for an isomorphism `θ` of algebraic closures
-extending a continuous field isomorphism `f : K₀ ≃+* K₁`, so that its class is ηᵐ (f). -/
-def IsGeometric {K₀ K₁ : Type*} [Field K₀] [TopologicalSpace K₀] [Field K₁]
-    [TopologicalSpace K₁] {m : ℕ} (α : SolvableQuotient K₀ m ≃ₜ* SolvableQuotient K₁ m) :
-    Prop :=
-  ∃ f : K₀ ≃+* K₁, Continuous f ∧ ∃ θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁,
+image of each `σ` to that of `conjugate hθ σ`, for an isomorphism `θ` of algebraic closures
+extending a field isomorphism `f : K₀ ≃+* K₁`, so that its class is ηᵐ (f). -/
+def IsGeometric {K₀ K₁ : Type*} [Field K₀] [Field K₁] {m : ℕ}
+    (α : SolvableQuotient K₀ m ≃ₜ* SolvableQuotient K₁ m) : Prop :=
+  ∃ f : K₀ ≃+* K₁, ∃ θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁,
     ∃ hθ : ∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a),
       ∀ σ : Field.absoluteGaloisGroup K₀,
-        α (QuotientGroup.mk σ) = QuotientGroup.mk (conjugate f θ hθ σ)
+        α (QuotientGroup.mk σ) = QuotientGroup.mk (conjugate hθ σ)
 
-/-- ηᵐ, from continuous field isomorphisms `K₀ ≃+* K₁` to filtered isomorphisms
+/-- ηᵐ, from field isomorphisms `K₀ ≃+* K₁` to filtered isomorphisms
 `SolvableQuotient K₀ m ≃ₜ* SolvableQuotient K₁ m` modulo inner ones, is surjective: every filtered
 isomorphism has a geometric class. -/
 def EtaSurjective (K₀ K₁ : Type*) [Field K₀] [ValuativeRel K₀] [TopologicalSpace K₀]
@@ -191,17 +196,16 @@ def EtaSurjective (K₀ K₁ : Type*) [Field K₀] [ValuativeRel K₀] [Topologi
     [IsNonarchimedeanLocalField K₁] (m : ℕ) : Prop :=
   ∀ α : SolvableQuotient K₀ m ≃ₜ* SolvableQuotient K₁ m, IsFiltered α → IsGeometric α
 
-/-- ηᵐ is injective: continuous field isomorphisms `f f' : K₀ ≃+* K₁` with the same class, that is,
-with extensions `θ`, `θ'` inducing the same isomorphism of the quotients at level `m`, are equal. -/
-def EtaInjective (K₀ K₁ : Type*) [Field K₀] [TopologicalSpace K₀] [Field K₁]
-    [TopologicalSpace K₁] (m : ℕ) : Prop :=
-  ∀ f f' : K₀ ≃+* K₁, Continuous f → Continuous f' →
+/-- ηᵐ is injective: field isomorphisms `f f' : K₀ ≃+* K₁` with the same class, that is, with
+extensions `θ`, `θ'` inducing the same isomorphism of the quotients at level `m`, are equal. -/
+def EtaInjective (K₀ K₁ : Type*) [Field K₀] [Field K₁] (m : ℕ) : Prop :=
+  ∀ f f' : K₀ ≃+* K₁,
     ∀ (θ θ' : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁)
       (hθ : ∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a))
       (hθ' : ∀ a : K₀, θ' (algebraMap K₀ _ a) = algebraMap K₁ _ (f' a)),
       (∀ σ : Field.absoluteGaloisGroup K₀,
-        (QuotientGroup.mk (conjugate f θ hθ σ) : SolvableQuotient K₁ m) =
-          QuotientGroup.mk (conjugate f' θ' hθ' σ)) →
+        (QuotientGroup.mk (conjugate hθ σ) : SolvableQuotient K₁ m) =
+          QuotientGroup.mk (conjugate hθ' σ)) →
         f = f'
 
 /-- The field of the elements of the separable closure `separableClosure K (AlgebraicClosure K)`

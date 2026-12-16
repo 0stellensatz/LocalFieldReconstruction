@@ -41,8 +41,8 @@ def galoisAut {K : Type*} [Field K] (σ : Field.absoluteGaloisGroup K) :
     AlgebraicClosure K ≃ₐ[K] AlgebraicClosure K :=
   σ
 
-noncomputable def conjugate {K₀ K₁ : Type*} [Field K₀] [Field K₁] (f : K₀ ≃+* K₁)
-    (θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁)
+noncomputable def conjugate {K₀ K₁ : Type*} [Field K₀] [Field K₁] {f : K₀ ≃+* K₁}
+    {θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁}
     (hθ : ∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a))
     (σ : Field.absoluteGaloisGroup K₀) : Field.absoluteGaloisGroup K₁ :=
   AlgEquiv.ofRingEquiv (f := (θ.symm.trans (galoisAut σ).toRingEquiv).trans θ) fun b => by
@@ -51,28 +51,26 @@ noncomputable def conjugate {K₀ K₁ : Type*} [Field K₀] [Field K₁] (f : K
     simp only [RingEquiv.trans_apply, AlgEquiv.coe_toRingEquiv]
     rw [← h, RingEquiv.symm_apply_apply, AlgEquiv.commutes]
 
-def IsGeometric {K₀ K₁ : Type*} [Field K₀] [TopologicalSpace K₀] [Field K₁]
-    [TopologicalSpace K₁] {m : ℕ} (α : SolvableQuotient K₀ m ≃ₜ* SolvableQuotient K₁ m) :
-    Prop :=
-  ∃ f : K₀ ≃+* K₁, Continuous f ∧ ∃ θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁,
+def IsGeometric {K₀ K₁ : Type*} [Field K₀] [Field K₁] {m : ℕ}
+    (α : SolvableQuotient K₀ m ≃ₜ* SolvableQuotient K₁ m) : Prop :=
+  ∃ f : K₀ ≃+* K₁, ∃ θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁,
     ∃ hθ : ∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a),
       ∀ σ : Field.absoluteGaloisGroup K₀,
-        α (QuotientGroup.mk σ) = QuotientGroup.mk (conjugate f θ hθ σ)
+        α (QuotientGroup.mk σ) = QuotientGroup.mk (conjugate hθ σ)
 
 def EtaSurjective (K₀ K₁ : Type*) [Field K₀] [ValuativeRel K₀] [TopologicalSpace K₀]
     [IsNonarchimedeanLocalField K₀] [Field K₁] [ValuativeRel K₁] [TopologicalSpace K₁]
     [IsNonarchimedeanLocalField K₁] (m : ℕ) : Prop :=
   ∀ α : SolvableQuotient K₀ m ≃ₜ* SolvableQuotient K₁ m, IsFiltered α → IsGeometric α
 
-def EtaInjective (K₀ K₁ : Type*) [Field K₀] [TopologicalSpace K₀] [Field K₁]
-    [TopologicalSpace K₁] (m : ℕ) : Prop :=
-  ∀ f f' : K₀ ≃+* K₁, Continuous f → Continuous f' →
+def EtaInjective (K₀ K₁ : Type*) [Field K₀] [Field K₁] (m : ℕ) : Prop :=
+  ∀ f f' : K₀ ≃+* K₁,
     ∀ (θ θ' : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁)
       (hθ : ∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a))
       (hθ' : ∀ a : K₀, θ' (algebraMap K₀ _ a) = algebraMap K₁ _ (f' a)),
       (∀ σ : Field.absoluteGaloisGroup K₀,
-        (QuotientGroup.mk (conjugate f θ hθ σ) : SolvableQuotient K₁ m) =
-          QuotientGroup.mk (conjugate f' θ' hθ' σ)) →
+        (QuotientGroup.mk (conjugate hθ σ) : SolvableQuotient K₁ m) =
+          QuotientGroup.mk (conjugate hθ' σ)) →
         f = f'
 
 noncomputable abbrev solvableField (K : Type*) [Field K] (m : ℕ) :
@@ -120,24 +118,21 @@ variable (K₀ K₁ : Type)
     [Field K₁] [ValuativeRel K₁] [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁]
 
 theorem exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero (h₀ : ringChar K₀ = 0)
-    (h₁ : ringChar K₁ = 0)
-    (hp : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K₀))) =
-      ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K₁))))
     (α : Field.absoluteGaloisGroup K₀ ≃ₜ* Field.absoluteGaloisGroup K₁)
     (hα : ∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 < (v : ℝ) →
       (TauCeti.localAbsoluteUpperRamificationGroup K₀ v).map
           (α : Field.absoluteGaloisGroup K₀ →* Field.absoluteGaloisGroup K₁) =
         TauCeti.localAbsoluteUpperRamificationGroup K₁ v) :
-    ∃ f : K₀ ≃+* K₁, Continuous f ∧ ∃ θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁,
+    ∃ f : K₀ ≃+* K₁, ∃ θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁,
       ∃ hθ : ∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a),
-        ∀ σ, α σ = conjugate f θ hθ σ :=
+        ∀ σ, α σ = conjugate hθ σ :=
   sorry
 
-theorem eq_of_conjugate_eq_of_ringChar_eq_zero (h₀ : ringChar K₀ = 0) (h₁ : ringChar K₁ = 0)
+theorem eq_of_conjugate_eq
     {f f' : K₀ ≃+* K₁} {θ θ' : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁}
     (hθ : ∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a))
     (hθ' : ∀ a : K₀, θ' (algebraMap K₀ _ a) = algebraMap K₁ _ (f' a))
-    (h : ∀ σ, conjugate f θ hθ σ = conjugate f' θ' hθ' σ) :
+    (h : ∀ σ, conjugate hθ σ = conjugate hθ' σ) :
     f = f' :=
   sorry
 
@@ -152,28 +147,25 @@ variable (K₀ K₁ : Type)
     [Field K₁] [ValuativeRel K₁] [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁]
 
 theorem exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero (h₀ : ringChar K₀ ≠ 0)
-    (h₁ : ringChar K₁ = ringChar K₀)
     (α : Field.absoluteGaloisGroup K₀ ≃ₜ* Field.absoluteGaloisGroup K₁)
-    (hα : ∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 ≤ (v : ℝ) →
+    (hα : ∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 < (v : ℝ) →
       (TauCeti.localAbsoluteUpperRamificationGroup K₀ v).map
           (α : Field.absoluteGaloisGroup K₀ →* Field.absoluteGaloisGroup K₁) =
         TauCeti.localAbsoluteUpperRamificationGroup K₁ v) :
-    ∃ f : K₀ ≃+* K₁, Continuous f ∧ ∃ θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁,
+    ∃ f : K₀ ≃+* K₁, ∃ θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁,
       ∃ hθ : ∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a),
-        ∀ σ, α σ = conjugate f θ hθ σ :=
+        ∀ σ, α σ = conjugate hθ σ :=
   sorry
 
-theorem exists_ringEquiv_eq_conjugate (hchar : ringChar K₀ = ringChar K₁)
-    (hp : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K₀))) =
-      ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K₁))))
+theorem exists_ringEquiv_eq_conjugate
     (α : Field.absoluteGaloisGroup K₀ ≃ₜ* Field.absoluteGaloisGroup K₁)
-    (hα : ∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 ≤ (v : ℝ) →
+    (hα : ∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 < (v : ℝ) →
       (TauCeti.localAbsoluteUpperRamificationGroup K₀ v).map
           (α : Field.absoluteGaloisGroup K₀ →* Field.absoluteGaloisGroup K₁) =
         TauCeti.localAbsoluteUpperRamificationGroup K₁ v) :
-    ∃ f : K₀ ≃+* K₁, Continuous f ∧ ∃ θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁,
+    ∃ f : K₀ ≃+* K₁, ∃ θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁,
       ∃ hθ : ∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a),
-        ∀ σ, α σ = conjugate f θ hθ σ :=
+        ∀ σ, α σ = conjugate hθ σ :=
   sorry
 
 end LocalFieldReconstruction.Galois
@@ -188,12 +180,11 @@ variable (K₀ K₁ : Type)
 
 theorem exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero (p : ℕ) (hK : ringChar K₀ = 0)
     (h₀ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K₀))) = p)
-    (h₁ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K₁))) = p)
     (g : ProPQuotient K₀ p ≃ₜ* ProPQuotient K₁ p)
-    (hg : ∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 ≤ (v : ℝ) →
+    (hg : ∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 < (v : ℝ) →
       (proPFiltration K₀ p v).map (g : ProPQuotient K₀ p →* ProPQuotient K₁ p) =
         proPFiltration K₁ p v) :
-    ∃ f : K₀ ≃+* K₁, Continuous f ∧ ∃ θ : pExtension K₀ p ≃+* pExtension K₁ p,
+    ∃ f : K₀ ≃+* K₁, ∃ θ : pExtension K₀ p ≃+* pExtension K₁ p,
       (∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a)) ∧
         ∀ (σ : Field.absoluteGaloisGroup K₀) (τ : Field.absoluteGaloisGroup K₁),
           g (QuotientGroup.mk σ) = QuotientGroup.mk τ →
@@ -202,12 +193,11 @@ theorem exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero (p : ℕ) (hK : ringCh
 
 theorem exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero (p : ℕ) (hK : ringChar K₀ ≠ 0)
     (h₀ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K₀))) = p)
-    (h₁ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K₁))) = p)
     (g : ProPQuotient K₀ p ≃ₜ* ProPQuotient K₁ p)
-    (hg : ∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 ≤ (v : ℝ) →
+    (hg : ∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 < (v : ℝ) →
       (proPFiltration K₀ p v).map (g : ProPQuotient K₀ p →* ProPQuotient K₁ p) =
         proPFiltration K₁ p v) :
-    ∃ f : K₀ ≃+* K₁, Continuous f ∧ ∃ θ : pExtension K₀ p ≃+* pExtension K₁ p,
+    ∃ f : K₀ ≃+* K₁, ∃ θ : pExtension K₀ p ≃+* pExtension K₁ p,
       (∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a)) ∧
         ∀ (σ : Field.absoluteGaloisGroup K₀) (τ : Field.absoluteGaloisGroup K₁),
           g (QuotientGroup.mk σ) = QuotientGroup.mk τ →
@@ -216,12 +206,11 @@ theorem exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero (p : ℕ) (hK : ringCh
 
 theorem exists_ringEquiv_eq_conjugate (p : ℕ)
     (h₀ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K₀))) = p)
-    (h₁ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K₁))) = p)
     (g : ProPQuotient K₀ p ≃ₜ* ProPQuotient K₁ p)
-    (hg : ∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 ≤ (v : ℝ) →
+    (hg : ∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 < (v : ℝ) →
       (proPFiltration K₀ p v).map (g : ProPQuotient K₀ p →* ProPQuotient K₁ p) =
         proPFiltration K₁ p v) :
-    ∃ f : K₀ ≃+* K₁, Continuous f ∧ ∃ θ : pExtension K₀ p ≃+* pExtension K₁ p,
+    ∃ f : K₀ ≃+* K₁, ∃ θ : pExtension K₀ p ≃+* pExtension K₁ p,
       (∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a)) ∧
         ∀ (σ : Field.absoluteGaloisGroup K₀) (τ : Field.absoluteGaloisGroup K₁),
           g (QuotientGroup.mk σ) = QuotientGroup.mk τ →
@@ -238,7 +227,7 @@ variable (K₀ K₁ : Type)
     [Field K₀] [ValuativeRel K₀] [TopologicalSpace K₀] [IsNonarchimedeanLocalField K₀]
     [Field K₁] [ValuativeRel K₁] [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁]
 
-theorem nonempty_ringEquiv_of_isFiltered (h₀ : ringChar K₀ = 0) (h₁ : ringChar K₁ = 0)
+theorem nonempty_ringEquiv_of_isFiltered (h₀ : ringChar K₀ = 0)
     (α : SolvableQuotient K₀ 2 ≃ₜ* SolvableQuotient K₁ 2) (hα : IsFiltered α) :
     Nonempty (K₀ ≃+* K₁) :=
   sorry
@@ -254,20 +243,20 @@ variable (K₀ K₁ : Type)
     [Field K₁] [ValuativeRel K₁] [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁]
 
 theorem exists_realizes_of_isFiltered_of_ringChar_eq_zero (m : ℕ) (h₀ : ringChar K₀ = 0)
-    (h₁ : ringChar K₁ = 0) (α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3))
+    (α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3))
     (hα : IsFiltered α) :
     ∃ θ : solvableField K₀ (m + 1) ≃+* solvableField K₁ (m + 1), Realizes α θ :=
   sorry
 
 theorem eq_of_realizes_of_realizes_of_ringChar_eq_zero (m : ℕ) (hm : 1 ≤ m) (h₀ : ringChar K₀ = 0)
-    (h₁ : ringChar K₁ = 0) (α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3))
+    (α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3))
     (hα : IsFiltered α) {θ θ' : solvableField K₀ (m + 1) ≃+* solvableField K₁ (m + 1)}
     (hθ : Realizes α θ) (hθ' : Realizes α θ') :
     θ = θ' :=
   sorry
 
 theorem apply_algebraMap_eq_of_realizes_of_realizes_of_ringChar_eq_zero (h₀ : ringChar K₀ = 0)
-    (h₁ : ringChar K₁ = 0) (α : SolvableQuotient K₀ 3 ≃ₜ* SolvableQuotient K₁ 3) (hα : IsFiltered α)
+    (α : SolvableQuotient K₀ 3 ≃ₜ* SolvableQuotient K₁ 3) (hα : IsFiltered α)
     {θ θ' : solvableField K₀ 1 ≃+* solvableField K₁ 1} (hθ : Realizes α θ) (hθ' : Realizes α θ')
     (a : K₀) :
     θ (algebraMap K₀ _ a) = θ' (algebraMap K₀ _ a) :=
@@ -355,38 +344,38 @@ variable (K₀ K₁ : Type)
     [Field K₁] [ValuativeRel K₁] [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁]
 
 theorem exists_realizes_of_isFiltered_of_ringChar_ne_zero (m : ℕ) (h₀ : ringChar K₀ ≠ 0)
-    (h₁ : ringChar K₁ ≠ 0) (α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3))
+    (α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3))
     (hα : IsFiltered α) :
     ∃ θ : solvableField K₀ (m + 1) ≃+* solvableField K₁ (m + 1), Realizes α θ :=
   sorry
 
 theorem eq_of_realizes_of_realizes_of_ringChar_ne_zero (m : ℕ) (hm : 1 ≤ m) (h₀ : ringChar K₀ ≠ 0)
-    (h₁ : ringChar K₁ ≠ 0) (α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3))
+    (α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3))
     (hα : IsFiltered α) {θ θ' : solvableField K₀ (m + 1) ≃+* solvableField K₁ (m + 1)}
     (hθ : Realizes α θ) (hθ' : Realizes α θ') :
     θ = θ' :=
   sorry
 
 theorem apply_algebraMap_eq_of_realizes_of_realizes_of_ringChar_ne_zero (h₀ : ringChar K₀ ≠ 0)
-    (h₁ : ringChar K₁ ≠ 0) (α : SolvableQuotient K₀ 3 ≃ₜ* SolvableQuotient K₁ 3) (hα : IsFiltered α)
+    (α : SolvableQuotient K₀ 3 ≃ₜ* SolvableQuotient K₁ 3) (hα : IsFiltered α)
     {θ θ' : solvableField K₀ 1 ≃+* solvableField K₁ 1} (hθ : Realizes α θ) (hθ' : Realizes α θ')
     (a : K₀) :
     θ (algebraMap K₀ _ a) = θ' (algebraMap K₀ _ a) :=
   sorry
 
-theorem exists_realizes_of_isFiltered (m : ℕ) (h : ringChar K₀ = 0 ↔ ringChar K₁ = 0)
+theorem exists_realizes_of_isFiltered (m : ℕ)
     (α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3)) (hα : IsFiltered α) :
     ∃ θ : solvableField K₀ (m + 1) ≃+* solvableField K₁ (m + 1), Realizes α θ :=
   sorry
 
-theorem eq_of_realizes_of_realizes (m : ℕ) (hm : 1 ≤ m) (h : ringChar K₀ = 0 ↔ ringChar K₁ = 0)
+theorem eq_of_realizes_of_realizes (m : ℕ) (hm : 1 ≤ m)
     (α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3)) (hα : IsFiltered α)
     {θ θ' : solvableField K₀ (m + 1) ≃+* solvableField K₁ (m + 1)} (hθ : Realizes α θ)
     (hθ' : Realizes α θ') :
     θ = θ' :=
   sorry
 
-theorem apply_algebraMap_eq_of_realizes_of_realizes (h : ringChar K₀ = 0 ↔ ringChar K₁ = 0)
+theorem apply_algebraMap_eq_of_realizes_of_realizes
     (α : SolvableQuotient K₀ 3 ≃ₜ* SolvableQuotient K₁ 3) (hα : IsFiltered α)
     {θ θ' : solvableField K₀ 1 ≃+* solvableField K₁ 1} (hθ : Realizes α θ) (hθ' : Realizes α θ')
     (a : K₀) :

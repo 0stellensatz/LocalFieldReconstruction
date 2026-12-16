@@ -22,10 +22,14 @@ The targets of the repository, documented, to be proved, in three parts:
   J. Math. **11** (2000), no. 2, 133–175.
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
+* [Hoshi2021] Y. Hoshi, *Introduction to mono-anabelian geometry*, Publ. Math. Besançon Algèbre
+  Théorie Nr. (2021), 5–44.
 * [Hyeon2025] S.-H. Hyeon, *The m-step solvable anabelian geometry of mixed-characteristic local
   fields*, J. Lond. Math. Soc. (2) **112** (2025), no. 6.
 * [Mochizuki1997] S. Mochizuki, *A version of the Grothendieck conjecture for p-adic local fields*,
   Internat. J. Math. **8** (1997), no. 4, 499–506.
+* [NeukirchEtAl2008] J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+  Grundlehren der Mathematischen Wissenschaften **323**, Springer, Berlin (2008).
 -/
 
 /-! ## Reconstruction from the absolute Galois group -/
@@ -43,8 +47,8 @@ upper ramification groups of positive index is a bijection
 Main statements:
 
 * `exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero`: the surjectivity, every filtered isomorphism
-  being induced by a continuous field isomorphism.
-* `eq_of_conjugate_eq_of_ringChar_eq_zero`: the injectivity.
+  being induced by a field isomorphism.
+* `eq_of_conjugate_eq`: the injectivity, for any two local fields.
 
 The namespace `LocalFieldReconstruction.Galois` is shared with the equal-characteristic statement,
 below, and with `exists_ringEquiv_eq_conjugate`, the two cases together.
@@ -52,13 +56,22 @@ below, and with `exists_ringEquiv_eq_conjugate`, the two cases together.
 Implementation notes:
 
 * A finite extension of ℚ_p is a field `K` with `[ValuativeRel K]`, `[TopologicalSpace K]` and
-  `[IsNonarchimedeanLocalField K]`, and `ringChar K = 0`. That `K₀` and `K₁` lie over the same ℚ_p,
-  as the source has it, is the equality of the characteristics of the residue fields
-  `IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))`; the injectivity needs
-  no such hypothesis, since an isomorphism `K₀ ≃+* K₁` exists in it.
-* The isomorphisms of the source are the ℚ_p-algebra isomorphisms, which are all field isomorphisms,
-  every one of them continuous. The surjectivity asks the field isomorphism to be continuous; the
-  injectivity does not.
+  `[IsNonarchimedeanLocalField K]`, and `ringChar K = 0`. Only `K₀` is asked to be one: that `K₁` is
+  one too, over the same ℚ_p, as the source has it, is not assumed, since the absolute Galois group
+  determines the characteristic and the residue characteristic p of a local field `K`. The
+  abelianization of its maximal pro-ℓ quotient has ℤ_ℓ-rank 1 for every prime ℓ ≠ p, and for ℓ = p
+  has ℤ_p-rank [K : ℚ_p] + 1 in characteristic zero and is not finitely generated in characteristic
+  p ([Neukirch–Schmidt–Wingberg 2008, (7.5.9)–(7.5.11)][NeukirchEtAl2008];
+  [Mochizuki 1997, §1][Mochizuki1997]).
+* The injectivity asks nothing of `K₀` or `K₁`. It follows from the slimness of the absolute Galois
+  group, which follows in turn from the injectivity and the Galois-equivariance of the reciprocity
+  map ([Hoshi 2021, Lem. 1.8, Prop. 2.1][Hoshi2021]). The source states these for mixed
+  characteristic, but the argument holds in every characteristic: an automorphism of the algebraic
+  closure that commutes with `Field.absoluteGaloisGroup K₀` stabilizes every finite Galois
+  extension `L` of `K₀`, and acts trivially on `Lˣ` through the reciprocity map of `L`, so on `L`.
+* The isomorphisms of the source are the ℚ_p-algebra isomorphisms, which are all the field
+  isomorphisms: every field isomorphism fixes ℚ and is continuous
+  (`LocalFieldReconstruction.Basic`), so fixes ℚ_p.
 * The filtration is asked to be respected at the indices `v` with `0 < (v : ℝ)`, as the source asks,
   not at `0` also: the inertia group is not required to be preserved, which the source recovers from
   the group alone [Mochizuki 1997, Cor. 1.3][Mochizuki1997].
@@ -76,31 +89,28 @@ variable (K₀ K₁ : Type)
     [Field K₁] [ValuativeRel K₁] [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁]
 
 /-- Every isomorphism `α : Field.absoluteGaloisGroup K₀ ≃ₜ* Field.absoluteGaloisGroup K₁` respecting
-the upper ramification groups of positive index, between finite extensions `K₀`, `K₁` of ℚ_p, is
-conjugation by an isomorphism `θ` of algebraic closures extending a continuous field isomorphism
-`f : K₀ ≃+* K₁` ([Mochizuki 1997, Thm. 4.2][Mochizuki1997]). -/
+the upper ramification groups of positive index, from a mixed-characteristic local field `K₀` to a
+local field `K₁`, is conjugation by an isomorphism `θ` of algebraic closures extending a field
+isomorphism `f : K₀ ≃+* K₁` ([Mochizuki 1997, Thm. 4.2][Mochizuki1997]). -/
 theorem exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero (h₀ : ringChar K₀ = 0)
-    (h₁ : ringChar K₁ = 0)
-    (hp : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K₀))) =
-      ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K₁))))
     (α : Field.absoluteGaloisGroup K₀ ≃ₜ* Field.absoluteGaloisGroup K₁)
     (hα : ∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 < (v : ℝ) →
       (TauCeti.localAbsoluteUpperRamificationGroup K₀ v).map
           (α : Field.absoluteGaloisGroup K₀ →* Field.absoluteGaloisGroup K₁) =
         TauCeti.localAbsoluteUpperRamificationGroup K₁ v) :
-    ∃ f : K₀ ≃+* K₁, Continuous f ∧ ∃ θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁,
+    ∃ f : K₀ ≃+* K₁, ∃ θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁,
       ∃ hθ : ∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a),
-        ∀ σ, α σ = conjugate f θ hθ σ :=
+        ∀ σ, α σ = conjugate hθ σ :=
   sorry
 
-/-- Field isomorphisms `f f' : K₀ ≃+* K₁` between finite extensions of ℚ_p, with extensions `θ`,
-`θ'` to the algebraic closures by which they induce the same isomorphism of absolute Galois groups,
-are equal ([Mochizuki 1997, Thm. 4.2][Mochizuki1997]). -/
-theorem eq_of_conjugate_eq_of_ringChar_eq_zero (h₀ : ringChar K₀ = 0) (h₁ : ringChar K₁ = 0)
+/-- Field isomorphisms `f f' : K₀ ≃+* K₁` between local fields, with extensions `θ`, `θ'` to the
+algebraic closures by which they induce the same isomorphism of absolute Galois groups, are equal
+([Hoshi 2021, Prop. 2.1][Hoshi2021]; [Mochizuki 1997, Thm. 4.2][Mochizuki1997]). -/
+theorem eq_of_conjugate_eq
     {f f' : K₀ ≃+* K₁} {θ θ' : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁}
     (hθ : ∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a))
     (hθ' : ∀ a : K₀, θ' (algebraMap K₀ _ a) = algebraMap K₁ _ (f' a))
-    (h : ∀ σ, conjugate f θ hθ σ = conjugate f' θ' hθ' σ) :
+    (h : ∀ σ, conjugate hθ σ = conjugate hθ' σ) :
     f = f' :=
   sorry
 
@@ -111,7 +121,7 @@ end LocalFieldReconstruction.Galois
 
 For equicharacteristic local fields `K₀`, `K₁` of the same characteristic, every isomorphism
 `Field.absoluteGaloisGroup K₀ ≃ₜ* Field.absoluteGaloisGroup K₁` that respects the upper ramification
-filtrations is induced by a continuous field isomorphism `K₀ ≃+* K₁`: proved for p ≠ 2 in
+filtrations is induced by a field isomorphism `K₀ ≃+* K₁`: proved for p ≠ 2 in
 [Abrashkin 2000, Thm. A][Abrashkin2000], and for every p deduced from
 [Abrashkin 2010, Thm. A][Abrashkin2010], the statement for the maximal p-extensions, as remarked
 there [Abrashkin 2010, p.2][Abrashkin2010].
@@ -119,19 +129,23 @@ there [Abrashkin 2010, p.2][Abrashkin2010].
 Main statements:
 
 * `exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero`: every filtered isomorphism is induced by a
-  continuous field isomorphism.
-* `exists_ringEquiv_eq_conjugate`: the same for local fields of the same characteristic and residue
-  characteristic, with this case and Mochizuki's together, proved from them.
+  field isomorphism.
+* `exists_ringEquiv_eq_conjugate`: the same for any two local fields, with this case and
+  Mochizuki's together, proved from them.
 
 Implementation notes:
 
 * An equicharacteristic local field is a field `K` with `[ValuativeRel K]`, `[TopologicalSpace K]`
-  and `[IsNonarchimedeanLocalField K]`, and `ringChar K ≠ 0`; that its residue characteristic is the
-  p of the source is `ringChar K`, and `ringChar K₁ = ringChar K₀` says that the source's p is
-  shared.
-* The filtration is asked to be respected at the indices `v` with `0 ≤ (v : ℝ)`, as the source asks.
-* The field isomorphism is asked to be continuous, as in the source: in positive characteristic a
-  field isomorphism need not be.
+  and `[IsNonarchimedeanLocalField K]`, and `ringChar K ≠ 0`, its residue characteristic, the p of
+  the source, being `ringChar K`. Only `K₀` is asked to be one: that `K₁` is one too, of the same
+  characteristic, as the source has it, is read off the absolute Galois group, as in Mochizuki's
+  theorem above.
+* The filtration is asked to be respected at the indices `v` with `0 < (v : ℝ)`, not at `0` also,
+  as the source asks: the inertia group is recovered from the group alone, by the argument of
+  [Mochizuki 1997, Cor. 1.3][Mochizuki1997], which holds in characteristic p as well, the
+  prime-to-p torsion of the abelianization `Ẑ × 𝔽_qˣ × U¹` being `𝔽_qˣ`, of order q - 1.
+* The source asks the field isomorphism to be continuous, which every field isomorphism is
+  (`LocalFieldReconstruction.Basic`).
 * Only the existence is stated, as the source states it; the uniqueness of `f` is not.
 * The theorem of the source for the maximal p-extensions, with their Galois groups, is stated in
   `LocalFieldReconstruction.GaloisProP`, below.
@@ -146,43 +160,39 @@ variable (K₀ K₁ : Type)
     [Field K₁] [ValuativeRel K₁] [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁]
 
 /-- Every isomorphism `α : Field.absoluteGaloisGroup K₀ ≃ₜ* Field.absoluteGaloisGroup K₁` respecting
-the upper ramification filtrations, between equicharacteristic local fields `K₀`, `K₁` of the same
-characteristic, is conjugation by an isomorphism `θ` of algebraic closures extending a continuous
-field isomorphism `f : K₀ ≃+* K₁` ([Abrashkin 2010, p.2][Abrashkin2010]). -/
+the upper ramification groups of positive index, from an equicharacteristic local field `K₀` to a
+local field `K₁`, is conjugation by an isomorphism `θ` of algebraic closures extending a field
+isomorphism `f : K₀ ≃+* K₁` ([Abrashkin 2010, p.2][Abrashkin2010]). -/
 theorem exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero (h₀ : ringChar K₀ ≠ 0)
-    (h₁ : ringChar K₁ = ringChar K₀)
     (α : Field.absoluteGaloisGroup K₀ ≃ₜ* Field.absoluteGaloisGroup K₁)
-    (hα : ∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 ≤ (v : ℝ) →
+    (hα : ∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 < (v : ℝ) →
       (TauCeti.localAbsoluteUpperRamificationGroup K₀ v).map
           (α : Field.absoluteGaloisGroup K₀ →* Field.absoluteGaloisGroup K₁) =
         TauCeti.localAbsoluteUpperRamificationGroup K₁ v) :
-    ∃ f : K₀ ≃+* K₁, Continuous f ∧ ∃ θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁,
+    ∃ f : K₀ ≃+* K₁, ∃ θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁,
       ∃ hθ : ∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a),
-        ∀ σ, α σ = conjugate f θ hθ σ :=
+        ∀ σ, α σ = conjugate hθ σ :=
   sorry
 
 /-- Every isomorphism `α : Field.absoluteGaloisGroup K₀ ≃ₜ* Field.absoluteGaloisGroup K₁` respecting
-the upper ramification filtrations, between local fields `K₀`, `K₁` of the same characteristic and
-the same residue characteristic, is conjugation by an isomorphism `θ` of algebraic closures
-extending a continuous field isomorphism `f : K₀ ≃+* K₁`: the two cases
-`exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero` ([Mochizuki 1997, Thm. 4.2][Mochizuki1997]) and
+the upper ramification groups of positive index, between local fields `K₀`, `K₁`, is conjugation by
+an isomorphism `θ` of algebraic closures extending a field isomorphism `f : K₀ ≃+* K₁`: the two
+cases `exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero`
+([Mochizuki 1997, Thm. 4.2][Mochizuki1997]) and
 `exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero` ([Abrashkin 2010, p.2][Abrashkin2010])
 together. -/
-theorem exists_ringEquiv_eq_conjugate (hchar : ringChar K₀ = ringChar K₁)
-    (hp : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K₀))) =
-      ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K₁))))
+theorem exists_ringEquiv_eq_conjugate
     (α : Field.absoluteGaloisGroup K₀ ≃ₜ* Field.absoluteGaloisGroup K₁)
-    (hα : ∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 ≤ (v : ℝ) →
+    (hα : ∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 < (v : ℝ) →
       (TauCeti.localAbsoluteUpperRamificationGroup K₀ v).map
           (α : Field.absoluteGaloisGroup K₀ →* Field.absoluteGaloisGroup K₁) =
         TauCeti.localAbsoluteUpperRamificationGroup K₁ v) :
-    ∃ f : K₀ ≃+* K₁, Continuous f ∧ ∃ θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁,
+    ∃ f : K₀ ≃+* K₁, ∃ θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁,
       ∃ hθ : ∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a),
-        ∀ σ, α σ = conjugate f θ hθ σ := by
+        ∀ σ, α σ = conjugate hθ σ := by
   by_cases h₀ : ringChar K₀ = 0
-  · exact exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero K₀ K₁ h₀ (hchar ▸ h₀) hp α
-      fun v hv => hα v hv.le
-  · exact exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero K₀ K₁ h₀ hchar.symm α hα
+  · exact exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero K₀ K₁ h₀ α hα
+  · exact exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero K₀ K₁ h₀ α hα
 
 end LocalFieldReconstruction.Galois
 
@@ -203,7 +213,7 @@ the maximal `p`-extensions mapping `K₀` onto `K₁` ([Abrashkin 2010, Thm. A][
 Main statements:
 
 * `exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero`: every filtered isomorphism is induced by an
-  isomorphism of the maximal `p`-extensions extending a continuous field isomorphism, for `K₀` of
+  isomorphism of the maximal `p`-extensions extending a field isomorphism, for `K₀` of
   characteristic zero, proved through the field-of-norms functor
   [Abrashkin 2010, §7][Abrashkin2010].
 * `exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero`: the same for `K₀` of positive
@@ -216,12 +226,21 @@ Implementation notes:
   `[TopologicalSpace K]` and `[IsNonarchimedeanLocalField K]` whose residue field
   `IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))` has characteristic `p`;
   `ringChar K` is not restricted, as in the source.
-* The two cases restrict the characteristic of `K₀` alone, as the source's §6 and §7 do: each
-  deduces that `K₁` has the same characteristic, from the isomorphism of the abelianizations.
+* Only `K₀` is asked to have residue characteristic `p`, and the two cases restrict the
+  characteristic of `K₀` alone, as the source's §6 and §7 do. That `K₁` has the same residue
+  characteristic and the same characteristic is read off the abelianizations, which have ℤ_p-rank 1
+  for residue characteristic other than `p`, `[K : ℚ_p] + 1` in characteristic zero, and are not
+  finitely generated in characteristic `p`
+  ([Neukirch–Schmidt–Wingberg 2008, (7.5.9)–(7.5.11)][NeukirchEtAl2008]).
+* The filtration is asked to be respected at the indices `v` with `0 < (v : ℝ)`, not at `0` also,
+  as the source asks: the image of the inertia group in `ProPQuotient K p` is that of the wild
+  inertia group, the tame quotient being of order prime to `p`, so it is the closure of the union of
+  the `proPFiltration K p v` with `0 < (v : ℝ)`, which `g` respects.
 * The source asks for a continuous isomorphism of the maximal `p`-extensions mapping `K₀` onto
   `K₁`. That is stated as an isomorphism `θ : pExtension K₀ p ≃+* pExtension K₁ p` extending a
-  continuous `f : K₀ ≃+* K₁`: the valuation of `K₀` extends uniquely to the algebraic extension
-  `pExtension K₀ p`, so `θ` is continuous exactly when `f` is.
+  field isomorphism `f : K₀ ≃+* K₁`, which is continuous (`LocalFieldReconstruction.Basic`): the
+  valuation of `K₀` extends uniquely to the algebraic extension `pExtension K₀ p`, so `θ` is
+  continuous since `f` is.
 * That `g` is the isomorphism `θ` induces is stated as `Realizes` states it, without forming the
   induced isomorphism (`LocalFieldReconstruction.Basic`).
 * Only the existence is stated, as the source states it.
@@ -236,18 +255,16 @@ variable (K₀ K₁ : Type)
     [Field K₁] [ValuativeRel K₁] [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁]
 
 /-- Every isomorphism `g : ProPQuotient K₀ p ≃ₜ* ProPQuotient K₁ p` respecting the upper
-ramification filtrations, between local fields `K₀`, `K₁` of residue characteristic `p` with `K₀`
-of characteristic zero, is induced by an isomorphism `θ : pExtension K₀ p ≃+* pExtension K₁ p`
-extending a continuous field isomorphism `f : K₀ ≃+* K₁`
-([Abrashkin 2010, Thm. A, §7][Abrashkin2010]). -/
+ramification filtrations, between local fields `K₀`, `K₁` with `K₀` of residue characteristic `p`
+and of characteristic zero, is induced by an isomorphism `θ : pExtension K₀ p ≃+* pExtension K₁ p`
+extending a field isomorphism `f : K₀ ≃+* K₁` ([Abrashkin 2010, Thm. A, §7][Abrashkin2010]). -/
 theorem exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero (p : ℕ) (hK : ringChar K₀ = 0)
     (h₀ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K₀))) = p)
-    (h₁ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K₁))) = p)
     (g : ProPQuotient K₀ p ≃ₜ* ProPQuotient K₁ p)
-    (hg : ∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 ≤ (v : ℝ) →
+    (hg : ∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 < (v : ℝ) →
       (proPFiltration K₀ p v).map (g : ProPQuotient K₀ p →* ProPQuotient K₁ p) =
         proPFiltration K₁ p v) :
-    ∃ f : K₀ ≃+* K₁, Continuous f ∧ ∃ θ : pExtension K₀ p ≃+* pExtension K₁ p,
+    ∃ f : K₀ ≃+* K₁, ∃ θ : pExtension K₀ p ≃+* pExtension K₁ p,
       (∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a)) ∧
         ∀ (σ : Field.absoluteGaloisGroup K₀) (τ : Field.absoluteGaloisGroup K₁),
           g (QuotientGroup.mk σ) = QuotientGroup.mk τ →
@@ -255,18 +272,17 @@ theorem exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero (p : ℕ) (hK : ringCh
   sorry
 
 /-- Every isomorphism `g : ProPQuotient K₀ p ≃ₜ* ProPQuotient K₁ p` respecting the upper
-ramification filtrations, between local fields `K₀`, `K₁` of residue characteristic `p` with `K₀`
-of positive characteristic, is induced by an isomorphism `θ : pExtension K₀ p ≃+* pExtension K₁ p`
-extending a continuous field isomorphism `f : K₀ ≃+* K₁`
+ramification filtrations, between local fields `K₀`, `K₁` with `K₀` of residue characteristic `p`
+and of positive characteristic, is induced by an isomorphism
+`θ : pExtension K₀ p ≃+* pExtension K₁ p` extending a field isomorphism `f : K₀ ≃+* K₁`
 ([Abrashkin 2010, Thm. A, §6][Abrashkin2010]). -/
 theorem exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero (p : ℕ) (hK : ringChar K₀ ≠ 0)
     (h₀ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K₀))) = p)
-    (h₁ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K₁))) = p)
     (g : ProPQuotient K₀ p ≃ₜ* ProPQuotient K₁ p)
-    (hg : ∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 ≤ (v : ℝ) →
+    (hg : ∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 < (v : ℝ) →
       (proPFiltration K₀ p v).map (g : ProPQuotient K₀ p →* ProPQuotient K₁ p) =
         proPFiltration K₁ p v) :
-    ∃ f : K₀ ≃+* K₁, Continuous f ∧ ∃ θ : pExtension K₀ p ≃+* pExtension K₁ p,
+    ∃ f : K₀ ≃+* K₁, ∃ θ : pExtension K₀ p ≃+* pExtension K₁ p,
       (∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a)) ∧
         ∀ (σ : Field.absoluteGaloisGroup K₀) (τ : Field.absoluteGaloisGroup K₁),
           g (QuotientGroup.mk σ) = QuotientGroup.mk τ →
@@ -274,28 +290,27 @@ theorem exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero (p : ℕ) (hK : ringCh
   sorry
 
 /-- Every isomorphism `g : ProPQuotient K₀ p ≃ₜ* ProPQuotient K₁ p` respecting the upper
-ramification filtrations, between local fields `K₀`, `K₁` of residue characteristic `p`, is
-induced by an isomorphism `θ : pExtension K₀ p ≃+* pExtension K₁ p` of the maximal `p`-extensions
-extending a continuous field isomorphism `f : K₀ ≃+* K₁`: `galoisAut τ (θ x) = θ y` whenever
+ramification filtrations, between local fields `K₀`, `K₁` with `K₀` of residue characteristic `p`,
+is induced by an isomorphism `θ : pExtension K₀ p ≃+* pExtension K₁ p` of the maximal
+`p`-extensions extending a field isomorphism `f : K₀ ≃+* K₁`: `galoisAut τ (θ x) = θ y` whenever
 `galoisAut σ x = y` and `g` maps the image of `σ` to that of `τ`
 ([Abrashkin 2010, Thm. A][Abrashkin2010]): the cases
 `exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero` and
 `exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero` together. -/
 theorem exists_ringEquiv_eq_conjugate (p : ℕ)
     (h₀ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K₀))) = p)
-    (h₁ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K₁))) = p)
     (g : ProPQuotient K₀ p ≃ₜ* ProPQuotient K₁ p)
-    (hg : ∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 ≤ (v : ℝ) →
+    (hg : ∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 < (v : ℝ) →
       (proPFiltration K₀ p v).map (g : ProPQuotient K₀ p →* ProPQuotient K₁ p) =
         proPFiltration K₁ p v) :
-    ∃ f : K₀ ≃+* K₁, Continuous f ∧ ∃ θ : pExtension K₀ p ≃+* pExtension K₁ p,
+    ∃ f : K₀ ≃+* K₁, ∃ θ : pExtension K₀ p ≃+* pExtension K₁ p,
       (∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a)) ∧
         ∀ (σ : Field.absoluteGaloisGroup K₀) (τ : Field.absoluteGaloisGroup K₁),
           g (QuotientGroup.mk σ) = QuotientGroup.mk τ →
             ∀ x y : pExtension K₀ p, galoisAut σ x = y → galoisAut τ (θ x) = θ y := by
   by_cases hK : ringChar K₀ = 0
-  · exact exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero K₀ K₁ p hK h₀ h₁ g hg
-  · exact exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero K₀ K₁ p hK h₀ h₁ g hg
+  · exact exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero K₀ K₁ p hK h₀ g hg
+  · exact exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero K₀ K₁ p hK h₀ g hg
 
 end LocalFieldReconstruction.GaloisProP
 
@@ -319,8 +334,10 @@ Main statements:
 Implementation notes:
 
 * A mixed-characteristic local field is a field `K` with `[ValuativeRel K]`, `[TopologicalSpace K]`
-  and `[IsNonarchimedeanLocalField K]`, and `ringChar K = 0`. The residue characteristics are not
-  asked to agree: the source does not ask it.
+  and `[IsNonarchimedeanLocalField K]`, and `ringChar K = 0`. Only `K₀` is asked to be one: that
+  `K₁` is one too, as the source has it, is read off the abelianizations, between which `α` induces
+  an isomorphism, as in `LocalFieldReconstruction.Galois`. The residue characteristics are not asked
+  to agree: the source does not ask it.
 * The filtered isomorphisms of the source respect the upper ramification groups of every index
   `v ≥ 0`, which is `IsFiltered`.
 * The source asserts only that an isomorphism `K₀ ≃+* K₁` exists, with no relation to `α`, and so
@@ -335,10 +352,10 @@ variable (K₀ K₁ : Type)
     [Field K₀] [ValuativeRel K₀] [TopologicalSpace K₀] [IsNonarchimedeanLocalField K₀]
     [Field K₁] [ValuativeRel K₁] [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁]
 
-/-- Mixed-characteristic local fields `K₀`, `K₁` with a filtered isomorphism
+/-- A mixed-characteristic local field `K₀` and a local field `K₁` with a filtered isomorphism
 `SolvableQuotient K₀ 2 ≃ₜ* SolvableQuotient K₁ 2` are isomorphic
 ([Hyeon 2025, Thm. 1.4][Hyeon2025]). -/
-theorem nonempty_ringEquiv_of_isFiltered (h₀ : ringChar K₀ = 0) (h₁ : ringChar K₁ = 0)
+theorem nonempty_ringEquiv_of_isFiltered (h₀ : ringChar K₀ = 0)
     (α : SolvableQuotient K₀ 2 ≃ₜ* SolvableQuotient K₁ 2) (hα : IsFiltered α) :
     Nonempty (K₀ ≃+* K₁) :=
   sorry
@@ -381,30 +398,30 @@ variable (K₀ K₁ : Type)
     [Field K₁] [ValuativeRel K₁] [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁]
 
 /-- Every filtered isomorphism `α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3)`
-between mixed-characteristic local fields has an isomorphism
+from a mixed-characteristic local field `K₀` has an isomorphism
 `θ : solvableField K₀ (m + 1) ≃+* solvableField K₁ (m + 1)` mapping `K₀` onto `K₁` and realizing the
 isomorphism `α` induces at level `m + 1` ([Hyeon 2025, Thm. 1.5][Hyeon2025]). -/
 theorem exists_realizes_of_isFiltered_of_ringChar_eq_zero (m : ℕ) (h₀ : ringChar K₀ = 0)
-    (h₁ : ringChar K₁ = 0) (α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3))
+    (α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3))
     (hα : IsFiltered α) :
     ∃ θ : solvableField K₀ (m + 1) ≃+* solvableField K₁ (m + 1), Realizes α θ :=
   sorry
 
 /-- For `1 ≤ m`, the isomorphism `θ : solvableField K₀ (m + 1) ≃+* solvableField K₁ (m + 1)`
-realizing a filtered `α` between mixed-characteristic local fields is unique
+realizing a filtered `α` from a mixed-characteristic local field `K₀` is unique
 ([Hyeon 2025, Thm. 1.5 (i)][Hyeon2025]). -/
 theorem eq_of_realizes_of_realizes_of_ringChar_eq_zero (m : ℕ) (hm : 1 ≤ m) (h₀ : ringChar K₀ = 0)
-    (h₁ : ringChar K₁ = 0) (α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3))
+    (α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3))
     (hα : IsFiltered α) {θ θ' : solvableField K₀ (m + 1) ≃+* solvableField K₁ (m + 1)}
     (hθ : Realizes α θ) (hθ' : Realizes α θ') :
     θ = θ' :=
   sorry
 
 /-- For `m = 0`, two isomorphisms `θ θ' : solvableField K₀ 1 ≃+* solvableField K₁ 1` realizing a
-filtered `α : SolvableQuotient K₀ 3 ≃ₜ* SolvableQuotient K₁ 3` between mixed-characteristic local
-fields agree on `K₀` ([Hyeon 2025, Thm. 1.5 (ii)][Hyeon2025]). -/
+filtered `α : SolvableQuotient K₀ 3 ≃ₜ* SolvableQuotient K₁ 3` from a mixed-characteristic local
+field `K₀` agree on `K₀` ([Hyeon 2025, Thm. 1.5 (ii)][Hyeon2025]). -/
 theorem apply_algebraMap_eq_of_realizes_of_realizes_of_ringChar_eq_zero (h₀ : ringChar K₀ = 0)
-    (h₁ : ringChar K₁ = 0) (α : SolvableQuotient K₀ 3 ≃ₜ* SolvableQuotient K₁ 3) (hα : IsFiltered α)
+    (α : SolvableQuotient K₀ 3 ≃ₜ* SolvableQuotient K₁ 3) (hα : IsFiltered α)
     {θ θ' : solvableField K₀ 1 ≃+* solvableField K₁ 1} (hθ : Realizes α θ) (hθ' : Realizes α θ')
     (a : K₀) :
     θ (algebraMap K₀ _ a) = θ' (algebraMap K₀ _ a) :=
@@ -415,12 +432,11 @@ end LocalFieldReconstruction.MetabelianLossOfTwoLevels
 /-!
 ### The surjectivity of ηᵐ
 
-For a nonarchimedean local field `K` and a level `m`, ηᵐ goes from the continuous field
-automorphisms of `K` to the filtered automorphisms of `SolvableQuotient K m` modulo inner ones. It
-is not surjective at the levels `2` and `3`, and surjective from the level `4` on, for odd residue
-characteristic. At the level `2` this answers in the negative
-the question left open in [Hyeon 2025, p.5][Hyeon2025], whether a filtered isomorphism of the
-metabelian quotients need be geometric.
+For a nonarchimedean local field `K` and a level `m`, ηᵐ goes from the field automorphisms of `K`
+to the filtered automorphisms of `SolvableQuotient K m` modulo inner ones. It is not surjective at
+the levels `2` and `3`, and surjective from the level `4` on, for odd residue characteristic. At the
+level `2` this answers in the negative the question left open in [Hyeon 2025, p.5][Hyeon2025],
+whether a filtered isomorphism of the metabelian quotients need be geometric.
 
 Main statements:
 
@@ -452,15 +468,14 @@ open LocalFieldReconstruction
 
 variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
 
-/-- η², from the continuous field automorphisms of `K` to the filtered automorphisms of
-`SolvableQuotient K 2` modulo inner ones, is not surjective, for every nonarchimedean local field
-`K`. -/
+/-- η², from the field automorphisms of `K` to the filtered automorphisms of `SolvableQuotient K 2`
+modulo inner ones, is not surjective, for every nonarchimedean local field `K`. -/
 theorem not_etaSurjective_two : ¬ EtaSurjective K K 2 :=
   sorry
 
-/-- η³, from the continuous field automorphisms of `K` to the filtered automorphisms of
-`SolvableQuotient K 3` modulo inner ones, is not surjective, for every nonarchimedean local field
-`K` of odd residue characteristic. -/
+/-- η³, from the field automorphisms of `K` to the filtered automorphisms of `SolvableQuotient K 3`
+modulo inner ones, is not surjective, for every nonarchimedean local field `K` of odd residue
+characteristic. -/
 theorem not_etaSurjective_three
     (h₂ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))) ≠ 2) :
     ¬ EtaSurjective K K 3 :=
@@ -609,12 +624,14 @@ Main statements:
   `apply_algebraMap_eq_of_realizes_of_realizes_of_ringChar_ne_zero`: its uniqueness, for `1 ≤ m` and
   on `K₀` for `m = 0`.
 * `exists_realizes_of_isFiltered`, `eq_of_realizes_of_realizes`,
-  `apply_algebraMap_eq_of_realizes_of_realizes`: the same for local fields `K₀`, `K₁` both of
-  characteristic zero or both of positive characteristic, with this case and Hyeon's together,
-  proved from them.
+  `apply_algebraMap_eq_of_realizes_of_realizes`: the same for any two local fields `K₀`, `K₁`, with
+  this case and Hyeon's together, proved from them.
 
 Implementation notes:
 
+* The cases restrict the characteristic of `K₀` alone, and the statements for any two local fields
+  restrict neither: that `K₁` has the characteristic of `K₀` is read off the abelianizations,
+  between which `α` induces an isomorphism, as in `LocalFieldReconstruction.Galois`.
 * The uniqueness is split in two by the value of `m`; the case `m = 0` is stated at level `3`, that
   is, with `m + 3` and `m + 1` evaluated.
 -/
@@ -632,7 +649,7 @@ variable (K₀ K₁ : Type)
 `θ : solvableField K₀ (m + 1) ≃+* solvableField K₁ (m + 1)` mapping `K₀` onto `K₁` and realizing the
 isomorphism `α` induces at level `m + 1`. -/
 theorem exists_realizes_of_isFiltered_of_ringChar_ne_zero (m : ℕ) (h₀ : ringChar K₀ ≠ 0)
-    (h₁ : ringChar K₁ ≠ 0) (α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3))
+    (α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3))
     (hα : IsFiltered α) :
     ∃ θ : solvableField K₀ (m + 1) ≃+* solvableField K₁ (m + 1), Realizes α θ :=
   sorry
@@ -640,7 +657,7 @@ theorem exists_realizes_of_isFiltered_of_ringChar_ne_zero (m : ℕ) (h₀ : ring
 /-- For `1 ≤ m`, the isomorphism `θ : solvableField K₀ (m + 1) ≃+* solvableField K₁ (m + 1)`
 realizing a filtered `α` is unique. -/
 theorem eq_of_realizes_of_realizes_of_ringChar_ne_zero (m : ℕ) (hm : 1 ≤ m) (h₀ : ringChar K₀ ≠ 0)
-    (h₁ : ringChar K₁ ≠ 0) (α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3))
+    (α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3))
     (hα : IsFiltered α) {θ θ' : solvableField K₀ (m + 1) ≃+* solvableField K₁ (m + 1)}
     (hθ : Realizes α θ) (hθ' : Realizes α θ') :
     θ = θ' :=
@@ -649,51 +666,46 @@ theorem eq_of_realizes_of_realizes_of_ringChar_ne_zero (m : ℕ) (hm : 1 ≤ m) 
 /-- For `m = 0`, two isomorphisms `θ θ' : solvableField K₀ 1 ≃+* solvableField K₁ 1` realizing a
 filtered `α : SolvableQuotient K₀ 3 ≃ₜ* SolvableQuotient K₁ 3` agree on `K₀`. -/
 theorem apply_algebraMap_eq_of_realizes_of_realizes_of_ringChar_ne_zero (h₀ : ringChar K₀ ≠ 0)
-    (h₁ : ringChar K₁ ≠ 0) (α : SolvableQuotient K₀ 3 ≃ₜ* SolvableQuotient K₁ 3) (hα : IsFiltered α)
+    (α : SolvableQuotient K₀ 3 ≃ₜ* SolvableQuotient K₁ 3) (hα : IsFiltered α)
     {θ θ' : solvableField K₀ 1 ≃+* solvableField K₁ 1} (hθ : Realizes α θ) (hθ' : Realizes α θ')
     (a : K₀) :
     θ (algebraMap K₀ _ a) = θ' (algebraMap K₀ _ a) :=
   sorry
 
-/-- The existence of the realizing isomorphism, for local fields `K₀`, `K₁` both of characteristic
-zero or both of positive characteristic: the cases
+/-- The existence of the realizing isomorphism, for any local fields `K₀`, `K₁`: the cases
 `exists_realizes_of_isFiltered_of_ringChar_eq_zero` ([Hyeon 2025, Thm. 1.5][Hyeon2025]) and
 `exists_realizes_of_isFiltered_of_ringChar_ne_zero` together. -/
-theorem exists_realizes_of_isFiltered (m : ℕ) (h : ringChar K₀ = 0 ↔ ringChar K₁ = 0)
+theorem exists_realizes_of_isFiltered (m : ℕ)
     (α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3)) (hα : IsFiltered α) :
     ∃ θ : solvableField K₀ (m + 1) ≃+* solvableField K₁ (m + 1), Realizes α θ := by
   by_cases h₀ : ringChar K₀ = 0
-  · exact exists_realizes_of_isFiltered_of_ringChar_eq_zero K₀ K₁ m h₀ (h.1 h₀) α hα
-  · exact exists_realizes_of_isFiltered_of_ringChar_ne_zero K₀ K₁ m h₀ (mt h.2 h₀) α hα
+  · exact exists_realizes_of_isFiltered_of_ringChar_eq_zero K₀ K₁ m h₀ α hα
+  · exact exists_realizes_of_isFiltered_of_ringChar_ne_zero K₀ K₁ m h₀ α hα
 
-/-- The uniqueness of the realizing isomorphism for `1 ≤ m`, for local fields `K₀`, `K₁` both of
-characteristic zero or both of positive characteristic: the cases
-`eq_of_realizes_of_realizes_of_ringChar_eq_zero` ([Hyeon 2025, Thm. 1.5 (i)][Hyeon2025]) and
-`eq_of_realizes_of_realizes_of_ringChar_ne_zero` together. -/
-theorem eq_of_realizes_of_realizes (m : ℕ) (hm : 1 ≤ m) (h : ringChar K₀ = 0 ↔ ringChar K₁ = 0)
+/-- The uniqueness of the realizing isomorphism for `1 ≤ m`, for any local fields `K₀`, `K₁`: the
+cases `eq_of_realizes_of_realizes_of_ringChar_eq_zero` ([Hyeon 2025, Thm. 1.5 (i)][Hyeon2025])
+and `eq_of_realizes_of_realizes_of_ringChar_ne_zero` together. -/
+theorem eq_of_realizes_of_realizes (m : ℕ) (hm : 1 ≤ m)
     (α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3)) (hα : IsFiltered α)
     {θ θ' : solvableField K₀ (m + 1) ≃+* solvableField K₁ (m + 1)} (hθ : Realizes α θ)
     (hθ' : Realizes α θ') :
     θ = θ' := by
   by_cases h₀ : ringChar K₀ = 0
-  · exact eq_of_realizes_of_realizes_of_ringChar_eq_zero K₀ K₁ m hm h₀ (h.1 h₀) α hα hθ hθ'
-  · exact eq_of_realizes_of_realizes_of_ringChar_ne_zero K₀ K₁ m hm h₀ (mt h.2 h₀) α hα hθ hθ'
+  · exact eq_of_realizes_of_realizes_of_ringChar_eq_zero K₀ K₁ m hm h₀ α hα hθ hθ'
+  · exact eq_of_realizes_of_realizes_of_ringChar_ne_zero K₀ K₁ m hm h₀ α hα hθ hθ'
 
-/-- The uniqueness on `K₀` of the realizing isomorphism for `m = 0`, for local fields `K₀`, `K₁`
-both of characteristic zero or both of positive characteristic: the cases
-`apply_algebraMap_eq_of_realizes_of_realizes_of_ringChar_eq_zero`
+/-- The uniqueness on `K₀` of the realizing isomorphism for `m = 0`, for any local fields `K₀`,
+`K₁`: the cases `apply_algebraMap_eq_of_realizes_of_realizes_of_ringChar_eq_zero`
 ([Hyeon 2025, Thm. 1.5 (ii)][Hyeon2025]) and
 `apply_algebraMap_eq_of_realizes_of_realizes_of_ringChar_ne_zero` together. -/
-theorem apply_algebraMap_eq_of_realizes_of_realizes (h : ringChar K₀ = 0 ↔ ringChar K₁ = 0)
+theorem apply_algebraMap_eq_of_realizes_of_realizes
     (α : SolvableQuotient K₀ 3 ≃ₜ* SolvableQuotient K₁ 3) (hα : IsFiltered α)
     {θ θ' : solvableField K₀ 1 ≃+* solvableField K₁ 1} (hθ : Realizes α θ) (hθ' : Realizes α θ')
     (a : K₀) :
     θ (algebraMap K₀ _ a) = θ' (algebraMap K₀ _ a) := by
   by_cases h₀ : ringChar K₀ = 0
-  · exact apply_algebraMap_eq_of_realizes_of_realizes_of_ringChar_eq_zero K₀ K₁ h₀ (h.1 h₀) α hα
-      hθ hθ' a
-  · exact apply_algebraMap_eq_of_realizes_of_realizes_of_ringChar_ne_zero K₀ K₁ h₀ (mt h.2 h₀) α
-      hα hθ hθ' a
+  · exact apply_algebraMap_eq_of_realizes_of_realizes_of_ringChar_eq_zero K₀ K₁ h₀ α hα hθ hθ' a
+  · exact apply_algebraMap_eq_of_realizes_of_realizes_of_ringChar_ne_zero K₀ K₁ h₀ α hα hθ hθ' a
 
 end LocalFieldReconstruction.MetabelianLossOfTwoLevels
 
