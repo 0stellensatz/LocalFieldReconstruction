@@ -438,9 +438,8 @@ Implementation notes:
   of `Field.absoluteGaloisGroup K` alike in both.
 * η³ is stated for odd residue characteristic, written
   `ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))) ≠ 2` in both
-  characteristics; for residue characteristic `2` the question is open. The statement follows from
-  `exists_isFiltered_not_isInner_inducesIdentityAt_one` in
-  `LocalFieldReconstruction.FilteredWitnessEqualChar` and
+  characteristics. The statement follows from `exists_isFiltered_not_isInner_inducesIdentityAt_one`
+  in `LocalFieldReconstruction.FilteredWitnessEqualChar` and
   `LocalFieldReconstruction.FilteredWitnessMixedChar`, since a class that is not inner and induces
   the identity on `SolvableQuotient K 1` is not geometric.
 * Only the surjectivity is stated. The injectivity of ηᵐ holds at every level, from local class
