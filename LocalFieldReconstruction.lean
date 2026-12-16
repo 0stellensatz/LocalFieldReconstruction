@@ -4,5 +4,6 @@ import LocalFieldReconstruction.CohenStructure
 import LocalFieldReconstruction.FieldIsomorphism
 import LocalFieldReconstruction.Inertia
 import LocalFieldReconstruction.Main
+import LocalFieldReconstruction.ResidueCard
 import LocalFieldReconstruction.Rigidity
 import LocalFieldReconstruction.Shifts
