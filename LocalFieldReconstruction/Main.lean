@@ -40,7 +40,7 @@ outer isomorphisms `Field.absoluteGaloisGroup K₀ ≃ₜ* Field.absoluteGaloisG
 upper ramification groups of positive index is a bijection
 ([Mochizuki 1997, Thm. 4.2][Mochizuki1997]).
 
-#### Main statements
+Main statements:
 
 * `exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero`: the surjectivity, every filtered isomorphism
   being induced by a continuous field isomorphism.
@@ -49,7 +49,7 @@ upper ramification groups of positive index is a bijection
 The namespace `LocalFieldReconstruction.Galois` is shared with the equal-characteristic statement,
 below, and with `exists_ringEquiv_eq_conjugate`, the two cases together.
 
-#### Implementation notes
+Implementation notes:
 
 * A finite extension of ℚ_p is a field `K` with `[ValuativeRel K]`, `[TopologicalSpace K]` and
   `[IsNonarchimedeanLocalField K]`, and `ringChar K = 0`. That `K₀` and `K₁` lie over the same ℚ_p,
@@ -116,14 +116,14 @@ filtrations is induced by a continuous field isomorphism `K₀ ≃+* K₁`: prov
 [Abrashkin 2010, Thm. A][Abrashkin2010], the statement for the maximal p-extensions, as remarked
 there [Abrashkin 2010, p.2][Abrashkin2010].
 
-#### Main statements
+Main statements:
 
 * `exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero`: every filtered isomorphism is induced by a
   continuous field isomorphism.
 * `exists_ringEquiv_eq_conjugate`: the same for local fields of the same characteristic and residue
   characteristic, with this case and Mochizuki's together, proved from them.
 
-#### Implementation notes
+Implementation notes:
 
 * An equicharacteristic local field is a field `K` with `[ValuativeRel K]`, `[TopologicalSpace K]`
   and `[IsNonarchimedeanLocalField K]`, and `ringChar K ≠ 0`; that its residue characteristic is the
@@ -200,7 +200,7 @@ isomorphism `ProPQuotient K₀ p ≃ₜ* ProPQuotient K₁ p` of the Galois grou
 `p`-extensions that respects the upper ramification filtrations is induced by an isomorphism of
 the maximal `p`-extensions mapping `K₀` onto `K₁` ([Abrashkin 2010, Thm. A][Abrashkin2010]).
 
-#### Main statements
+Main statements:
 
 * `exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero`: every filtered isomorphism is induced by an
   isomorphism of the maximal `p`-extensions extending a continuous field isomorphism, for `K₀` of
@@ -210,7 +210,7 @@ the maximal `p`-extensions mapping `K₀` onto `K₁` ([Abrashkin 2010, Thm. A][
   characteristic [Abrashkin 2010, §6][Abrashkin2010].
 * `exists_ringEquiv_eq_conjugate`: the two cases together, proved from them.
 
-#### Implementation notes
+Implementation notes:
 
 * A local field of residue characteristic `p` is a field `K` with `[ValuativeRel K]`,
   `[TopologicalSpace K]` and `[IsNonarchimedeanLocalField K]` whose residue field
@@ -312,11 +312,11 @@ For mixed-characteristic local fields `K₀`, `K₁`, a filtered isomorphism
 `SolvableQuotient K₀ 2 ≃ₜ* SolvableQuotient K₁ 2` forces `K₀` and `K₁` to be isomorphic
 ([Hyeon 2025, Thm. 1.4][Hyeon2025]).
 
-#### Main statements
+Main statements:
 
 * `nonempty_ringEquiv_of_isFiltered`: `K₀` and `K₁` are isomorphic.
 
-#### Implementation notes
+Implementation notes:
 
 * A mixed-characteristic local field is a field `K` with `[ValuativeRel K]`, `[TopologicalSpace K]`
   and `[IsNonarchimedeanLocalField K]`, and `ringChar K = 0`. The residue characteristics are not
@@ -354,14 +354,14 @@ isomorphism realized by a field isomorphism `solvableField K₀ (m + 1) ≃+* so
 mapping `K₀` onto `K₁`, unique for `1 ≤ m` and unique on `K₀` for `m = 0`
 ([Hyeon 2025, Thm. 1.5][Hyeon2025]).
 
-#### Main statements
+Main statements:
 
 * `exists_realizes_of_isFiltered_of_ringChar_eq_zero`: the existence of the realizing isomorphism.
 * `eq_of_realizes_of_realizes_of_ringChar_eq_zero`,
   `apply_algebraMap_eq_of_realizes_of_realizes_of_ringChar_eq_zero`: its uniqueness, for `1 ≤ m`
   (part (i)) and on `K₀` for `m = 0` (part (ii)).
 
-#### Implementation notes
+Implementation notes:
 
 * The statements share the namespace `LocalFieldReconstruction.MetabelianLossOfTwoLevels` with
   their equal-characteristic counterparts, stated below, and are those with `ringChar K = 0` in
@@ -422,7 +422,7 @@ characteristic. At the level `2` this answers in the negative
 the question left open in [Hyeon 2025, p.5][Hyeon2025], whether a filtered isomorphism of the
 metabelian quotients need be geometric.
 
-#### Main statements
+Main statements:
 
 * `not_etaSurjective_two`: η² is not surjective, for every `K`.
 * `not_etaSurjective_three`: η³ is not surjective, for every `K` of odd residue characteristic.
@@ -430,7 +430,7 @@ metabelian quotients need be geometric.
   is surjective for every `m ≥ 4`, in mixed and in equal characteristic, p odd.
 * `etaSurjective_of_four_le`: the two cases together, proved from them.
 
-#### Implementation notes
+Implementation notes:
 
 * Each statement is made for one field, `K₀ = K₁ = K`: between fields that are not isomorphic, ηᵐ
   has an empty domain, and its failure to be surjective says nothing of interest.
@@ -500,12 +500,12 @@ For every equicharacteristic local field `K` of odd characteristic, the map send
 filtration-preserving outer automorphism of `SolvableQuotient K 3` to the one it induces on
 `SolvableQuotient K r` has a nontrivial kernel for `r = 1` and `r = 2`.
 
-#### Main statements
+Main statements:
 
 * `exists_isFiltered_not_isInner_inducesIdentityAt_one`: the kernel at level `1`.
 * `exists_isFiltered_not_isInner_inducesIdentityAt_two`: the kernel at level `2`.
 
-#### Implementation notes
+Implementation notes:
 
 * An equicharacteristic local field of odd characteristic is a field `K` with `[ValuativeRel K]`,
   `[TopologicalSpace K]` and `[IsNonarchimedeanLocalField K]`, `ringChar K ≠ 0` and
@@ -553,12 +553,12 @@ For every finite extension `K` of ℚ_p with p odd, the map sending a filtration
 automorphism of `SolvableQuotient K 3` to the one it induces on `SolvableQuotient K r` has a
 nontrivial kernel for `r = 1` and `r = 2`.
 
-#### Main statements
+Main statements:
 
 * `exists_isFiltered_not_isInner_inducesIdentityAt_one`: the kernel at level `1`.
 * `exists_isFiltered_not_isInner_inducesIdentityAt_two`: the kernel at level `2`.
 
-#### Implementation notes
+Implementation notes:
 
 * A finite extension of ℚ_p with p odd is a field `K` with `[ValuativeRel K]`,
   `[TopologicalSpace K]` and `[IsNonarchimedeanLocalField K]`, `ringChar K = 0`, and odd residue
@@ -609,7 +609,7 @@ isomorphism realized by a field isomorphism `solvableField K₀ (m + 1) ≃+* so
 mapping `K₀` onto `K₁`, unique for `1 ≤ m` and unique on `K₀` for `m = 0`: the equal-characteristic
 counterpart of [Hyeon 2025, Thm. 1.5][Hyeon2025].
 
-#### Main statements
+Main statements:
 
 * `exists_realizes_of_isFiltered_of_ringChar_ne_zero`: the existence of the realizing isomorphism.
 * `eq_of_realizes_of_realizes_of_ringChar_ne_zero`,
@@ -620,7 +620,7 @@ counterpart of [Hyeon 2025, Thm. 1.5][Hyeon2025].
   characteristic zero or both of positive characteristic, with this case and Hyeon's together,
   proved from them.
 
-#### Implementation notes
+Implementation notes:
 
 * The uniqueness is split in two by the value of `m`; the case `m = 0` is stated at level `3`, that
   is, with `m + 3` and `m + 1` evaluated.
