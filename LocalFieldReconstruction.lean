@@ -8,6 +8,7 @@ import LocalFieldReconstruction.HerbrandUpper
 import LocalFieldReconstruction.Inertia
 import LocalFieldReconstruction.Main
 import LocalFieldReconstruction.ResidueCard
+import LocalFieldReconstruction.Restriction
 import LocalFieldReconstruction.Rigidity
 import LocalFieldReconstruction.Shifts
 import LocalFieldReconstruction.Subextension
