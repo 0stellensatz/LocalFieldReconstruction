@@ -2,6 +2,7 @@ import LocalFieldReconstruction.ArtinSchreier
 import LocalFieldReconstruction.Basic
 import LocalFieldReconstruction.CohenStructure
 import LocalFieldReconstruction.FieldIsomorphism
+import LocalFieldReconstruction.HerbrandUpper
 import LocalFieldReconstruction.Inertia
 import LocalFieldReconstruction.Main
 import LocalFieldReconstruction.ResidueCard
