@@ -1,4 +1,5 @@
 import LocalFieldReconstruction.Basic
+import LocalFieldReconstruction.CohenStructure
 import LocalFieldReconstruction.FieldIsomorphism
 import LocalFieldReconstruction.Main
 import LocalFieldReconstruction.Shifts
