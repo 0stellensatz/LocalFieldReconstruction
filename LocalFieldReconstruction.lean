@@ -4,6 +4,7 @@ import LocalFieldReconstruction.Basic
 import LocalFieldReconstruction.CohenStructure
 import LocalFieldReconstruction.Compatibility
 import LocalFieldReconstruction.FieldIsomorphism
+import LocalFieldReconstruction.Gluing
 import LocalFieldReconstruction.HerbrandUpper
 import LocalFieldReconstruction.Inertia
 import LocalFieldReconstruction.Main
