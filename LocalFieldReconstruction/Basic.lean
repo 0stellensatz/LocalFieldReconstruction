@@ -10,7 +10,7 @@ nonarchimedean local field `K`, with the image `filtration K m v` of the upper r
 filtration; the isomorphisms between two of them that preserve it; the map ηᵐ from field
 isomorphisms to their classes; what it means for a field isomorphism to realize a group
 isomorphism; and the maximal pro-`p` quotient `ProPQuotient K p`, with its filtration
-`proPFiltration K p v` and its field `pExtension K p`.
+`proPFiltration K p v`.
 
 ## Main definitions
 
@@ -32,10 +32,9 @@ isomorphism; and the maximal pro-`p` quotient `ProPQuotient K p`, with its filtr
   `separableClosure K (AlgebraicClosure K)` fixed by `closedDerived K m`, and the statement that an
   isomorphism `θ : solvableField K₀ r ≃+* solvableField K₁ r` maps `K₀` onto `K₁` and induces at
   level `r` the isomorphism that `α` induces there.
-* `proPKernel K p`, `ProPQuotient K p`, `proPFiltration K p v`, `pExtension K p`: the kernel of the
-  maximal pro-`p` quotient of the absolute Galois group, the quotient, the image of the upper
-  ramification filtration in it, and the maximal `p`-extension of `K`, of which it is the Galois
-  group.
+* `proPKernel K p`, `ProPQuotient K p`, `proPFiltration K p v`: the kernel of the maximal pro-`p`
+  quotient of the absolute Galois group, the quotient, the Galois group of the maximal
+  `p`-extension of `K`, and the image of the upper ramification filtration in it.
 
 ## Implementation notes
 
@@ -95,10 +94,9 @@ isomorphism; and the maximal pro-`p` quotient `ProPQuotient K p`, with its filtr
   onto that of `K₁`.
 * `proPKernel K p` is the intersection of the open normal subgroups `N` with `IsPGroup p` on the
   quotient by `N`, so that the quotient by it is the inverse limit of the finite `p`-group
-  quotients, the Galois group of the maximal `p`-extension `pExtension K p`. Like
-  `solvableField K m`, `pExtension K p` is taken inside `separableClosure K (AlgebraicClosure K)`.
+  quotients, the Galois group of the maximal `p`-extension of `K`.
 * `proPFiltration K p v` is the image of the upper ramification filtration, as `filtration K m v`
-  is. It is the upper ramification filtration of the Galois group of `pExtension K p` over `K`,
+  is. It is the upper ramification filtration of the Galois group of the maximal `p`-extension,
   since the upper numbering passes to quotients [Serre 1979, Chap. IV, §3, Prop. 14][Serre1979].
 
 ## References
@@ -239,7 +237,7 @@ instance proPKernel_normal (K : Type*) [Field K] (p : ℕ) : (proPKernel K p).No
   Subgroup.normal_iInf_normal fun N => Subgroup.normal_iInf_normal fun _ => N.isNormal'
 
 /-- The maximal pro-`p` quotient of `Field.absoluteGaloisGroup K`, by `proPKernel K p`, with the
-quotient topology: the Galois group of the maximal `p`-extension `pExtension K p` of `K`. -/
+quotient topology: the Galois group of the maximal `p`-extension of `K`. -/
 abbrev ProPQuotient (K : Type*) [Field K] (p : ℕ) : Type _ :=
   Field.absoluteGaloisGroup K ⧸ proPKernel K p
 
@@ -250,11 +248,5 @@ noncomputable def proPFiltration (K : Type*) [Field K] [ValuativeRel K] [Topolog
     (v : TauCeti.LocalFieldsRamification.RamificationIndexDomain) :
     Subgroup (ProPQuotient K p) :=
   (TauCeti.localAbsoluteUpperRamificationGroup K v).map (QuotientGroup.mk' (proPKernel K p))
-
-/-- The maximal `p`-extension of `K`: the field of the elements of
-`separableClosure K (AlgebraicClosure K)` fixed by `proPKernel K p`. -/
-noncomputable abbrev pExtension (K : Type*) [Field K] (p : ℕ) :
-    IntermediateField K (AlgebraicClosure K) :=
-  IntermediateField.fixedField (proPKernel K p) ⊓ separableClosure K (AlgebraicClosure K)
 
 end LocalFieldReconstruction

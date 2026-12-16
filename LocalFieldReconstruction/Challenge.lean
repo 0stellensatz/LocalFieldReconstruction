@@ -103,10 +103,6 @@ noncomputable def proPFiltration (K : Type*) [Field K] [ValuativeRel K] [Topolog
     Subgroup (ProPQuotient K p) :=
   (TauCeti.localAbsoluteUpperRamificationGroup K v).map (QuotientGroup.mk' (proPKernel K p))
 
-noncomputable abbrev pExtension (K : Type*) [Field K] (p : ℕ) :
-    IntermediateField K (AlgebraicClosure K) :=
-  IntermediateField.fixedField (proPKernel K p) ⊓ separableClosure K (AlgebraicClosure K)
-
 end LocalFieldReconstruction
 
 namespace LocalFieldReconstruction.Galois
@@ -184,11 +180,9 @@ theorem exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero (p : ℕ) (hK : ringCh
     (hg : ∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 < (v : ℝ) →
       (proPFiltration K₀ p v).map (g : ProPQuotient K₀ p →* ProPQuotient K₁ p) =
         proPFiltration K₁ p v) :
-    ∃ f : K₀ ≃+* K₁, ∃ θ : pExtension K₀ p ≃+* pExtension K₁ p,
-      (∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a)) ∧
-        ∀ (σ : Field.absoluteGaloisGroup K₀) (τ : Field.absoluteGaloisGroup K₁),
-          g (QuotientGroup.mk σ) = QuotientGroup.mk τ →
-            ∀ x y : pExtension K₀ p, galoisAut σ x = y → galoisAut τ (θ x) = θ y :=
+    ∃ f : K₀ ≃+* K₁, ∃ θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁,
+      ∃ hθ : ∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a),
+        ∀ σ, g (QuotientGroup.mk σ) = QuotientGroup.mk (conjugate hθ σ) :=
   sorry
 
 theorem exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero (p : ℕ) (hK : ringChar K₀ ≠ 0)
@@ -197,11 +191,9 @@ theorem exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero (p : ℕ) (hK : ringCh
     (hg : ∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 < (v : ℝ) →
       (proPFiltration K₀ p v).map (g : ProPQuotient K₀ p →* ProPQuotient K₁ p) =
         proPFiltration K₁ p v) :
-    ∃ f : K₀ ≃+* K₁, ∃ θ : pExtension K₀ p ≃+* pExtension K₁ p,
-      (∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a)) ∧
-        ∀ (σ : Field.absoluteGaloisGroup K₀) (τ : Field.absoluteGaloisGroup K₁),
-          g (QuotientGroup.mk σ) = QuotientGroup.mk τ →
-            ∀ x y : pExtension K₀ p, galoisAut σ x = y → galoisAut τ (θ x) = θ y :=
+    ∃ f : K₀ ≃+* K₁, ∃ θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁,
+      ∃ hθ : ∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a),
+        ∀ σ, g (QuotientGroup.mk σ) = QuotientGroup.mk (conjugate hθ σ) :=
   sorry
 
 theorem exists_ringEquiv_eq_conjugate (p : ℕ)
@@ -210,11 +202,9 @@ theorem exists_ringEquiv_eq_conjugate (p : ℕ)
     (hg : ∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 < (v : ℝ) →
       (proPFiltration K₀ p v).map (g : ProPQuotient K₀ p →* ProPQuotient K₁ p) =
         proPFiltration K₁ p v) :
-    ∃ f : K₀ ≃+* K₁, ∃ θ : pExtension K₀ p ≃+* pExtension K₁ p,
-      (∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a)) ∧
-        ∀ (σ : Field.absoluteGaloisGroup K₀) (τ : Field.absoluteGaloisGroup K₁),
-          g (QuotientGroup.mk σ) = QuotientGroup.mk τ →
-            ∀ x y : pExtension K₀ p, galoisAut σ x = y → galoisAut τ (θ x) = θ y :=
+    ∃ f : K₀ ≃+* K₁, ∃ θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁,
+      ∃ hθ : ∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a),
+        ∀ σ, g (QuotientGroup.mk σ) = QuotientGroup.mk (conjugate hθ σ) :=
   sorry
 
 end LocalFieldReconstruction.GaloisProP

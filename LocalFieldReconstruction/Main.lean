@@ -213,9 +213,8 @@ the maximal `p`-extensions mapping `K₀` onto `K₁` ([Abrashkin 2010, Thm. A][
 Main statements:
 
 * `exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero`: every filtered isomorphism is induced by an
-  isomorphism of the maximal `p`-extensions extending a field isomorphism, for `K₀` of
-  characteristic zero, proved through the field-of-norms functor
-  [Abrashkin 2010, §7][Abrashkin2010].
+  isomorphism of algebraic closures extending a field isomorphism, for `K₀` of characteristic zero,
+  proved through the field-of-norms functor [Abrashkin 2010, §7][Abrashkin2010].
 * `exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero`: the same for `K₀` of positive
   characteristic [Abrashkin 2010, §6][Abrashkin2010].
 * `exists_ringEquiv_eq_conjugate`: the two cases together, proved from them.
@@ -236,13 +235,15 @@ Implementation notes:
   as the source asks: the image of the inertia group in `ProPQuotient K p` is that of the wild
   inertia group, the tame quotient being of order prime to `p`, so it is the closure of the union of
   the `proPFiltration K p v` with `0 < (v : ℝ)`, which `g` respects.
-* The source asks for a continuous isomorphism of the maximal `p`-extensions mapping `K₀` onto
-  `K₁`. That is stated as an isomorphism `θ : pExtension K₀ p ≃+* pExtension K₁ p` extending a
-  field isomorphism `f : K₀ ≃+* K₁`, which is continuous (`LocalFieldReconstruction.Basic`): the
-  valuation of `K₀` extends uniquely to the algebraic extension `pExtension K₀ p`, so `θ` is
-  continuous since `f` is.
-* That `g` is the isomorphism `θ` induces is stated as `Realizes` states it, without forming the
-  induced isomorphism (`LocalFieldReconstruction.Basic`).
+* The source's isomorphism `μ` of the maximal `p`-extensions, mapping `K₀` onto `K₁` and inducing
+  `g`, is stated as for the absolute Galois group: an isomorphism `θ` of algebraic closures
+  extending a field isomorphism `f : K₀ ≃+* K₁`, with `g` mapping the image of each `σ` to that of
+  `conjugate hθ σ`. The two agree. Such a `θ` maps the maximal `p`-extension of `K₀` onto that of
+  `K₁`, which the field alone determines, and restricts there to such a `μ`; every such `μ` extends
+  to the algebraic closures; and the image of an element in `ProPQuotient K₁ p` is determined by
+  its restriction to the maximal `p`-extension.
+* The source asks `μ` to be continuous, which it is: `f` is (`LocalFieldReconstruction.Basic`), and
+  the valuation of `K₀` extends uniquely to its algebraic extensions.
 * Only the existence is stated, as the source states it.
 -/
 
@@ -256,25 +257,24 @@ variable (K₀ K₁ : Type)
 
 /-- Every isomorphism `g : ProPQuotient K₀ p ≃ₜ* ProPQuotient K₁ p` respecting the upper
 ramification filtrations, between local fields `K₀`, `K₁` with `K₀` of residue characteristic `p`
-and of characteristic zero, is induced by an isomorphism `θ : pExtension K₀ p ≃+* pExtension K₁ p`
-extending a field isomorphism `f : K₀ ≃+* K₁` ([Abrashkin 2010, Thm. A, §7][Abrashkin2010]). -/
+and of characteristic zero, is induced by an isomorphism `θ` of algebraic closures extending a
+field isomorphism `f : K₀ ≃+* K₁`: `g` maps the image of each `σ` to that of `conjugate hθ σ`
+([Abrashkin 2010, Thm. A, §7][Abrashkin2010]). -/
 theorem exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero (p : ℕ) (hK : ringChar K₀ = 0)
     (h₀ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K₀))) = p)
     (g : ProPQuotient K₀ p ≃ₜ* ProPQuotient K₁ p)
     (hg : ∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 < (v : ℝ) →
       (proPFiltration K₀ p v).map (g : ProPQuotient K₀ p →* ProPQuotient K₁ p) =
         proPFiltration K₁ p v) :
-    ∃ f : K₀ ≃+* K₁, ∃ θ : pExtension K₀ p ≃+* pExtension K₁ p,
-      (∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a)) ∧
-        ∀ (σ : Field.absoluteGaloisGroup K₀) (τ : Field.absoluteGaloisGroup K₁),
-          g (QuotientGroup.mk σ) = QuotientGroup.mk τ →
-            ∀ x y : pExtension K₀ p, galoisAut σ x = y → galoisAut τ (θ x) = θ y :=
+    ∃ f : K₀ ≃+* K₁, ∃ θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁,
+      ∃ hθ : ∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a),
+        ∀ σ, g (QuotientGroup.mk σ) = QuotientGroup.mk (conjugate hθ σ) :=
   sorry
 
 /-- Every isomorphism `g : ProPQuotient K₀ p ≃ₜ* ProPQuotient K₁ p` respecting the upper
 ramification filtrations, between local fields `K₀`, `K₁` with `K₀` of residue characteristic `p`
-and of positive characteristic, is induced by an isomorphism
-`θ : pExtension K₀ p ≃+* pExtension K₁ p` extending a field isomorphism `f : K₀ ≃+* K₁`
+and of positive characteristic, is induced by an isomorphism `θ` of algebraic closures extending
+a field isomorphism `f : K₀ ≃+* K₁`: `g` maps the image of each `σ` to that of `conjugate hθ σ`
 ([Abrashkin 2010, Thm. A, §6][Abrashkin2010]). -/
 theorem exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero (p : ℕ) (hK : ringChar K₀ ≠ 0)
     (h₀ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K₀))) = p)
@@ -282,18 +282,15 @@ theorem exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero (p : ℕ) (hK : ringCh
     (hg : ∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 < (v : ℝ) →
       (proPFiltration K₀ p v).map (g : ProPQuotient K₀ p →* ProPQuotient K₁ p) =
         proPFiltration K₁ p v) :
-    ∃ f : K₀ ≃+* K₁, ∃ θ : pExtension K₀ p ≃+* pExtension K₁ p,
-      (∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a)) ∧
-        ∀ (σ : Field.absoluteGaloisGroup K₀) (τ : Field.absoluteGaloisGroup K₁),
-          g (QuotientGroup.mk σ) = QuotientGroup.mk τ →
-            ∀ x y : pExtension K₀ p, galoisAut σ x = y → galoisAut τ (θ x) = θ y :=
+    ∃ f : K₀ ≃+* K₁, ∃ θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁,
+      ∃ hθ : ∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a),
+        ∀ σ, g (QuotientGroup.mk σ) = QuotientGroup.mk (conjugate hθ σ) :=
   sorry
 
 /-- Every isomorphism `g : ProPQuotient K₀ p ≃ₜ* ProPQuotient K₁ p` respecting the upper
 ramification filtrations, between local fields `K₀`, `K₁` with `K₀` of residue characteristic `p`,
-is induced by an isomorphism `θ : pExtension K₀ p ≃+* pExtension K₁ p` of the maximal
-`p`-extensions extending a field isomorphism `f : K₀ ≃+* K₁`: `galoisAut τ (θ x) = θ y` whenever
-`galoisAut σ x = y` and `g` maps the image of `σ` to that of `τ`
+is induced by an isomorphism `θ` of algebraic closures extending a field isomorphism
+`f : K₀ ≃+* K₁`: `g` maps the image of each `σ` to that of `conjugate hθ σ`
 ([Abrashkin 2010, Thm. A][Abrashkin2010]): the cases
 `exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero` and
 `exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero` together. -/
@@ -303,11 +300,9 @@ theorem exists_ringEquiv_eq_conjugate (p : ℕ)
     (hg : ∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 < (v : ℝ) →
       (proPFiltration K₀ p v).map (g : ProPQuotient K₀ p →* ProPQuotient K₁ p) =
         proPFiltration K₁ p v) :
-    ∃ f : K₀ ≃+* K₁, ∃ θ : pExtension K₀ p ≃+* pExtension K₁ p,
-      (∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a)) ∧
-        ∀ (σ : Field.absoluteGaloisGroup K₀) (τ : Field.absoluteGaloisGroup K₁),
-          g (QuotientGroup.mk σ) = QuotientGroup.mk τ →
-            ∀ x y : pExtension K₀ p, galoisAut σ x = y → galoisAut τ (θ x) = θ y := by
+    ∃ f : K₀ ≃+* K₁, ∃ θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁,
+      ∃ hθ : ∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a),
+        ∀ σ, g (QuotientGroup.mk σ) = QuotientGroup.mk (conjugate hθ σ) := by
   by_cases hK : ringChar K₀ = 0
   · exact exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero K₀ K₁ p hK h₀ g hg
   · exact exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero K₀ K₁ p hK h₀ g hg
