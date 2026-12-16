@@ -8,7 +8,8 @@ A topic repo is a standalone Lake package in a git repository with a remote, one
 
 ```
 <Repo>/
-├── README.md            what is stated and proved, informally and with citations; building; Comparator
+├── README.md            what the repo is about; layout; building; Comparator. What is stated and proved,
+│                        informally and with citations, only once the targets have stabilized
 ├── AGENTS.md            one line pointing to docs/, for agents that read that file and no other
 ├── CLAUDE.md            `@AGENTS.md`: the same pointer, for Claude Code
 ├── LICENSE              Apache-2.0, as Mathlib uses, so anything here can be upstreamed without relicensing
