@@ -1,3 +1,4 @@
 import LocalFieldReconstruction.Basic
+import LocalFieldReconstruction.FieldIsomorphism
 import LocalFieldReconstruction.Main
 import LocalFieldReconstruction.Shifts
