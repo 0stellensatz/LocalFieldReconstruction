@@ -2,14 +2,15 @@ import Mathlib
 import TauCeti.NumberTheory.LocalField.Herbrand.AbsoluteFiltration
 
 /-!
-# Solvable quotients of the absolute Galois group of a local field, and their isomorphisms
+# Quotients of the absolute Galois group of a local field, and their isomorphisms
 
 The objects the statements of this repository are made over: the maximal `m`-step solvable quotient
 `SolvableQuotient K m` of the absolute Galois group `Field.absoluteGaloisGroup K` of a
 nonarchimedean local field `K`, with the image `filtration K m v` of the upper ramification
 filtration; the isomorphisms between two of them that preserve it; the map ηᵐ from field
-isomorphisms to their classes; and what it means for a field isomorphism to realize a group
-isomorphism.
+isomorphisms to their classes; what it means for a field isomorphism to realize a group
+isomorphism; and the maximal pro-`p` quotient `ProPQuotient K p`, with its filtration
+`proPFiltration K p v` and its field `pExtension K p`.
 
 ## Main definitions
 
@@ -31,6 +32,10 @@ isomorphism.
   `separableClosure K (AlgebraicClosure K)` fixed by `closedDerived K m`, and the statement that an
   isomorphism `θ : solvableField K₀ r ≃+* solvableField K₁ r` maps `K₀` onto `K₁` and induces at
   level `r` the isomorphism that `α` induces there.
+* `proPKernel K p`, `ProPQuotient K p`, `proPFiltration K p v`, `pExtension K p`: the kernel of the
+  maximal pro-`p` quotient of the absolute Galois group, the quotient, the image of the upper
+  ramification filtration in it, and the maximal `p`-extension of `K`, of which it is the Galois
+  group.
 
 ## Implementation notes
 
@@ -84,6 +89,13 @@ isomorphism.
 * That `θ` maps `K₀` onto `K₁` is stated as the existence of `f : K₀ ≃+* K₁` with
   `θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a)` for every `a`; the question does not ask `f` to be
   continuous, and neither does `Realizes`.
+* `proPKernel K p` is the intersection of the open normal subgroups `N` with `IsPGroup p` on the
+  quotient by `N`, so that the quotient by it is the inverse limit of the finite `p`-group
+  quotients, the Galois group of the maximal `p`-extension `pExtension K p`. Like
+  `solvableField K m`, `pExtension K p` is taken inside `separableClosure K (AlgebraicClosure K)`.
+* `proPFiltration K p v` is the image of the upper ramification filtration, as `filtration K m v`
+  is. It is the upper ramification filtration of the Galois group of `pExtension K p` over `K`,
+  since the upper numbering passes to quotients [Serre 1979, Chap. IV, §3, Prop. 14][Serre1979].
 
 ## References
 
@@ -210,5 +222,35 @@ def Realizes {K₀ K₁ : Type*} [Field K₀] [Field K₁] {n r : ℕ}
       α (QuotientGroup.mk σ) = QuotientGroup.mk τ →
         ∀ x y : solvableField K₀ r,
           galoisAut σ x = y → galoisAut τ (θ x) = θ y
+
+/-- The kernel of the maximal pro-`p` quotient of `Field.absoluteGaloisGroup K`: the intersection
+of its open normal subgroups with quotient a `p`-group. -/
+noncomputable def proPKernel (K : Type*) [Field K] (p : ℕ) :
+    Subgroup (Field.absoluteGaloisGroup K) :=
+  ⨅ (N : OpenNormalSubgroup (Field.absoluteGaloisGroup K))
+    (_ : IsPGroup p (Field.absoluteGaloisGroup K ⧸ N.toSubgroup)), N.toSubgroup
+
+/-- `proPKernel K p` is normal, as an intersection of normal subgroups. -/
+instance proPKernel_normal (K : Type*) [Field K] (p : ℕ) : (proPKernel K p).Normal :=
+  Subgroup.normal_iInf_normal fun N => Subgroup.normal_iInf_normal fun _ => N.isNormal'
+
+/-- The maximal pro-`p` quotient of `Field.absoluteGaloisGroup K`, by `proPKernel K p`, with the
+quotient topology: the Galois group of the maximal `p`-extension `pExtension K p` of `K`. -/
+abbrev ProPQuotient (K : Type*) [Field K] (p : ℕ) : Type _ :=
+  Field.absoluteGaloisGroup K ⧸ proPKernel K p
+
+/-- The image filtration: `proPFiltration K p v` is the image in `ProPQuotient K p` of the upper
+ramification group `TauCeti.localAbsoluteUpperRamificationGroup K v`. -/
+noncomputable def proPFiltration (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
+    [IsNonarchimedeanLocalField K] (p : ℕ)
+    (v : TauCeti.LocalFieldsRamification.RamificationIndexDomain) :
+    Subgroup (ProPQuotient K p) :=
+  (TauCeti.localAbsoluteUpperRamificationGroup K v).map (QuotientGroup.mk' (proPKernel K p))
+
+/-- The maximal `p`-extension of `K`: the field of the elements of
+`separableClosure K (AlgebraicClosure K)` fixed by `proPKernel K p`. -/
+noncomputable abbrev pExtension (K : Type*) [Field K] (p : ℕ) :
+    IntermediateField K (AlgebraicClosure K) :=
+  IntermediateField.fixedField (proPKernel K p) ⊓ separableClosure K (AlgebraicClosure K)
 
 end LocalFieldReconstruction
