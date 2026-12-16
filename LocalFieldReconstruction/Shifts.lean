@@ -3,10 +3,11 @@ import Mathlib
 /-!
 # The shifts of the symbol connect every coset
 
-A function on the positive rationals invariant under each shift `v ↦ v + p^{w} / (q - 1)`, `w` the
-`p`-adic valuation of `v`, is constant on each coset of `(1 / (q - 1)) ℤ[1 / p]`: `shifts_connect`.
-It is the arithmetic step in the symbol of a filtered class of `G_K^{3}` over `G_K^{2}`, for `K` of
-equal characteristic.
+A function `lam` on the positive rationals invariant under each shift
+`fun v ↦ v + p ^ padicValRat p v / (p ^ f - 1)` is constant on each coset of the subgroup of the
+rationals `(m / ((p ^ f - 1) * p ^ k) : ℚ)`, for `m` an integer and `k` a natural number:
+`shifts_connect`. It is the arithmetic step in the symbol of a filtered class of
+`SolvableQuotient K 3` over `SolvableQuotient K 2`, for `K` of equal characteristic.
 -/
 
 namespace LocalFieldReconstruction
@@ -227,12 +228,11 @@ private lemma shifts_aux_shift (p : ℕ) [Fact p.Prime] {X : Type*} (lam : ℚ �
       have c3 := ih _ hpos (by omega)
       rw [← c2, c3, c1]
 
-/-- The arithmetic of the shifts in the symbol of a filtered class of `G_K^{3}` over `G_K^{2}`:
-let $p$ be an odd
-prime, $q = p^{f}$ with $f \geq 1$, and $\lambda$ a function on the positive rationals with
-$\lambda (v + p^{w} / (q - 1)) = \lambda (v)$ for every $v > 0$, where $w$ is the $p$-adic
-valuation of $v$. Then $\lambda (v') = \lambda (v)$ for all positive $v$, $v'$ whose difference
-lies in $\frac{1}{q - 1} \mathbb{Z} [1 / p]$. -/
+/-- The arithmetic of the shifts in the symbol of a filtered class of `SolvableQuotient K 3` over
+`SolvableQuotient K 2`: let `p` be an odd prime, `0 < f`, and `lam` a function on the rationals with
+`lam (v + p ^ padicValRat p v / (p ^ f - 1)) = lam v` for every `0 < v`. Then `lam v' = lam v` for
+all positive `v`, `v'` whose difference is `m / ((p ^ f - 1) * p ^ k)` for an integer `m` and a
+natural number `k`. -/
 theorem shifts_connect (p : ℕ) [Fact p.Prime] (hp : p ≠ 2) (f : ℕ) (hf : 0 < f) {X : Type*}
     (lam : ℚ → X)
     (h : ∀ v : ℚ, 0 < v →
