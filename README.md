@@ -46,6 +46,10 @@ reconstruction with a loss of two levels are stated so far (*The targets*).
   isomorphism to realize a group isomorphism.
 - `LocalFieldReconstruction/Shifts.lean`: an arithmetic lemma used in the analysis of filtered
   classes, proved.
+- `docs/`: the conventions the repository is written to: `convention-formalization-project.md`
+  for the layout, the Challenge and Main pair, imports, naming, and building;
+  `convention-documentation.md` for docstrings and citations; `convention-comments.md` for the
+  prose inside a comment. Read them before changing a file here.
 
 ## The targets
 
