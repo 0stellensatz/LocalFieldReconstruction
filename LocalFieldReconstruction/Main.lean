@@ -15,6 +15,17 @@ The targets of the repository, documented, to be proved, in three parts:
   `SolvableQuotient K m`, the published theorems of Hyeon in mixed characteristic, the failure of
   the surjectivity of η² and η³ and its return from η⁴ on, and the reconstruction with a loss of
   two levels in equal characteristic.
+
+## References
+
+* [Abrashkin2000] V. A. Abrashkin, *On a local analogue of the Grothendieck conjecture*, Internat.
+  J. Math. **11** (2000), no. 2, 133–175.
+* [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
+  conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
+* [Hyeon2025] S.-H. Hyeon, *The m-step solvable anabelian geometry of mixed-characteristic local
+  fields*, J. Lond. Math. Soc. (2) **112** (2025), no. 6.
+* [Mochizuki1997] S. Mochizuki, *A version of the Grothendieck conjecture for p-adic local fields*,
+  Internat. J. Math. **8** (1997), no. 4, 499–506.
 -/
 
 /-! ## Reconstruction from the absolute Galois group -/
@@ -24,7 +35,7 @@ section Absolute
 /-!
 ### The absolute Galois group determines a local field: mixed characteristic
 
-For finite extensions `K₀`, `K₁` of `ℚ_[p]`, the map from the field isomorphisms `K₀ ≃+* K₁` to the
+For finite extensions `K₀`, `K₁` of ℚ_p, the map from the field isomorphisms `K₀ ≃+* K₁` to the
 outer isomorphisms `Field.absoluteGaloisGroup K₀ ≃ₜ* Field.absoluteGaloisGroup K₁` that respect the
 upper ramification groups of positive index is a bijection
 ([Mochizuki 1997, Thm. 4.2][Mochizuki1997]).
@@ -40,25 +51,20 @@ below, and with `exists_ringEquiv_eq_conjugate`, the two cases together.
 
 #### Implementation notes
 
-* A finite extension of `ℚ_[p]` is a field `K` with `[ValuativeRel K]`, `[TopologicalSpace K]` and
-  `[IsNonarchimedeanLocalField K]`, and `ringChar K = 0`. That `K₀` and `K₁` lie over the same
-  `ℚ_[p]`, as the source has it, is the equality of the characteristics of the residue fields
+* A finite extension of ℚ_p is a field `K` with `[ValuativeRel K]`, `[TopologicalSpace K]` and
+  `[IsNonarchimedeanLocalField K]`, and `ringChar K = 0`. That `K₀` and `K₁` lie over the same ℚ_p,
+  as the source has it, is the equality of the characteristics of the residue fields
   `IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))`; the injectivity needs
   no such hypothesis, since an isomorphism `K₀ ≃+* K₁` exists in it.
-* The isomorphisms of the source are the `ℚ_[p]`-algebra isomorphisms, which are all field
-  isomorphisms, every one of them continuous. The surjectivity asks the field isomorphism to be
-  continuous; the injectivity does not.
+* The isomorphisms of the source are the ℚ_p-algebra isomorphisms, which are all field isomorphisms,
+  every one of them continuous. The surjectivity asks the field isomorphism to be continuous; the
+  injectivity does not.
 * The filtration is asked to be respected at the indices `v` with `0 < (v : ℝ)`, as the source asks,
   not at `0` also: the inertia group is not required to be preserved, which the source recovers from
   the group alone [Mochizuki 1997, Cor. 1.3][Mochizuki1997].
 * Outer isomorphisms are not formed as a quotient, as for ηᵐ (`LocalFieldReconstruction.Basic`): the
   inner automorphisms are absorbed by the choice of the extension `θ` of `f` to the algebraic
   closures, in the surjectivity as in the injectivity.
-
-#### References
-
-* [Mochizuki1997] S. Mochizuki, *A version of the Grothendieck conjecture for p-adic local fields*,
-  Internat. J. Math. **8** (1997), no. 4, 499–506.
 -/
 
 namespace LocalFieldReconstruction.Galois
@@ -70,8 +76,8 @@ variable (K₀ K₁ : Type)
     [Field K₁] [ValuativeRel K₁] [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁]
 
 /-- Every isomorphism `α : Field.absoluteGaloisGroup K₀ ≃ₜ* Field.absoluteGaloisGroup K₁` respecting
-the upper ramification groups of positive index, between finite extensions `K₀`, `K₁` of `ℚ_[p]`,
-is conjugation by an isomorphism `θ` of algebraic closures extending a continuous field isomorphism
+the upper ramification groups of positive index, between finite extensions `K₀`, `K₁` of ℚ_p, is
+conjugation by an isomorphism `θ` of algebraic closures extending a continuous field isomorphism
 `f : K₀ ≃+* K₁` ([Mochizuki 1997, Thm. 4.2][Mochizuki1997]). -/
 theorem exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero (h₀ : ringChar K₀ = 0)
     (h₁ : ringChar K₁ = 0)
@@ -87,7 +93,7 @@ theorem exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero (h₀ : ringChar K₀ 
         ∀ σ, α σ = conjugate f θ hθ σ :=
   sorry
 
-/-- Field isomorphisms `f f' : K₀ ≃+* K₁` between finite extensions of `ℚ_[p]`, with extensions `θ`,
+/-- Field isomorphisms `f f' : K₀ ≃+* K₁` between finite extensions of ℚ_p, with extensions `θ`,
 `θ'` to the algebraic closures by which they induce the same isomorphism of absolute Galois groups,
 are equal ([Mochizuki 1997, Thm. 4.2][Mochizuki1997]). -/
 theorem eq_of_conjugate_eq_of_ringChar_eq_zero (h₀ : ringChar K₀ = 0) (h₁ : ringChar K₁ = 0)
@@ -105,9 +111,9 @@ end LocalFieldReconstruction.Galois
 
 For equicharacteristic local fields `K₀`, `K₁` of the same characteristic, every isomorphism
 `Field.absoluteGaloisGroup K₀ ≃ₜ* Field.absoluteGaloisGroup K₁` that respects the upper ramification
-filtrations is induced by a continuous field isomorphism `K₀ ≃+* K₁`: proved for `p ≠ 2` in
-[Abrashkin 2000, Thm. A][Abrashkin2000], and for every `p` deduced from
-[Abrashkin 2010, Thm. A][Abrashkin2010], the statement for the maximal `p`-extensions, as remarked
+filtrations is induced by a continuous field isomorphism `K₀ ≃+* K₁`: proved for p ≠ 2 in
+[Abrashkin 2000, Thm. A][Abrashkin2000], and for every p deduced from
+[Abrashkin 2010, Thm. A][Abrashkin2010], the statement for the maximal p-extensions, as remarked
 there [Abrashkin 2010, p.2][Abrashkin2010].
 
 #### Main statements
@@ -121,21 +127,14 @@ there [Abrashkin 2010, p.2][Abrashkin2010].
 
 * An equicharacteristic local field is a field `K` with `[ValuativeRel K]`, `[TopologicalSpace K]`
   and `[IsNonarchimedeanLocalField K]`, and `ringChar K ≠ 0`; that its residue characteristic is the
-  `p` of the source is `ringChar K`, and `ringChar K₁ = ringChar K₀` says that the source's `p` is
+  p of the source is `ringChar K`, and `ringChar K₁ = ringChar K₀` says that the source's p is
   shared.
 * The filtration is asked to be respected at the indices `v` with `0 ≤ (v : ℝ)`, as the source asks.
 * The field isomorphism is asked to be continuous, as in the source: in positive characteristic a
   field isomorphism need not be.
 * Only the existence is stated, as the source states it; the uniqueness of `f` is not.
-* The theorem of the source for the maximal `p`-extensions, with their Galois groups, is stated in
+* The theorem of the source for the maximal p-extensions, with their Galois groups, is stated in
   `LocalFieldReconstruction.GaloisProP`, below.
-
-#### References
-
-* [Abrashkin2000] V. A. Abrashkin, *On a local analogue of the Grothendieck conjecture*, Internat.
-  J. Math. **11** (2000), no. 2, 133–175.
-* [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
-  conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
 
 namespace LocalFieldReconstruction.Galois
@@ -226,11 +225,6 @@ the maximal `p`-extensions mapping `K₀` onto `K₁` ([Abrashkin 2010, Thm. A][
 * That `g` is the isomorphism `θ` induces is stated as `Realizes` states it, without forming the
   induced isomorphism (`LocalFieldReconstruction.Basic`).
 * Only the existence is stated, as the source states it.
-
-#### References
-
-* [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
-  conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
 
 namespace LocalFieldReconstruction.GaloisProP
@@ -331,11 +325,6 @@ For mixed-characteristic local fields `K₀`, `K₁`, a filtered isomorphism
   `v ≥ 0`, which is `IsFiltered`.
 * The source asserts only that an isomorphism `K₀ ≃+* K₁` exists, with no relation to `α`, and so
   does the statement.
-
-#### References
-
-* [Hyeon2025] S.-H. Hyeon, *The m-step solvable anabelian geometry of mixed-characteristic local
-  fields*, J. Lond. Math. Soc. (2) **112** (2025), no. 6.
 -/
 
 namespace LocalFieldReconstruction.MetabelianMixedChar
@@ -381,11 +370,6 @@ mapping `K₀` onto `K₁`, unique for `1 ≤ m` and unique on `K₀` for `m = 0
 * The source's identity between the isomorphism `α` induces at level `m + 1` and conjugation by `θ`
   is stated through `Realizes`, without forming the induced isomorphism
   (`LocalFieldReconstruction.Basic`).
-
-#### References
-
-* [Hyeon2025] S.-H. Hyeon, *The m-step solvable anabelian geometry of mixed-characteristic local
-  fields*, J. Lond. Math. Soc. (2) **112** (2025), no. 6.
 -/
 
 namespace LocalFieldReconstruction.MetabelianLossOfTwoLevels
@@ -442,8 +426,8 @@ metabelian quotients need be geometric.
 
 * `not_etaSurjective_two`: η² is not surjective, for every `K`.
 * `not_etaSurjective_three`: η³ is not surjective, for every `K` of odd residue characteristic.
-* `etaSurjective_of_four_le_of_ringChar_eq_zero`, `etaSurjective_of_four_le_of_ringChar_ne_zero`:
-  ηᵐ is surjective for every `m ≥ 4`, in mixed and in equal characteristic, `p` odd.
+* `etaSurjective_of_four_le_of_ringChar_eq_zero`, `etaSurjective_of_four_le_of_ringChar_ne_zero`: ηᵐ
+  is surjective for every `m ≥ 4`, in mixed and in equal characteristic, p odd.
 * `etaSurjective_of_four_le`: the two cases together, proved from them.
 
 #### Implementation notes
@@ -455,16 +439,12 @@ metabelian quotients need be geometric.
 * η³ is stated for odd residue characteristic, written
   `ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))) ≠ 2` in both
   characteristics; for residue characteristic `2` the question is open. The statement follows from
-  part (a) of `LocalFieldReconstruction.FilteredWitnessEqualChar` and
+  `exists_isFiltered_not_isInner_inducesIdentityAt_one` in
+  `LocalFieldReconstruction.FilteredWitnessEqualChar` and
   `LocalFieldReconstruction.FilteredWitnessMixedChar`, since a class that is not inner and induces
   the identity on `SolvableQuotient K 1` is not geometric.
 * Only the surjectivity is stated. The injectivity of ηᵐ holds at every level, from local class
   field theory, but is not a target here.
-
-#### References
-
-* [Hyeon2025] S.-H. Hyeon, *The m-step solvable anabelian geometry of mixed-characteristic local
-  fields*, J. Lond. Math. Soc. (2) **112** (2025), no. 6.
 -/
 
 namespace LocalFieldReconstruction.EtaSurjectivity
@@ -487,8 +467,8 @@ theorem not_etaSurjective_three
     ¬ EtaSurjective K K 3 :=
   sorry
 
-/-- For `4 ≤ m`, ηᵐ is surjective for every finite extension `K` of `ℚ_[p]` with `p` odd: every
-filtered automorphism of `SolvableQuotient K m` has a geometric class. -/
+/-- For `4 ≤ m`, ηᵐ is surjective for every finite extension `K` of ℚ_p with p odd: every filtered
+automorphism of `SolvableQuotient K m` has a geometric class. -/
 theorem etaSurjective_of_four_le_of_ringChar_eq_zero (m : ℕ) (hm : 4 ≤ m) (h₀ : ringChar K = 0)
     (h₂ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))) ≠ 2) :
     EtaSurjective K K m :=
@@ -518,20 +498,18 @@ end LocalFieldReconstruction.EtaSurjectivity
 
 For every equicharacteristic local field `K` of odd characteristic, the map sending a
 filtration-preserving outer automorphism of `SolvableQuotient K 3` to the one it induces on
-`SolvableQuotient K r` has a nontrivial kernel for `r = 1` (part (a)) and `r = 2` (part (c)).
+`SolvableQuotient K r` has a nontrivial kernel for `r = 1` and `r = 2`.
 
 #### Main statements
 
-* `exists_isFiltered_not_isInner_inducesIdentityAt_one`: part (a).
-* `exists_isFiltered_not_isInner_inducesIdentityAt_two`: part (c).
+* `exists_isFiltered_not_isInner_inducesIdentityAt_one`: the kernel at level `1`.
+* `exists_isFiltered_not_isInner_inducesIdentityAt_two`: the kernel at level `2`.
 
 #### Implementation notes
 
 * An equicharacteristic local field of odd characteristic is a field `K` with `[ValuativeRel K]`,
   `[TopologicalSpace K]` and `[IsNonarchimedeanLocalField K]`, `ringChar K ≠ 0` and
   `ringChar K ≠ 2`.
-* Only parts (a) and (c) are stated. Part (b), and the clause of (c) beginning "in particular", are
-  stated through a construction on the tame tower that has no Lean form here yet.
 * The nontriviality of the kernel at level `r` is stated as the existence of a filtration-preserving
   automorphism of `SolvableQuotient K 3` that is not inner and induces the identity on
   `SolvableQuotient K r`. For `r = 1`, an automorphism of the abelian `SolvableQuotient K 1` is
@@ -548,18 +526,18 @@ open LocalFieldReconstruction
 
 variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
 
-/-- Part (a): the kernel at level `1` is nontrivial. For every equicharacteristic local field `K` of
-odd characteristic, `SolvableQuotient K 3` carries a filtration-preserving automorphism that is not
-inner and induces the identity on the abelianization `SolvableQuotient K 1`. -/
+/-- For every equicharacteristic local field `K` of odd characteristic, `SolvableQuotient K 3`
+carries a filtration-preserving automorphism that is not inner and induces the identity on the
+abelianization `SolvableQuotient K 1`. -/
 theorem exists_isFiltered_not_isInner_inducesIdentityAt_one (h₀ : ringChar K ≠ 0)
     (h₂ : ringChar K ≠ 2) :
     ∃ α : SolvableQuotient K 3 ≃ₜ* SolvableQuotient K 3,
       IsFiltered α ∧ ¬ IsInner α ∧ InducesIdentityAt α 1 :=
   sorry
 
-/-- Part (c): the kernel at level `2` is nontrivial. For every equicharacteristic local field `K` of
-odd characteristic, `SolvableQuotient K 3` carries a filtration-preserving automorphism that is not
-inner and induces the identity on `SolvableQuotient K 2`. -/
+/-- For every equicharacteristic local field `K` of odd characteristic, `SolvableQuotient K 3`
+carries a filtration-preserving automorphism that is not inner and induces the identity on
+`SolvableQuotient K 2`. -/
 theorem exists_isFiltered_not_isInner_inducesIdentityAt_two (h₀ : ringChar K ≠ 0)
     (h₂ : ringChar K ≠ 2) :
     ∃ α : SolvableQuotient K 3 ≃ₜ* SolvableQuotient K 3,
@@ -571,23 +549,21 @@ end LocalFieldReconstruction.FilteredWitnessEqualChar
 /-!
 ### A filtered witness on `SolvableQuotient K 3` in mixed characteristic
 
-For every finite extension `K` of `ℚ_[p]` with `p` odd, the map sending a filtration-preserving
-outer automorphism of `SolvableQuotient K 3` to the one it induces on `SolvableQuotient K r` has a
-nontrivial kernel for `r = 1` (part (a)) and `r = 2` (part (c)).
+For every finite extension `K` of ℚ_p with p odd, the map sending a filtration-preserving outer
+automorphism of `SolvableQuotient K 3` to the one it induces on `SolvableQuotient K r` has a
+nontrivial kernel for `r = 1` and `r = 2`.
 
 #### Main statements
 
-* `exists_isFiltered_not_isInner_inducesIdentityAt_one`: part (a).
-* `exists_isFiltered_not_isInner_inducesIdentityAt_two`: part (c).
+* `exists_isFiltered_not_isInner_inducesIdentityAt_one`: the kernel at level `1`.
+* `exists_isFiltered_not_isInner_inducesIdentityAt_two`: the kernel at level `2`.
 
 #### Implementation notes
 
-* A finite extension of `ℚ_[p]` with `p` odd is a field `K` with `[ValuativeRel K]`,
+* A finite extension of ℚ_p with p odd is a field `K` with `[ValuativeRel K]`,
   `[TopologicalSpace K]` and `[IsNonarchimedeanLocalField K]`, `ringChar K = 0`, and odd residue
   characteristic. The residue field is written out as
   `IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))`.
-* Only parts (a) and (c) are stated. Part (b), and the clause of (c) beginning "in particular", are
-  stated through a construction on the tame tower that has no Lean form here yet.
 * The nontriviality of the kernel at level `r` is stated as the existence of a filtration-preserving
   automorphism of `SolvableQuotient K 3` that is not inner and induces the identity on
   `SolvableQuotient K r`. For `r = 1`, an automorphism of the abelian `SolvableQuotient K 1` is
@@ -604,18 +580,18 @@ open LocalFieldReconstruction
 
 variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
 
-/-- Part (a): the kernel at level `1` is nontrivial. For every finite extension `K` of `ℚ_[p]` with
-`p` odd, `SolvableQuotient K 3` carries a filtration-preserving automorphism that is not inner and
-induces the identity on the abelianization `SolvableQuotient K 1`. -/
+/-- For every finite extension `K` of ℚ_p with p odd, `SolvableQuotient K 3` carries a
+filtration-preserving automorphism that is not inner and induces the identity on the abelianization
+`SolvableQuotient K 1`. -/
 theorem exists_isFiltered_not_isInner_inducesIdentityAt_one (h₀ : ringChar K = 0)
     (h₂ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))) ≠ 2) :
     ∃ α : SolvableQuotient K 3 ≃ₜ* SolvableQuotient K 3,
       IsFiltered α ∧ ¬ IsInner α ∧ InducesIdentityAt α 1 :=
   sorry
 
-/-- Part (c): the kernel at level `2` is nontrivial. For every finite extension `K` of `ℚ_[p]` with
-`p` odd, `SolvableQuotient K 3` carries a filtration-preserving automorphism that is not inner and
-induces the identity on `SolvableQuotient K 2`. -/
+/-- For every finite extension `K` of ℚ_p with p odd, `SolvableQuotient K 3` carries a
+filtration-preserving automorphism that is not inner and induces the identity on
+`SolvableQuotient K 2`. -/
 theorem exists_isFiltered_not_isInner_inducesIdentityAt_two (h₀ : ringChar K = 0)
     (h₂ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))) ≠ 2) :
     ∃ α : SolvableQuotient K 3 ≃ₜ* SolvableQuotient K 3,
@@ -635,11 +611,10 @@ counterpart of [Hyeon 2025, Thm. 1.5][Hyeon2025].
 
 #### Main statements
 
-* `exists_realizes_of_isFiltered_of_ringChar_ne_zero`: part (b), the existence of the realizing
-  isomorphism.
+* `exists_realizes_of_isFiltered_of_ringChar_ne_zero`: the existence of the realizing isomorphism.
 * `eq_of_realizes_of_realizes_of_ringChar_ne_zero`,
-  `apply_algebraMap_eq_of_realizes_of_realizes_of_ringChar_ne_zero`: part (b), its uniqueness, for
-  `1 ≤ m` and on `K₀` for `m = 0`.
+  `apply_algebraMap_eq_of_realizes_of_realizes_of_ringChar_ne_zero`: its uniqueness, for `1 ≤ m` and
+  on `K₀` for `m = 0`.
 * `exists_realizes_of_isFiltered`, `eq_of_realizes_of_realizes`,
   `apply_algebraMap_eq_of_realizes_of_realizes`: the same for local fields `K₀`, `K₁` both of
   characteristic zero or both of positive characteristic, with this case and Hyeon's together,
@@ -647,13 +622,8 @@ counterpart of [Hyeon 2025, Thm. 1.5][Hyeon2025].
 
 #### Implementation notes
 
-* The uniqueness clause of part (b) is split in two by the value of `m`; the case `m = 0` is stated
-  at level `3`, that is, with `m + 3` and `m + 1` evaluated.
-
-#### References
-
-* [Hyeon2025] S.-H. Hyeon, *The m-step solvable anabelian geometry of mixed-characteristic local
-  fields*, J. Lond. Math. Soc. (2) **112** (2025), no. 6.
+* The uniqueness is split in two by the value of `m`; the case `m = 0` is stated at level `3`, that
+  is, with `m + 3` and `m + 1` evaluated.
 -/
 
 namespace LocalFieldReconstruction.MetabelianLossOfTwoLevels
@@ -664,7 +634,7 @@ variable (K₀ K₁ : Type)
     [Field K₀] [ValuativeRel K₀] [TopologicalSpace K₀] [IsNonarchimedeanLocalField K₀]
     [Field K₁] [ValuativeRel K₁] [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁]
 
-/-- Part (b), first clause, for every `m`: every filtered isomorphism
+/-- For every `m`, every filtered isomorphism
 `α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3)` has an isomorphism
 `θ : solvableField K₀ (m + 1) ≃+* solvableField K₁ (m + 1)` mapping `K₀` onto `K₁` and realizing the
 isomorphism `α` induces at level `m + 1`. -/
@@ -674,8 +644,8 @@ theorem exists_realizes_of_isFiltered_of_ringChar_ne_zero (m : ℕ) (h₀ : ring
     ∃ θ : solvableField K₀ (m + 1) ≃+* solvableField K₁ (m + 1), Realizes α θ :=
   sorry
 
-/-- Part (b), second clause, for `1 ≤ m`: the isomorphism
-`θ : solvableField K₀ (m + 1) ≃+* solvableField K₁ (m + 1)` realizing a filtered `α` is unique. -/
+/-- For `1 ≤ m`, the isomorphism `θ : solvableField K₀ (m + 1) ≃+* solvableField K₁ (m + 1)`
+realizing a filtered `α` is unique. -/
 theorem eq_of_realizes_of_realizes_of_ringChar_ne_zero (m : ℕ) (hm : 1 ≤ m) (h₀ : ringChar K₀ ≠ 0)
     (h₁ : ringChar K₁ ≠ 0) (α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3))
     (hα : IsFiltered α) {θ θ' : solvableField K₀ (m + 1) ≃+* solvableField K₁ (m + 1)}
@@ -683,9 +653,8 @@ theorem eq_of_realizes_of_realizes_of_ringChar_ne_zero (m : ℕ) (hm : 1 ≤ m) 
     θ = θ' :=
   sorry
 
-/-- Part (b), second clause, for `m = 0`: two isomorphisms
-`θ θ' : solvableField K₀ 1 ≃+* solvableField K₁ 1` realizing a filtered
-`α : SolvableQuotient K₀ 3 ≃ₜ* SolvableQuotient K₁ 3` agree on `K₀`. -/
+/-- For `m = 0`, two isomorphisms `θ θ' : solvableField K₀ 1 ≃+* solvableField K₁ 1` realizing a
+filtered `α : SolvableQuotient K₀ 3 ≃ₜ* SolvableQuotient K₁ 3` agree on `K₀`. -/
 theorem apply_algebraMap_eq_of_realizes_of_realizes_of_ringChar_ne_zero (h₀ : ringChar K₀ ≠ 0)
     (h₁ : ringChar K₁ ≠ 0) (α : SolvableQuotient K₀ 3 ≃ₜ* SolvableQuotient K₁ 3) (hα : IsFiltered α)
     {θ θ' : solvableField K₀ 1 ≃+* solvableField K₁ 1} (hθ : Realizes α θ) (hθ' : Realizes α θ')
@@ -693,10 +662,10 @@ theorem apply_algebraMap_eq_of_realizes_of_realizes_of_ringChar_ne_zero (h₀ : 
     θ (algebraMap K₀ _ a) = θ' (algebraMap K₀ _ a) :=
   sorry
 
-/-- Part (b), first clause, for local fields `K₀`, `K₁` both of characteristic zero or both of
-positive characteristic: the cases `exists_realizes_of_isFiltered_of_ringChar_eq_zero`
-([Hyeon 2025, Thm. 1.5][Hyeon2025]) and `exists_realizes_of_isFiltered_of_ringChar_ne_zero`
-together. -/
+/-- The existence of the realizing isomorphism, for local fields `K₀`, `K₁` both of characteristic
+zero or both of positive characteristic: the cases
+`exists_realizes_of_isFiltered_of_ringChar_eq_zero` ([Hyeon 2025, Thm. 1.5][Hyeon2025]) and
+`exists_realizes_of_isFiltered_of_ringChar_ne_zero` together. -/
 theorem exists_realizes_of_isFiltered (m : ℕ) (h : ringChar K₀ = 0 ↔ ringChar K₁ = 0)
     (α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3)) (hα : IsFiltered α) :
     ∃ θ : solvableField K₀ (m + 1) ≃+* solvableField K₁ (m + 1), Realizes α θ := by
@@ -704,10 +673,10 @@ theorem exists_realizes_of_isFiltered (m : ℕ) (h : ringChar K₀ = 0 ↔ ringC
   · exact exists_realizes_of_isFiltered_of_ringChar_eq_zero K₀ K₁ m h₀ (h.1 h₀) α hα
   · exact exists_realizes_of_isFiltered_of_ringChar_ne_zero K₀ K₁ m h₀ (mt h.2 h₀) α hα
 
-/-- Part (b), second clause, for `1 ≤ m`, for local fields `K₀`, `K₁` both of characteristic zero
-or both of positive characteristic: the cases `eq_of_realizes_of_realizes_of_ringChar_eq_zero`
-([Hyeon 2025, Thm. 1.5 (i)][Hyeon2025]) and `eq_of_realizes_of_realizes_of_ringChar_ne_zero`
-together. -/
+/-- The uniqueness of the realizing isomorphism for `1 ≤ m`, for local fields `K₀`, `K₁` both of
+characteristic zero or both of positive characteristic: the cases
+`eq_of_realizes_of_realizes_of_ringChar_eq_zero` ([Hyeon 2025, Thm. 1.5 (i)][Hyeon2025]) and
+`eq_of_realizes_of_realizes_of_ringChar_ne_zero` together. -/
 theorem eq_of_realizes_of_realizes (m : ℕ) (hm : 1 ≤ m) (h : ringChar K₀ = 0 ↔ ringChar K₁ = 0)
     (α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3)) (hα : IsFiltered α)
     {θ θ' : solvableField K₀ (m + 1) ≃+* solvableField K₁ (m + 1)} (hθ : Realizes α θ)
@@ -717,8 +686,8 @@ theorem eq_of_realizes_of_realizes (m : ℕ) (hm : 1 ≤ m) (h : ringChar K₀ =
   · exact eq_of_realizes_of_realizes_of_ringChar_eq_zero K₀ K₁ m hm h₀ (h.1 h₀) α hα hθ hθ'
   · exact eq_of_realizes_of_realizes_of_ringChar_ne_zero K₀ K₁ m hm h₀ (mt h.2 h₀) α hα hθ hθ'
 
-/-- Part (b), second clause, for `m = 0`, for local fields `K₀`, `K₁` both of characteristic zero
-or both of positive characteristic: the cases
+/-- The uniqueness on `K₀` of the realizing isomorphism for `m = 0`, for local fields `K₀`, `K₁`
+both of characteristic zero or both of positive characteristic: the cases
 `apply_algebraMap_eq_of_realizes_of_realizes_of_ringChar_eq_zero`
 ([Hyeon 2025, Thm. 1.5 (ii)][Hyeon2025]) and
 `apply_algebraMap_eq_of_realizes_of_realizes_of_ringChar_ne_zero` together. -/

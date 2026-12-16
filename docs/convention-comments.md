@@ -82,7 +82,7 @@ When rung 4 is used, the LaTeX inside it follows these conventions:
 
 - **Inline code in backticks** for every Lean identifier / declaration name, tactic, syntax fragment, and file name.
 - **Fenced code blocks** with triple backticks—used for displayed proof states, code snippets, and examples.
-- **Bulleted lists** with `-` followed by a space.
+- **Bulleted lists** with `*` followed by a space, as Mathlib writes them.
 - **Regular ASCII double quotes** `"..."` for quotes in prose. Do **not** use LaTeX-style `` ``...'' ``—that convention belongs in `.tex` sources, not in Lean comment blocks.
 - **Em dash `—`** (the literal Unicode glyph, not the LaTeX `---` / `--`) for parenthetical asides.
 
@@ -90,5 +90,5 @@ When rung 4 is used, the LaTeX inside it follows these conventions:
 
 - **Italics with single asterisks** for a term being defined or emphasized in prose: `*proof state*`, `*goal*`, `*commutative*`.
 - **Bold with double asterisks**, used sparingly: a named theorem or a major concept on first introduction (`**the mean value theorem**`), or in-sentence emphasis (`**nothing**`). Bold is *not* used to announce the source item a declaration transcribes—no `**Theorem 1** (p.5): …` opener—because that item is cited at the end of the docstring instead; see *Citing other works* in `./convention-documentation.md`.
-- **Headers** are the ones `./convention-documentation.md` uses: `#` for the file title, `##` for its structural subsections, `###` for a subtitle inside a sectioning comment below the module header.
+- **Headers** are the ones `./convention-documentation.md` uses: `#` for the file title, `##` for its structural subsections, `###` for a subtitle inside a sectioning comment below the module header, and `####` for the `Main statements` and `Implementation notes` of such a section. References are never listed per section: the file's one `## References` lists them all.
 - **Markdown links** of the form `[text](url)`, allowing italics to nest inside the link text—`[*Loogle*](https://loogle.lean-lang.org/)`.

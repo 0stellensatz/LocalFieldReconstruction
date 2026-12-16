@@ -15,14 +15,14 @@ The repository is meant to hold anabelian reconstruction results for local field
 
 - On the map ηᵐ from the automorphisms `K ≃+* K` to the filtered outer automorphisms of
   `SolvableQuotient K m`:
-  - Theorems:
+  - The author's results, unpublished:
     - η² is not surjective.
     - η³ is not surjective when `p ≠ 2`, in equal and in mixed characteristic.
-    - ηᵐ is surjective for every `m ≥ 4` when `K` is a finite extension of `ℚ_[p]` with `p` odd.
-  - Conjectures:
+    - ηᵐ is surjective for every `m ≥ 4` when `K` is a finite extension of ℚ_p with `p` odd.
+  - The author's conjectures:
     - η³ is not surjective when `p = 2`.
     - ηᵐ is surjective for every `m ≥ 4` when `K` has positive characteristic.
-- Mochizuki's theorem [Mochizuki 1997, Thm. 4.2]: for finite extensions `K`, `K'` of `ℚ_[p]`, the
+- Mochizuki's theorem [Mochizuki 1997, Thm. 4.2]: for finite extensions `K`, `K'` of ℚ_p, the
   map from the field isomorphisms `K ≃+* K'` to the outer isomorphisms between the absolute Galois
   groups that respect the upper ramification groups of positive index is a bijection
   (S. Mochizuki, *A version of the Grothendieck conjecture for p-adic local fields*, Internat. J.
@@ -65,10 +65,10 @@ loss of two levels are stated so far (*The targets*).
 
 ## The targets
 
-Each target states a published result, or the answer to one part of a question.
+Each target states a published result, or the author's answer to a question of their own.
 
 - `LocalFieldReconstruction.Galois`, on the absolute Galois groups:
-  - for finite extensions `K₀`, `K₁` of `ℚ_[p]` [Mochizuki 1997, Thm. 4.2]:
+  - for finite extensions `K₀`, `K₁` of ℚ_p [Mochizuki 1997, Thm. 4.2]:
     `exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero`, every isomorphism of the absolute Galois
     groups respecting the upper ramification groups of positive index is induced by a continuous
     field isomorphism `K₀ ≃+* K₁`; and `eq_of_conjugate_eq_of_ringChar_eq_zero`, two field
@@ -101,25 +101,25 @@ Each target states a published result, or the answer to one part of a question.
     open in [Hyeon 2025, p.5].
   - `not_etaSurjective_three`: η³ is not surjective, for every `K` of odd residue characteristic.
   - `etaSurjective_of_four_le_of_ringChar_eq_zero`, `etaSurjective_of_four_le_of_ringChar_ne_zero`:
-    ηᵐ is surjective for every `m ≥ 4`, for `K` finite over `ℚ_[p]` and, as conjectured, for `K` of
+    ηᵐ is surjective for every `m ≥ 4`, for `K` finite over ℚ_p and, as conjectured, for `K` of
     characteristic `p`, `p` odd; and `etaSurjective_of_four_le`, the two together, proved from them.
 - `LocalFieldReconstruction.FilteredWitnessEqualChar`, for an equicharacteristic local field `K`
   with `p` odd:
-  - (a) `exists_isFiltered_not_isInner_inducesIdentityAt_one`: `SolvableQuotient K 3` carries a
+  - `exists_isFiltered_not_isInner_inducesIdentityAt_one`: `SolvableQuotient K 3` carries a
     filtration-preserving automorphism that is not inner and induces the identity on the
     abelianization `SolvableQuotient K 1`.
-  - (c) `exists_isFiltered_not_isInner_inducesIdentityAt_two`: such an automorphism can be chosen to
+  - `exists_isFiltered_not_isInner_inducesIdentityAt_two`: such an automorphism can be chosen to
     induce the identity on `SolvableQuotient K 2`.
 - `LocalFieldReconstruction.FilteredWitnessMixedChar`: the same two targets, for `K` finite over
-  `ℚ_[p]` with `p` odd.
+  ℚ_p with `p` odd.
 - `LocalFieldReconstruction.MetabelianLossOfTwoLevels`, for equicharacteristic local fields `K₀`,
   `K₁`:
-  - (b) `exists_realizes_of_isFiltered_of_ringChar_ne_zero`: for every `m`, every filtered
+  - `exists_realizes_of_isFiltered_of_ringChar_ne_zero`: for every `m`, every filtered
     isomorphism `SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3)`, read at level
     `m + 1`, is realized by a field isomorphism
     `solvableField K₀ (m + 1) ≃+* solvableField K₁ (m + 1)` mapping `K₀` onto `K₁`
     (cf. [Hyeon 2025, Thm. 1.5]).
-  - (b′) `eq_of_realizes_of_realizes_of_ringChar_ne_zero`,
+  - `eq_of_realizes_of_realizes_of_ringChar_ne_zero`,
     `apply_algebraMap_eq_of_realizes_of_realizes_of_ringChar_ne_zero`: that isomorphism is unique
     for `1 ≤ m`, and its restriction to `K₀` unique for `m = 0`.
   - `exists_realizes_of_isFiltered`, `eq_of_realizes_of_realizes`,
