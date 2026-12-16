@@ -9,6 +9,7 @@ A topic repo is a standalone Lake package in a git repository with a remote, one
 ```
 <Repo>/
 ├── README.md            what is stated and proved, informally and with citations; building; Comparator
+├── AGENTS.md            one line pointing to docs/, for agents that read that file and no other
 ├── LICENSE              Apache-2.0, as Mathlib uses, so anything here can be upstreamed without relicensing
 ├── formalization.yaml   https://github.com/mathlib-initiative/formalization.yaml
 ├── comparator.json      Comparator's configuration (*Comparator*)
@@ -27,7 +28,7 @@ A topic repo is a standalone Lake package in a git repository with a remote, one
 - **`Challenge.lean`** states every target: for each question, the answer it conjectures, part by part (*Question targets*), for each source, the statements formalized, together with the definitions they are made over. It is the specification a reader checks against the literature, and the file that is reviewed line by line. It carries no docstrings: its statements are restated in `Main.lean` and the subject modules, and documented there (`./convention-documentation.md` § *In a topic repo*); Comparator compares kernel declarations, which a docstring is not part of.
 - **`Main.lean`** proves the targets, drawing on the subject modules, and is checked against `Challenge.lean` by Comparator (*Comparator*).
 
-A new repo copies `lakefile.toml`, `lean-toolchain`, `lake-manifest.json`, `LICENSE`, and `.gitignore` from an existing one, renaming the package and the library.
+A new repo copies `lakefile.toml`, `lean-toolchain`, `lake-manifest.json`, `LICENSE`, `.gitignore`, and `AGENTS.md` from an existing one, renaming the package and the library.
 
 ## Comparator
 
