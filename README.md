@@ -80,10 +80,13 @@ Each target states a published result, or the answer to one part of a question.
   - `exists_ringEquiv_eq_conjugate`: the two cases together, for local fields of the same
     characteristic and residue characteristic; proved from them.
 - `LocalFieldReconstruction.GaloisProP`, for local fields `K₀`, `K₁` of residue characteristic `p`
-  [Abrashkin 2010, Thm. A]: `exists_ringEquiv_eq_conjugate`, every isomorphism
-  `ProPQuotient K₀ p ≃ₜ* ProPQuotient K₁ p` respecting the upper ramification filtrations is
-  induced by an isomorphism of the maximal `p`-extensions `pExtension K₀ p ≃+* pExtension K₁ p`
-  extending a continuous field isomorphism `K₀ ≃+* K₁`.
+  [Abrashkin 2010, Thm. A]: every isomorphism `ProPQuotient K₀ p ≃ₜ* ProPQuotient K₁ p` respecting
+  the upper ramification filtrations is induced by an isomorphism of the maximal `p`-extensions
+  `pExtension K₀ p ≃+* pExtension K₁ p` extending a continuous field isomorphism `K₀ ≃+* K₁`:
+  `exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero` for `K₀` of characteristic zero
+  [Abrashkin 2010, §7], `exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero` for `K₀` of positive
+  characteristic [Abrashkin 2010, §6], and `exists_ringEquiv_eq_conjugate`, the two together,
+  proved from them.
 - `LocalFieldReconstruction.MetabelianMixedChar`, for mixed-characteristic local fields `K₀`, `K₁`
   [Hyeon 2025, Thm. 1.4]: `nonempty_ringEquiv_of_isFiltered`, a filtered isomorphism
   `SolvableQuotient K₀ 2 ≃ₜ* SolvableQuotient K₁ 2` forces `K₀ ≃+* K₁` to be nonempty.

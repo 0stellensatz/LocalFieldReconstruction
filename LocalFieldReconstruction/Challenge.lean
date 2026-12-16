@@ -115,9 +115,11 @@ namespace LocalFieldReconstruction.Galois
 
 open LocalFieldReconstruction
 
-theorem exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero (K₀ K₁ : Type)
-    [Field K₀] [ValuativeRel K₀] [TopologicalSpace K₀] [IsNonarchimedeanLocalField K₀] [Field K₁]
-    [ValuativeRel K₁] [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁] (h₀ : ringChar K₀ = 0)
+variable (K₀ K₁ : Type)
+    [Field K₀] [ValuativeRel K₀] [TopologicalSpace K₀] [IsNonarchimedeanLocalField K₀]
+    [Field K₁] [ValuativeRel K₁] [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁]
+
+theorem exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero (h₀ : ringChar K₀ = 0)
     (h₁ : ringChar K₁ = 0)
     (hp : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K₀))) =
       ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K₁))))
@@ -131,10 +133,7 @@ theorem exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero (K₀ K₁ : Type)
         ∀ σ, α σ = conjugate f θ hθ σ :=
   sorry
 
-theorem eq_of_conjugate_eq_of_ringChar_eq_zero (K₀ K₁ : Type)
-    [Field K₀] [ValuativeRel K₀] [TopologicalSpace K₀] [IsNonarchimedeanLocalField K₀] [Field K₁]
-    [ValuativeRel K₁] [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁] (h₀ : ringChar K₀ = 0)
-    (h₁ : ringChar K₁ = 0)
+theorem eq_of_conjugate_eq_of_ringChar_eq_zero (h₀ : ringChar K₀ = 0) (h₁ : ringChar K₁ = 0)
     {f f' : K₀ ≃+* K₁} {θ θ' : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁}
     (hθ : ∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a))
     (hθ' : ∀ a : K₀, θ' (algebraMap K₀ _ a) = algebraMap K₁ _ (f' a))
@@ -148,9 +147,11 @@ namespace LocalFieldReconstruction.Galois
 
 open LocalFieldReconstruction
 
-theorem exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero (K₀ K₁ : Type)
-    [Field K₀] [ValuativeRel K₀] [TopologicalSpace K₀] [IsNonarchimedeanLocalField K₀] [Field K₁]
-    [ValuativeRel K₁] [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁] (h₀ : ringChar K₀ ≠ 0)
+variable (K₀ K₁ : Type)
+    [Field K₀] [ValuativeRel K₀] [TopologicalSpace K₀] [IsNonarchimedeanLocalField K₀]
+    [Field K₁] [ValuativeRel K₁] [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁]
+
+theorem exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero (h₀ : ringChar K₀ ≠ 0)
     (h₁ : ringChar K₁ = ringChar K₀)
     (α : Field.absoluteGaloisGroup K₀ ≃ₜ* Field.absoluteGaloisGroup K₁)
     (hα : ∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 ≤ (v : ℝ) →
@@ -162,10 +163,7 @@ theorem exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero (K₀ K₁ : Type)
         ∀ σ, α σ = conjugate f θ hθ σ :=
   sorry
 
-theorem exists_ringEquiv_eq_conjugate (K₀ K₁ : Type) [Field K₀] [ValuativeRel K₀]
-    [TopologicalSpace K₀] [IsNonarchimedeanLocalField K₀] [Field K₁] [ValuativeRel K₁]
-    [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁]
-    (hchar : ringChar K₀ = ringChar K₁)
+theorem exists_ringEquiv_eq_conjugate (hchar : ringChar K₀ = ringChar K₁)
     (hp : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K₀))) =
       ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K₁))))
     (α : Field.absoluteGaloisGroup K₀ ≃ₜ* Field.absoluteGaloisGroup K₁)
@@ -184,9 +182,39 @@ namespace LocalFieldReconstruction.GaloisProP
 
 open LocalFieldReconstruction
 
-theorem exists_ringEquiv_eq_conjugate (p : ℕ) (K₀ K₁ : Type) [Field K₀] [ValuativeRel K₀]
-    [TopologicalSpace K₀] [IsNonarchimedeanLocalField K₀] [Field K₁] [ValuativeRel K₁]
-    [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁]
+variable (K₀ K₁ : Type)
+    [Field K₀] [ValuativeRel K₀] [TopologicalSpace K₀] [IsNonarchimedeanLocalField K₀]
+    [Field K₁] [ValuativeRel K₁] [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁]
+
+theorem exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero (p : ℕ) (hK : ringChar K₀ = 0)
+    (h₀ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K₀))) = p)
+    (h₁ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K₁))) = p)
+    (g : ProPQuotient K₀ p ≃ₜ* ProPQuotient K₁ p)
+    (hg : ∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 ≤ (v : ℝ) →
+      (proPFiltration K₀ p v).map (g : ProPQuotient K₀ p →* ProPQuotient K₁ p) =
+        proPFiltration K₁ p v) :
+    ∃ f : K₀ ≃+* K₁, Continuous f ∧ ∃ θ : pExtension K₀ p ≃+* pExtension K₁ p,
+      (∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a)) ∧
+        ∀ (σ : Field.absoluteGaloisGroup K₀) (τ : Field.absoluteGaloisGroup K₁),
+          g (QuotientGroup.mk σ) = QuotientGroup.mk τ →
+            ∀ x y : pExtension K₀ p, galoisAut σ x = y → galoisAut τ (θ x) = θ y :=
+  sorry
+
+theorem exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero (p : ℕ) (hK : ringChar K₀ ≠ 0)
+    (h₀ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K₀))) = p)
+    (h₁ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K₁))) = p)
+    (g : ProPQuotient K₀ p ≃ₜ* ProPQuotient K₁ p)
+    (hg : ∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 ≤ (v : ℝ) →
+      (proPFiltration K₀ p v).map (g : ProPQuotient K₀ p →* ProPQuotient K₁ p) =
+        proPFiltration K₁ p v) :
+    ∃ f : K₀ ≃+* K₁, Continuous f ∧ ∃ θ : pExtension K₀ p ≃+* pExtension K₁ p,
+      (∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a)) ∧
+        ∀ (σ : Field.absoluteGaloisGroup K₀) (τ : Field.absoluteGaloisGroup K₁),
+          g (QuotientGroup.mk σ) = QuotientGroup.mk τ →
+            ∀ x y : pExtension K₀ p, galoisAut σ x = y → galoisAut τ (θ x) = θ y :=
+  sorry
+
+theorem exists_ringEquiv_eq_conjugate (p : ℕ)
     (h₀ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K₀))) = p)
     (h₁ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K₁))) = p)
     (g : ProPQuotient K₀ p ≃ₜ* ProPQuotient K₁ p)
@@ -206,10 +234,11 @@ namespace LocalFieldReconstruction.MetabelianMixedChar
 
 open LocalFieldReconstruction
 
-theorem nonempty_ringEquiv_of_isFiltered (K₀ K₁ : Type) [Field K₀] [ValuativeRel K₀]
-    [TopologicalSpace K₀] [IsNonarchimedeanLocalField K₀] [Field K₁] [ValuativeRel K₁]
-    [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁] (h₀ : ringChar K₀ = 0)
-    (h₁ : ringChar K₁ = 0)
+variable (K₀ K₁ : Type)
+    [Field K₀] [ValuativeRel K₀] [TopologicalSpace K₀] [IsNonarchimedeanLocalField K₀]
+    [Field K₁] [ValuativeRel K₁] [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁]
+
+theorem nonempty_ringEquiv_of_isFiltered (h₀ : ringChar K₀ = 0) (h₁ : ringChar K₁ = 0)
     (α : SolvableQuotient K₀ 2 ≃ₜ* SolvableQuotient K₁ 2) (hα : IsFiltered α) :
     Nonempty (K₀ ≃+* K₁) :=
   sorry
@@ -220,31 +249,27 @@ namespace LocalFieldReconstruction.MetabelianLossOfTwoLevels
 
 open LocalFieldReconstruction
 
-theorem exists_realizes_of_isFiltered_of_ringChar_eq_zero (m : ℕ) (K₀ K₁ : Type)
-    [Field K₀] [ValuativeRel K₀] [TopologicalSpace K₀] [IsNonarchimedeanLocalField K₀] [Field K₁]
-    [ValuativeRel K₁] [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁] (h₀ : ringChar K₀ = 0)
-    (h₁ : ringChar K₁ = 0)
-    (α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3)) (hα : IsFiltered α) :
+variable (K₀ K₁ : Type)
+    [Field K₀] [ValuativeRel K₀] [TopologicalSpace K₀] [IsNonarchimedeanLocalField K₀]
+    [Field K₁] [ValuativeRel K₁] [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁]
+
+theorem exists_realizes_of_isFiltered_of_ringChar_eq_zero (m : ℕ) (h₀ : ringChar K₀ = 0)
+    (h₁ : ringChar K₁ = 0) (α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3))
+    (hα : IsFiltered α) :
     ∃ θ : solvableField K₀ (m + 1) ≃+* solvableField K₁ (m + 1), Realizes α θ :=
   sorry
 
-theorem eq_of_realizes_of_realizes_of_ringChar_eq_zero (m : ℕ) (hm : 1 ≤ m) (K₀ K₁ : Type)
-    [Field K₀] [ValuativeRel K₀] [TopologicalSpace K₀] [IsNonarchimedeanLocalField K₀] [Field K₁]
-    [ValuativeRel K₁] [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁] (h₀ : ringChar K₀ = 0)
-    (h₁ : ringChar K₁ = 0)
-    (α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3)) (hα : IsFiltered α)
-    {θ θ' : solvableField K₀ (m + 1) ≃+* solvableField K₁ (m + 1)} (hθ : Realizes α θ)
-    (hθ' : Realizes α θ') :
+theorem eq_of_realizes_of_realizes_of_ringChar_eq_zero (m : ℕ) (hm : 1 ≤ m) (h₀ : ringChar K₀ = 0)
+    (h₁ : ringChar K₁ = 0) (α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3))
+    (hα : IsFiltered α) {θ θ' : solvableField K₀ (m + 1) ≃+* solvableField K₁ (m + 1)}
+    (hθ : Realizes α θ) (hθ' : Realizes α θ') :
     θ = θ' :=
   sorry
 
-theorem apply_algebraMap_eq_of_realizes_of_realizes_of_ringChar_eq_zero (K₀ K₁ : Type)
-    [Field K₀] [ValuativeRel K₀] [TopologicalSpace K₀] [IsNonarchimedeanLocalField K₀] [Field K₁]
-    [ValuativeRel K₁] [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁] (h₀ : ringChar K₀ = 0)
-    (h₁ : ringChar K₁ = 0)
-    (α : SolvableQuotient K₀ 3 ≃ₜ* SolvableQuotient K₁ 3) (hα : IsFiltered α)
-    {θ θ' : solvableField K₀ 1 ≃+* solvableField K₁ 1} (hθ : Realizes α θ)
-    (hθ' : Realizes α θ') (a : K₀) :
+theorem apply_algebraMap_eq_of_realizes_of_realizes_of_ringChar_eq_zero (h₀ : ringChar K₀ = 0)
+    (h₁ : ringChar K₁ = 0) (α : SolvableQuotient K₀ 3 ≃ₜ* SolvableQuotient K₁ 3) (hα : IsFiltered α)
+    {θ θ' : solvableField K₀ 1 ≃+* solvableField K₁ 1} (hθ : Realizes α θ) (hθ' : Realizes α θ')
+    (a : K₀) :
     θ (algebraMap K₀ _ a) = θ' (algebraMap K₀ _ a) :=
   sorry
 
@@ -267,16 +292,16 @@ namespace LocalFieldReconstruction.FilteredWitnessEqualChar
 
 open LocalFieldReconstruction
 
-theorem exists_isFiltered_not_isInner_inducesIdentityAt_one (K : Type) [Field K]
-    [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
-    (h₀ : ringChar K ≠ 0) (h₂ : ringChar K ≠ 2) :
+variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
+
+theorem exists_isFiltered_not_isInner_inducesIdentityAt_one (h₀ : ringChar K ≠ 0)
+    (h₂ : ringChar K ≠ 2) :
     ∃ α : SolvableQuotient K 3 ≃ₜ* SolvableQuotient K 3,
       IsFiltered α ∧ ¬ IsInner α ∧ InducesIdentityAt α 1 :=
   sorry
 
-theorem exists_isFiltered_not_isInner_inducesIdentityAt_two (K : Type) [Field K]
-    [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
-    (h₀ : ringChar K ≠ 0) (h₂ : ringChar K ≠ 2) :
+theorem exists_isFiltered_not_isInner_inducesIdentityAt_two (h₀ : ringChar K ≠ 0)
+    (h₂ : ringChar K ≠ 2) :
     ∃ α : SolvableQuotient K 3 ≃ₜ* SolvableQuotient K 3,
       IsFiltered α ∧ ¬ IsInner α ∧ InducesIdentityAt α 2 :=
   sorry
@@ -287,17 +312,15 @@ namespace LocalFieldReconstruction.FilteredWitnessMixedChar
 
 open LocalFieldReconstruction
 
-theorem exists_isFiltered_not_isInner_inducesIdentityAt_one (K : Type) [Field K]
-    [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
-    (h₀ : ringChar K = 0)
+variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
+
+theorem exists_isFiltered_not_isInner_inducesIdentityAt_one (h₀ : ringChar K = 0)
     (h₂ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))) ≠ 2) :
     ∃ α : SolvableQuotient K 3 ≃ₜ* SolvableQuotient K 3,
       IsFiltered α ∧ ¬ IsInner α ∧ InducesIdentityAt α 1 :=
   sorry
 
-theorem exists_isFiltered_not_isInner_inducesIdentityAt_two (K : Type) [Field K]
-    [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
-    (h₀ : ringChar K = 0)
+theorem exists_isFiltered_not_isInner_inducesIdentityAt_two (h₀ : ringChar K = 0)
     (h₂ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))) ≠ 2) :
     ∃ α : SolvableQuotient K 3 ≃ₜ* SolvableQuotient K 3,
       IsFiltered α ∧ ¬ IsInner α ∧ InducesIdentityAt α 2 :=
@@ -309,59 +332,46 @@ namespace LocalFieldReconstruction.MetabelianLossOfTwoLevels
 
 open LocalFieldReconstruction
 
-theorem exists_realizes_of_isFiltered_of_ringChar_ne_zero (m : ℕ) (K₀ K₁ : Type)
-    [Field K₀] [ValuativeRel K₀] [TopologicalSpace K₀] [IsNonarchimedeanLocalField K₀] [Field K₁]
-    [ValuativeRel K₁] [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁] (h₀ : ringChar K₀ ≠ 0)
-    (h₁ : ringChar K₁ ≠ 0)
-    (α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3)) (hα : IsFiltered α) :
+variable (K₀ K₁ : Type)
+    [Field K₀] [ValuativeRel K₀] [TopologicalSpace K₀] [IsNonarchimedeanLocalField K₀]
+    [Field K₁] [ValuativeRel K₁] [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁]
+
+theorem exists_realizes_of_isFiltered_of_ringChar_ne_zero (m : ℕ) (h₀ : ringChar K₀ ≠ 0)
+    (h₁ : ringChar K₁ ≠ 0) (α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3))
+    (hα : IsFiltered α) :
     ∃ θ : solvableField K₀ (m + 1) ≃+* solvableField K₁ (m + 1), Realizes α θ :=
   sorry
 
-theorem eq_of_realizes_of_realizes_of_ringChar_ne_zero (m : ℕ) (hm : 1 ≤ m) (K₀ K₁ : Type)
-    [Field K₀] [ValuativeRel K₀] [TopologicalSpace K₀] [IsNonarchimedeanLocalField K₀] [Field K₁]
-    [ValuativeRel K₁] [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁] (h₀ : ringChar K₀ ≠ 0)
-    (h₁ : ringChar K₁ ≠ 0)
-    (α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3)) (hα : IsFiltered α)
-    {θ θ' : solvableField K₀ (m + 1) ≃+* solvableField K₁ (m + 1)} (hθ : Realizes α θ)
-    (hθ' : Realizes α θ') :
+theorem eq_of_realizes_of_realizes_of_ringChar_ne_zero (m : ℕ) (hm : 1 ≤ m) (h₀ : ringChar K₀ ≠ 0)
+    (h₁ : ringChar K₁ ≠ 0) (α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3))
+    (hα : IsFiltered α) {θ θ' : solvableField K₀ (m + 1) ≃+* solvableField K₁ (m + 1)}
+    (hθ : Realizes α θ) (hθ' : Realizes α θ') :
     θ = θ' :=
   sorry
 
-theorem apply_algebraMap_eq_of_realizes_of_realizes_of_ringChar_ne_zero (K₀ K₁ : Type)
-    [Field K₀] [ValuativeRel K₀] [TopologicalSpace K₀] [IsNonarchimedeanLocalField K₀] [Field K₁]
-    [ValuativeRel K₁] [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁] (h₀ : ringChar K₀ ≠ 0)
-    (h₁ : ringChar K₁ ≠ 0)
-    (α : SolvableQuotient K₀ 3 ≃ₜ* SolvableQuotient K₁ 3) (hα : IsFiltered α)
-    {θ θ' : solvableField K₀ 1 ≃+* solvableField K₁ 1} (hθ : Realizes α θ)
-    (hθ' : Realizes α θ') (a : K₀) :
+theorem apply_algebraMap_eq_of_realizes_of_realizes_of_ringChar_ne_zero (h₀ : ringChar K₀ ≠ 0)
+    (h₁ : ringChar K₁ ≠ 0) (α : SolvableQuotient K₀ 3 ≃ₜ* SolvableQuotient K₁ 3) (hα : IsFiltered α)
+    {θ θ' : solvableField K₀ 1 ≃+* solvableField K₁ 1} (hθ : Realizes α θ) (hθ' : Realizes α θ')
+    (a : K₀) :
     θ (algebraMap K₀ _ a) = θ' (algebraMap K₀ _ a) :=
   sorry
 
-theorem exists_realizes_of_isFiltered (m : ℕ) (K₀ K₁ : Type)
-    [Field K₀] [ValuativeRel K₀] [TopologicalSpace K₀] [IsNonarchimedeanLocalField K₀] [Field K₁]
-    [ValuativeRel K₁] [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁]
-    (h : ringChar K₀ = 0 ↔ ringChar K₁ = 0)
+theorem exists_realizes_of_isFiltered (m : ℕ) (h : ringChar K₀ = 0 ↔ ringChar K₁ = 0)
     (α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3)) (hα : IsFiltered α) :
     ∃ θ : solvableField K₀ (m + 1) ≃+* solvableField K₁ (m + 1), Realizes α θ :=
   sorry
 
-theorem eq_of_realizes_of_realizes (m : ℕ) (hm : 1 ≤ m) (K₀ K₁ : Type)
-    [Field K₀] [ValuativeRel K₀] [TopologicalSpace K₀] [IsNonarchimedeanLocalField K₀] [Field K₁]
-    [ValuativeRel K₁] [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁]
-    (h : ringChar K₀ = 0 ↔ ringChar K₁ = 0)
+theorem eq_of_realizes_of_realizes (m : ℕ) (hm : 1 ≤ m) (h : ringChar K₀ = 0 ↔ ringChar K₁ = 0)
     (α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3)) (hα : IsFiltered α)
     {θ θ' : solvableField K₀ (m + 1) ≃+* solvableField K₁ (m + 1)} (hθ : Realizes α θ)
     (hθ' : Realizes α θ') :
     θ = θ' :=
   sorry
 
-theorem apply_algebraMap_eq_of_realizes_of_realizes (K₀ K₁ : Type)
-    [Field K₀] [ValuativeRel K₀] [TopologicalSpace K₀] [IsNonarchimedeanLocalField K₀] [Field K₁]
-    [ValuativeRel K₁] [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁]
-    (h : ringChar K₀ = 0 ↔ ringChar K₁ = 0)
+theorem apply_algebraMap_eq_of_realizes_of_realizes (h : ringChar K₀ = 0 ↔ ringChar K₁ = 0)
     (α : SolvableQuotient K₀ 3 ≃ₜ* SolvableQuotient K₁ 3) (hα : IsFiltered α)
-    {θ θ' : solvableField K₀ 1 ≃+* solvableField K₁ 1} (hθ : Realizes α θ)
-    (hθ' : Realizes α θ') (a : K₀) :
+    {θ θ' : solvableField K₀ 1 ≃+* solvableField K₁ 1} (hθ : Realizes α θ) (hθ' : Realizes α θ')
+    (a : K₀) :
     θ (algebraMap K₀ _ a) = θ' (algebraMap K₀ _ a) :=
   sorry
 
