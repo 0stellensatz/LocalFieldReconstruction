@@ -42,9 +42,9 @@ The repository is meant to hold anabelian reconstruction results for local field
 - Reconstruction with a loss of two levels in equal characteristic, the counterpart of
   [Hyeon 2025, Thm. 1.5].
 
-Of these, Mochizuki's theorem, both forms of Abrashkin's, Hyeon's, the non-surjectivity of η² in
-equal characteristic, that of η³ for `p ≠ 2`, and the reconstruction with a loss of two levels are
-stated so far (*The targets*).
+Of these, Mochizuki's theorem, both forms of Abrashkin's, Hyeon's, the non-surjectivity of η², that
+of η³ for `p ≠ 2`, the surjectivity of ηᵐ for `m ≥ 4` and `p` odd, and the reconstruction with a
+loss of two levels are stated so far (*The targets*).
 
 ## Layout
 
@@ -95,10 +95,14 @@ Each target states a published result, or the answer to one part of a question.
   `eq_of_realizes_of_realizes_of_ringChar_eq_zero`,
   `apply_algebraMap_eq_of_realizes_of_realizes_of_ringChar_eq_zero`, the statements below for
   equicharacteristic fields, with `ringChar K = 0`.
-- `LocalFieldReconstruction.MetabelianEqualChar`, for equicharacteristic local fields `K₀`, `K₁`:
-  `not_forall_etaSurjective_and_etaInjective_two`: η², from the isomorphisms `K₀ ≃+* K₁` to the
-  filtered outer isomorphisms between `SolvableQuotient K₀ 2` and `SolvableQuotient K₁ 2`, is not
-  bijective for all `K₀`, `K₁`.
+- `LocalFieldReconstruction.EtaSurjectivity`, on ηᵐ, from the continuous automorphisms of a
+  nonarchimedean local field `K` to the filtered outer automorphisms of `SolvableQuotient K m`:
+  - `not_etaSurjective_two`: η² is not surjective, for every `K`; this answers the question left
+    open in [Hyeon 2025, p.5].
+  - `not_etaSurjective_three`: η³ is not surjective, for every `K` of odd residue characteristic.
+  - `etaSurjective_of_four_le_of_ringChar_eq_zero`, `etaSurjective_of_four_le_of_ringChar_ne_zero`:
+    ηᵐ is surjective for every `m ≥ 4`, for `K` finite over `ℚ_[p]` and for `K` of characteristic
+    `p`, `p` odd; and `etaSurjective_of_four_le`, the two together, proved from them.
 - `LocalFieldReconstruction.FilteredWitnessEqualChar`, for an equicharacteristic local field `K`
   with `p` odd:
   - (a) `exists_isFiltered_not_isInner_inducesIdentityAt_one`: `SolvableQuotient K 3` carries a

@@ -13,8 +13,8 @@ The targets of the repository, documented, to be proved, in three parts:
   `ProPQuotient K p`.
 * *The `m`-step solvable theory*: for the maximal `m`-step solvable quotients
   `SolvableQuotient K m`, the published theorems of Hyeon in mixed characteristic, the failure of
-  the bijectivity of η² and η³, and the reconstruction with a loss of two levels in equal
-  characteristic.
+  the surjectivity of η² and η³ and its return from η⁴ on, and the reconstruction with a loss of
+  two levels in equal characteristic.
 -/
 
 /-! ## Reconstruction from the absolute Galois group -/
@@ -427,40 +427,89 @@ theorem apply_algebraMap_eq_of_realizes_of_realizes_of_ringChar_eq_zero (h₀ : 
 end LocalFieldReconstruction.MetabelianLossOfTwoLevels
 
 /-!
-### Metabelian geometricity in equal characteristic
+### The surjectivity of ηᵐ
 
-For equicharacteristic local fields `K₀`, `K₁`, the map η² from continuous field isomorphisms
-`K₀ ≃+* K₁` to filtered isomorphisms `SolvableQuotient K₀ 2 ≃ₜ* SolvableQuotient K₁ 2` modulo inner
-ones is not bijective in general.
+For a nonarchimedean local field `K` and a level `m`, ηᵐ goes from the continuous field
+automorphisms of `K` to the filtered automorphisms of `SolvableQuotient K m` modulo inner ones. It
+is not surjective at the levels `2` and `3`, and surjective from the level `4` on, for odd residue
+characteristic. At the level `2` this answers in the negative
+the question left open in [Hyeon 2025, p.5][Hyeon2025], whether a filtered isomorphism of the
+metabelian quotients need be geometric.
 
 #### Main statements
 
-* `not_forall_etaSurjective_and_etaInjective_two`: η² is not bijective for all pairs of
-  equicharacteristic local fields.
+* `not_etaSurjective_two`: η² is not surjective, for every `K`.
+* `not_etaSurjective_three`: η³ is not surjective, for every `K` of odd residue characteristic.
+* `etaSurjective_of_four_le_of_ringChar_eq_zero`, `etaSurjective_of_four_le_of_ringChar_ne_zero`:
+  ηᵐ is surjective for every `m ≥ 4`, in mixed and in equal characteristic, `p` odd.
+* `etaSurjective_of_four_le`: the two cases together, proved from them.
 
 #### Implementation notes
 
-* An equicharacteristic local field is a field `K` with `[ValuativeRel K]`, `[TopologicalSpace K]`
-  and `[IsNonarchimedeanLocalField K]`, and `ringChar K ≠ 0`. The fields range over `Type`: every
-  local field is isomorphic to one there, and every notion here is carried across a field
-  isomorphism.
-* The statement is the negation of the bijectivity of η² for all pairs `K₀`, `K₁`, as the question
-  was posed; what fails is the surjectivity.
+* Each statement is made for one field, `K₀ = K₁ = K`: between fields that are not isomorphic, ηᵐ
+  has an empty domain, and its failure to be surjective says nothing of interest.
+* η² is stated in no characteristic in particular: the automorphism is built on the tame quotient
+  of `Field.absoluteGaloisGroup K` alike in both.
+* η³ is stated for odd residue characteristic, written
+  `ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))) ≠ 2` in both
+  characteristics; for residue characteristic `2` the question is open. The statement follows from
+  part (a) of `LocalFieldReconstruction.FilteredWitnessEqualChar` and
+  `LocalFieldReconstruction.FilteredWitnessMixedChar`, since a class that is not inner and induces
+  the identity on `SolvableQuotient K 1` is not geometric.
+* Only the surjectivity is stated. The injectivity of ηᵐ holds at every level, from local class
+  field theory, but is not a target here.
+
+#### References
+
+* [Hyeon2025] S.-H. Hyeon, *The m-step solvable anabelian geometry of mixed-characteristic local
+  fields*, J. Lond. Math. Soc. (2) **112** (2025), no. 6.
 -/
 
-namespace LocalFieldReconstruction.MetabelianEqualChar
+namespace LocalFieldReconstruction.EtaSurjectivity
 
 open LocalFieldReconstruction
 
-/-- η² is not bijective for all equicharacteristic local fields `K₀`, `K₁`. -/
-theorem not_forall_etaSurjective_and_etaInjective_two :
-    ¬ ∀ (K₀ K₁ : Type) [Field K₀] [ValuativeRel K₀] [TopologicalSpace K₀]
-      [IsNonarchimedeanLocalField K₀] [Field K₁] [ValuativeRel K₁] [TopologicalSpace K₁]
-      [IsNonarchimedeanLocalField K₁], ringChar K₀ ≠ 0 → ringChar K₁ ≠ 0 →
-        EtaSurjective K₀ K₁ 2 ∧ EtaInjective K₀ K₁ 2 :=
+variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
+
+/-- η², from the continuous field automorphisms of `K` to the filtered automorphisms of
+`SolvableQuotient K 2` modulo inner ones, is not surjective, for every nonarchimedean local field
+`K`. -/
+theorem not_etaSurjective_two : ¬ EtaSurjective K K 2 :=
   sorry
 
-end LocalFieldReconstruction.MetabelianEqualChar
+/-- η³, from the continuous field automorphisms of `K` to the filtered automorphisms of
+`SolvableQuotient K 3` modulo inner ones, is not surjective, for every nonarchimedean local field
+`K` of odd residue characteristic. -/
+theorem not_etaSurjective_three
+    (h₂ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))) ≠ 2) :
+    ¬ EtaSurjective K K 3 :=
+  sorry
+
+/-- For `4 ≤ m`, ηᵐ is surjective for every finite extension `K` of `ℚ_[p]` with `p` odd: every
+filtered automorphism of `SolvableQuotient K m` has a geometric class. -/
+theorem etaSurjective_of_four_le_of_ringChar_eq_zero (m : ℕ) (hm : 4 ≤ m) (h₀ : ringChar K = 0)
+    (h₂ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))) ≠ 2) :
+    EtaSurjective K K m :=
+  sorry
+
+/-- For `4 ≤ m`, ηᵐ is surjective for every equicharacteristic local field `K` of odd
+characteristic: every filtered automorphism of `SolvableQuotient K m` has a geometric class. -/
+theorem etaSurjective_of_four_le_of_ringChar_ne_zero (m : ℕ) (hm : 4 ≤ m) (h₀ : ringChar K ≠ 0)
+    (h₂ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))) ≠ 2) :
+    EtaSurjective K K m :=
+  sorry
+
+/-- For `4 ≤ m`, ηᵐ is surjective for every nonarchimedean local field `K` of odd residue
+characteristic: the cases `etaSurjective_of_four_le_of_ringChar_eq_zero` and
+`etaSurjective_of_four_le_of_ringChar_ne_zero` together. -/
+theorem etaSurjective_of_four_le (m : ℕ) (hm : 4 ≤ m)
+    (h₂ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))) ≠ 2) :
+    EtaSurjective K K m := by
+  by_cases h₀ : ringChar K = 0
+  · exact etaSurjective_of_four_le_of_ringChar_eq_zero K m hm h₀ h₂
+  · exact etaSurjective_of_four_le_of_ringChar_ne_zero K m hm h₀ h₂
+
+end LocalFieldReconstruction.EtaSurjectivity
 
 /-!
 ### A filtered witness on `SolvableQuotient K 3` in equal characteristic

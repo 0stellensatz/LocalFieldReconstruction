@@ -275,18 +275,36 @@ theorem apply_algebraMap_eq_of_realizes_of_realizes_of_ringChar_eq_zero (h₀ : 
 
 end LocalFieldReconstruction.MetabelianLossOfTwoLevels
 
-namespace LocalFieldReconstruction.MetabelianEqualChar
+namespace LocalFieldReconstruction.EtaSurjectivity
 
 open LocalFieldReconstruction
 
-theorem not_forall_etaSurjective_and_etaInjective_two :
-    ¬ ∀ (K₀ K₁ : Type) [Field K₀] [ValuativeRel K₀] [TopologicalSpace K₀]
-      [IsNonarchimedeanLocalField K₀] [Field K₁] [ValuativeRel K₁] [TopologicalSpace K₁]
-      [IsNonarchimedeanLocalField K₁], ringChar K₀ ≠ 0 → ringChar K₁ ≠ 0 →
-        EtaSurjective K₀ K₁ 2 ∧ EtaInjective K₀ K₁ 2 :=
+variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
+
+theorem not_etaSurjective_two : ¬ EtaSurjective K K 2 :=
   sorry
 
-end LocalFieldReconstruction.MetabelianEqualChar
+theorem not_etaSurjective_three
+    (h₂ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))) ≠ 2) :
+    ¬ EtaSurjective K K 3 :=
+  sorry
+
+theorem etaSurjective_of_four_le_of_ringChar_eq_zero (m : ℕ) (hm : 4 ≤ m) (h₀ : ringChar K = 0)
+    (h₂ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))) ≠ 2) :
+    EtaSurjective K K m :=
+  sorry
+
+theorem etaSurjective_of_four_le_of_ringChar_ne_zero (m : ℕ) (hm : 4 ≤ m) (h₀ : ringChar K ≠ 0)
+    (h₂ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))) ≠ 2) :
+    EtaSurjective K K m :=
+  sorry
+
+theorem etaSurjective_of_four_le (m : ℕ) (hm : 4 ≤ m)
+    (h₂ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))) ≠ 2) :
+    EtaSurjective K K m :=
+  sorry
+
+end LocalFieldReconstruction.EtaSurjectivity
 
 namespace LocalFieldReconstruction.FilteredWitnessEqualChar
 
