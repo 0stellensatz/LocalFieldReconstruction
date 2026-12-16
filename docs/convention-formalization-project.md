@@ -15,6 +15,8 @@ A topic repo is a standalone Lake package in a git repository with a remote, one
 ├── formalization.yaml   https://github.com/mathlib-initiative/formalization.yaml
 ├── comparator.json      Comparator's configuration (*Comparator*)
 ├── docs/                the conventions the repo is written to, this file among them
+├── scripts/
+│   └── tauceti_cache.py fetches Tau Ceti's build outputs (*Dependencies*)
 ├── lakefile.toml        builds every module on its own, Challenge included
 ├── lean-toolchain
 ├── lake-manifest.json
@@ -59,8 +61,8 @@ Comparator—`lake comparator`, part of Lake since Lean v4.35, which superseded 
 Every topic repo requires two libraries, Mathlib and Tau Ceti (https://github.com/TauCetiProject/TauCeti), **at one pin shared by all the repos**, since each `.lake` costs several GB. Tau Ceti carries what Mathlib lacks for these subjects: the upper ramification filtration on the absolute Galois group of a local field (`TauCeti.localAbsoluteUpperRamificationGroup`), local class field theory, Herbrand's functions. It is written and reviewed by AI agents to Mathlib's design, so a Tau Ceti definition a Challenge rests on is read, against the source the statement cites, before the Challenge is accepted.
 
 - **Tau Ceti is pinned to a release tag**, `vX.Y.Z` or `vX.Y.Z-rcN`, never a branch: `rev` in `lakefile.toml`, which `lake-manifest.json` resolves to a commit. **Mathlib and the toolchain are the ones that tag pins**: `lean-toolchain` is Tau Ceti's at the tag, and Mathlib's commit in `lake-manifest.json` is the one in Tau Ceti's own manifest there. The package requires nothing else.
-- **Tau Ceti is never compiled locally.** Its build outputs come from its public cache, which Lake's `lake cache` reads, after `lake exe cache get` for Mathlib's; they are fetched again when a file starts importing another Tau Ceti module.
-- **A bump moves both pins at once, in every repo**, in a branch of each: set both `rev`s to the new tag and `lean-toolchain` to Tau Ceti's, `lake update`, `lake exe cache get`, Tau Ceti's cache, `lake build`, and repair what the new libraries break. A bump that must touch `Challenge.lean` changes the specification, and is reviewed again like any other change to it; a definition whose meaning changes behind its name is a finding, which for a question is a sharpening.
+- **Tau Ceti is never compiled locally.** Its build outputs come from its public cache, by `python3 scripts/tauceti_cache.py` from the repo's root (its docstring says how), after `lake exe cache get` for Mathlib's. It is run again when a file starts importing another Tau Ceti module.
+- **A bump moves both pins at once, in every repo**, in a branch of each: set both `rev`s to the new tag and `lean-toolchain` to Tau Ceti's, `lake update`, `lake exe cache get`, the cache script, `lake build`, and repair what the new libraries break. A bump that must touch `Challenge.lean` changes the specification, and is reviewed again like any other change to it; a definition whose meaning changes behind its name is a finding, which for a question is a sharpening.
 
 ## Namespaces and naming
 
@@ -104,10 +106,11 @@ From the repo's root:
 
 ```bash
 lake exe cache get                                # once on a fresh clone, before the first build
+python3 scripts/tauceti_cache.py                  # Tau Ceti's outputs; again when an import of it is added
 lake build                                        # every module, Challenge included
 lake env lean <Repo>/Challenge.lean               # type-check a single file
 ```
 
-Without `lake exe cache get`, Lean compiles Mathlib from source, which takes hours, and without Tau Ceti's cache (*Dependencies*) it compiles Tau Ceti. A file importing Mathlib takes 2 to 3 GB of memory to elaborate.
+Without `lake exe cache get`, Lean compiles Mathlib from source, which takes hours, and without the cache script it compiles Tau Ceti. A file importing Mathlib takes 2 to 3 GB of memory to elaborate.
 
 Comparator runs on Linux only (it sandboxes the build with `bwrap`, which needs Linux namespaces), so `lake comparator` is run by hand from the repo's root, not in CI and not on every change: before a target is counted as proved, and before a repo goes public or is posted to a registry. It builds the Challenge and Main itself.

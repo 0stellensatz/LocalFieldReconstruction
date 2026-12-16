@@ -80,13 +80,13 @@ Each target states the answer to one part of a question.
 ## Building
 
 ```bash
-lake exe cache get   # Mathlib's build outputs; without it Mathlib is compiled from source
-lake build           # every module, `LocalFieldReconstruction/Challenge.lean` included
+lake exe cache get                 # Mathlib's build outputs
+python3 scripts/tauceti_cache.py   # Tau Ceti's; again when a file imports another of its modules
+lake build                         # every module, the Challenge included
 ```
 
-Tau Ceti publishes its build outputs in a public cache of its own, which Lake's `lake cache` can
-read (`https://cache.taucetiproject.org`); without them, `lake build` compiles the Tau Ceti modules
-imported here.
+Without the first two steps, `lake build` compiles Mathlib and the Tau Ceti modules imported here
+from source, which takes hours.
 
 ## Checking with Comparator
 
