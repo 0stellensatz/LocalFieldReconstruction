@@ -564,14 +564,8 @@ Implementation notes:
   `[TopologicalSpace K]` and `[IsNonarchimedeanLocalField K]`, `ringChar K = 0`, and odd residue
   characteristic. The residue field is written out as
   `IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))`.
-* The nontriviality of the kernel at level `r` is stated as the existence of a filtration-preserving
-  automorphism of `SolvableQuotient K 3` that is not inner and induces the identity on
-  `SolvableQuotient K r`. For `r = 1`, an automorphism of the abelian `SolvableQuotient K 1` is
-  trivial in the outer automorphism group exactly when it is the identity. For `r = 2`, "induces the
-  identity" and "induces an inner automorphism" agree: an inner automorphism of
-  `SolvableQuotient K 2` lifts to an inner automorphism of `SolvableQuotient K 3`, by a lift of the
-  conjugating element, and composing `α` with its inverse keeps `α` filtered (each
-  `filtration K 3 v` is normal) and not inner.
+* The nontriviality of the kernel at level `r` is stated as in
+  `LocalFieldReconstruction.FilteredWitnessEqualChar`, above, and for the same reasons.
 -/
 
 namespace LocalFieldReconstruction.FilteredWitnessMixedChar

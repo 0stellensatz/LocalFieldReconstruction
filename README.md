@@ -90,11 +90,22 @@ Each target states a published result, or the author's answer to a question of t
 - `LocalFieldReconstruction.MetabelianMixedChar`, for mixed-characteristic local fields `K₀`, `K₁`
   [Hyeon 2025, Thm. 1.4]: `nonempty_ringEquiv_of_isFiltered`, a filtered isomorphism
   `SolvableQuotient K₀ 2 ≃ₜ* SolvableQuotient K₁ 2` forces `K₀ ≃+* K₁` to be nonempty.
-- `LocalFieldReconstruction.MetabelianLossOfTwoLevels`, for mixed-characteristic local fields
-  `K₀`, `K₁` [Hyeon 2025, Thm. 1.5]: `exists_realizes_of_isFiltered_of_ringChar_eq_zero`,
-  `eq_of_realizes_of_realizes_of_ringChar_eq_zero`,
-  `apply_algebraMap_eq_of_realizes_of_realizes_of_ringChar_eq_zero`, the statements below for
-  equicharacteristic fields, with `ringChar K = 0`.
+- `LocalFieldReconstruction.MetabelianLossOfTwoLevels`, on filtered isomorphisms
+  `SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3)` and the field isomorphisms
+  `solvableField K₀ (m + 1) ≃+* solvableField K₁ (m + 1)` mapping `K₀` onto `K₁` that realize them
+  at level `m + 1`:
+  - for mixed-characteristic local fields `K₀`, `K₁` [Hyeon 2025, Thm. 1.5]:
+    `exists_realizes_of_isFiltered_of_ringChar_eq_zero`,
+    `eq_of_realizes_of_realizes_of_ringChar_eq_zero`,
+    `apply_algebraMap_eq_of_realizes_of_realizes_of_ringChar_eq_zero`: such an isomorphism exists,
+    is unique for `1 ≤ m`, and is unique on `K₀` for `m = 0`.
+  - for equicharacteristic local fields `K₀`, `K₁`, the counterpart of [Hyeon 2025, Thm. 1.5]:
+    `exists_realizes_of_isFiltered_of_ringChar_ne_zero`,
+    `eq_of_realizes_of_realizes_of_ringChar_ne_zero`,
+    `apply_algebraMap_eq_of_realizes_of_realizes_of_ringChar_ne_zero`: the same three statements.
+  - `exists_realizes_of_isFiltered`, `eq_of_realizes_of_realizes`,
+    `apply_algebraMap_eq_of_realizes_of_realizes`: the two cases together, for `K₀`, `K₁` both of
+    characteristic zero or both of positive characteristic; proved from them.
 - `LocalFieldReconstruction.EtaSurjectivity`, on ηᵐ, from the continuous automorphisms of a
   nonarchimedean local field `K` to the filtered outer automorphisms of `SolvableQuotient K m`:
   - `not_etaSurjective_two`: η² is not surjective, for every `K`; this answers the question left
@@ -112,19 +123,6 @@ Each target states a published result, or the author's answer to a question of t
     induce the identity on `SolvableQuotient K 2`.
 - `LocalFieldReconstruction.FilteredWitnessMixedChar`: the same two targets, for `K` finite over
   ℚ_p with `p` odd.
-- `LocalFieldReconstruction.MetabelianLossOfTwoLevels`, for equicharacteristic local fields `K₀`,
-  `K₁`:
-  - `exists_realizes_of_isFiltered_of_ringChar_ne_zero`: for every `m`, every filtered
-    isomorphism `SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3)`, read at level
-    `m + 1`, is realized by a field isomorphism
-    `solvableField K₀ (m + 1) ≃+* solvableField K₁ (m + 1)` mapping `K₀` onto `K₁`
-    (cf. [Hyeon 2025, Thm. 1.5]).
-  - `eq_of_realizes_of_realizes_of_ringChar_ne_zero`,
-    `apply_algebraMap_eq_of_realizes_of_realizes_of_ringChar_ne_zero`: that isomorphism is unique
-    for `1 ≤ m`, and its restriction to `K₀` unique for `m = 0`.
-  - `exists_realizes_of_isFiltered`, `eq_of_realizes_of_realizes`,
-    `apply_algebraMap_eq_of_realizes_of_realizes`: these and Hyeon's together, for `K₀`, `K₁` both
-    of characteristic zero or both of positive characteristic; proved from them.
 
 ## Building
 
