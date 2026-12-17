@@ -10,6 +10,7 @@ import LocalFieldReconstruction.Inertia
 import LocalFieldReconstruction.Lifting
 import LocalFieldReconstruction.LiftingFlat
 import LocalFieldReconstruction.Main
+import LocalFieldReconstruction.MaximalPExtension
 import LocalFieldReconstruction.PBasis
 import LocalFieldReconstruction.Reduction
 import LocalFieldReconstruction.ResidueCard
