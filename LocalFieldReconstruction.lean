@@ -24,6 +24,7 @@ import LocalFieldReconstruction.LiftingLaurent
 import LocalFieldReconstruction.MagnusAlgebra
 import LocalFieldReconstruction.MagnusContinuity
 import LocalFieldReconstruction.MagnusEmbedding
+import LocalFieldReconstruction.MagnusGenerators
 import LocalFieldReconstruction.MagnusSolution
 import LocalFieldReconstruction.Main
 import LocalFieldReconstruction.MaximalPExtension
