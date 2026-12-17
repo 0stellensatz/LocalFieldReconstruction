@@ -12,6 +12,7 @@ import LocalFieldReconstruction.LaurentWitt
 import LocalFieldReconstruction.Lifting
 import LocalFieldReconstruction.LiftingDescent
 import LocalFieldReconstruction.LiftingFlat
+import LocalFieldReconstruction.LiftingLaurent
 import LocalFieldReconstruction.Main
 import LocalFieldReconstruction.MaximalPExtension
 import LocalFieldReconstruction.PBasis
