@@ -17,4 +17,5 @@ import LocalFieldReconstruction.Rigidity
 import LocalFieldReconstruction.Shifts
 import LocalFieldReconstruction.Subextension
 import LocalFieldReconstruction.WittCharP
+import LocalFieldReconstruction.WordSeriesLevel
 import LocalFieldReconstruction.WordSeriesTopology
