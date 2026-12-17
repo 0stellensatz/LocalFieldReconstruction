@@ -1,5 +1,6 @@
 import LocalFieldReconstruction.AbsoluteSubgroup
 import LocalFieldReconstruction.ArtinSchreier
+import LocalFieldReconstruction.ArtinSchreierBreak
 import LocalFieldReconstruction.ArtinSchreierFiniteField
 import LocalFieldReconstruction.ArtinSchreierIndex
 import LocalFieldReconstruction.ArtinSchreierLetters
