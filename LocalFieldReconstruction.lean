@@ -2,6 +2,7 @@ import LocalFieldReconstruction.AbsoluteSubgroup
 import LocalFieldReconstruction.ArtinSchreier
 import LocalFieldReconstruction.ArtinSchreierIndex
 import LocalFieldReconstruction.ArtinSchreierNormalForm
+import LocalFieldReconstruction.ArtinSchreierPoleFiltration
 import LocalFieldReconstruction.Basic
 import LocalFieldReconstruction.CohenStructure
 import LocalFieldReconstruction.Compatibility
