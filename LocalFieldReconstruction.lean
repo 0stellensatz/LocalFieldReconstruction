@@ -15,6 +15,7 @@ import LocalFieldReconstruction.LiftingFlat
 import LocalFieldReconstruction.LiftingLaurent
 import LocalFieldReconstruction.Main
 import LocalFieldReconstruction.MaximalPExtension
+import LocalFieldReconstruction.MaximalPExtensionTransport
 import LocalFieldReconstruction.PBasis
 import LocalFieldReconstruction.Reduction
 import LocalFieldReconstruction.ResidueCard
