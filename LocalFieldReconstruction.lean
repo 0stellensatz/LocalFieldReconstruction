@@ -12,6 +12,7 @@ import LocalFieldReconstruction.CohenStructure
 import LocalFieldReconstruction.Compatibility
 import LocalFieldReconstruction.FieldIsomorphism
 import LocalFieldReconstruction.Gluing
+import LocalFieldReconstruction.HerbrandExamples
 import LocalFieldReconstruction.HerbrandUpper
 import LocalFieldReconstruction.Inertia
 import LocalFieldReconstruction.LaurentWitt
