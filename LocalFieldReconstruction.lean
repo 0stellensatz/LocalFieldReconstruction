@@ -8,6 +8,7 @@ import LocalFieldReconstruction.Gluing
 import LocalFieldReconstruction.HerbrandUpper
 import LocalFieldReconstruction.Inertia
 import LocalFieldReconstruction.Main
+import LocalFieldReconstruction.PBasis
 import LocalFieldReconstruction.Reduction
 import LocalFieldReconstruction.ResidueCard
 import LocalFieldReconstruction.Restriction
