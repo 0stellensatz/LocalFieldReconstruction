@@ -33,6 +33,7 @@ import LocalFieldReconstruction.WittArtinSchreier
 import LocalFieldReconstruction.WittCharP
 import LocalFieldReconstruction.WittVectorFiniteField
 import LocalFieldReconstruction.WittVectorPadicInt
+import LocalFieldReconstruction.WordSeriesEval
 import LocalFieldReconstruction.WordSeriesLetters
 import LocalFieldReconstruction.WordSeriesLevel
 import LocalFieldReconstruction.WordSeriesTopology
