@@ -8,6 +8,7 @@ import LocalFieldReconstruction.ArtinSchreierLetters
 import LocalFieldReconstruction.ArtinSchreierNormalForm
 import LocalFieldReconstruction.ArtinSchreierPairing
 import LocalFieldReconstruction.ArtinSchreierPoleFiltration
+import LocalFieldReconstruction.AuxSeries
 import LocalFieldReconstruction.Basic
 import LocalFieldReconstruction.CohenStructure
 import LocalFieldReconstruction.Compatibility
