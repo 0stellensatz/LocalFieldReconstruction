@@ -30,6 +30,7 @@ import LocalFieldReconstruction.Shifts
 import LocalFieldReconstruction.Subextension
 import LocalFieldReconstruction.WittArtinSchreier
 import LocalFieldReconstruction.WittCharP
+import LocalFieldReconstruction.WittVectorFiniteField
 import LocalFieldReconstruction.WittVectorPadicInt
 import LocalFieldReconstruction.WordSeriesLetters
 import LocalFieldReconstruction.WordSeriesLevel
