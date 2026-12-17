@@ -10,6 +10,7 @@ import LocalFieldReconstruction.HerbrandUpper
 import LocalFieldReconstruction.Inertia
 import LocalFieldReconstruction.LaurentWitt
 import LocalFieldReconstruction.Lifting
+import LocalFieldReconstruction.LiftingDescent
 import LocalFieldReconstruction.LiftingFlat
 import LocalFieldReconstruction.Main
 import LocalFieldReconstruction.MaximalPExtension
