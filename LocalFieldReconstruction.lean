@@ -21,5 +21,6 @@ import LocalFieldReconstruction.Rigidity
 import LocalFieldReconstruction.Shifts
 import LocalFieldReconstruction.Subextension
 import LocalFieldReconstruction.WittCharP
+import LocalFieldReconstruction.WittVectorPadicInt
 import LocalFieldReconstruction.WordSeriesLevel
 import LocalFieldReconstruction.WordSeriesTopology
