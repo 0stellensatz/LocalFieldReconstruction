@@ -18,6 +18,7 @@ import LocalFieldReconstruction.Lifting
 import LocalFieldReconstruction.LiftingDescent
 import LocalFieldReconstruction.LiftingFlat
 import LocalFieldReconstruction.LiftingLaurent
+import LocalFieldReconstruction.MagnusAlgebra
 import LocalFieldReconstruction.Main
 import LocalFieldReconstruction.MaximalPExtension
 import LocalFieldReconstruction.MaximalPExtensionTransport
