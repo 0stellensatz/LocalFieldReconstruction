@@ -7,6 +7,7 @@ import LocalFieldReconstruction.FieldIsomorphism
 import LocalFieldReconstruction.Gluing
 import LocalFieldReconstruction.HerbrandUpper
 import LocalFieldReconstruction.Inertia
+import LocalFieldReconstruction.Lifting
 import LocalFieldReconstruction.Main
 import LocalFieldReconstruction.PBasis
 import LocalFieldReconstruction.Reduction
