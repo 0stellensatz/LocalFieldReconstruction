@@ -38,6 +38,7 @@ import LocalFieldReconstruction.Main
 import LocalFieldReconstruction.MaximalPExtension
 import LocalFieldReconstruction.MaximalPExtensionTransport
 import LocalFieldReconstruction.PBasis
+import LocalFieldReconstruction.QuotientCoefficients
 import LocalFieldReconstruction.Reduction
 import LocalFieldReconstruction.ResidueCard
 import LocalFieldReconstruction.Restriction
