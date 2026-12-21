@@ -13,6 +13,7 @@ import LocalFieldReconstruction.ArtinSchreierPoleFiltration
 import LocalFieldReconstruction.ArtinSchreierRank
 import LocalFieldReconstruction.AuxField
 import LocalFieldReconstruction.AuxFiltration
+import LocalFieldReconstruction.AuxLifting
 import LocalFieldReconstruction.AuxParameters
 import LocalFieldReconstruction.AuxSeries
 import LocalFieldReconstruction.AuxTower
