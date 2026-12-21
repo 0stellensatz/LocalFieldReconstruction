@@ -29,6 +29,7 @@ import LocalFieldReconstruction.MagnusAlgebra
 import LocalFieldReconstruction.MagnusCompletedGroupAlgebra
 import LocalFieldReconstruction.MagnusContinuity
 import LocalFieldReconstruction.MagnusEmbedding
+import LocalFieldReconstruction.MagnusEmbeddingLocalField
 import LocalFieldReconstruction.MagnusGenerators
 import LocalFieldReconstruction.MagnusSolution
 import LocalFieldReconstruction.Main
