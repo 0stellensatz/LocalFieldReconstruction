@@ -11,6 +11,7 @@ import LocalFieldReconstruction.ArtinSchreierNormalForm
 import LocalFieldReconstruction.ArtinSchreierPairing
 import LocalFieldReconstruction.ArtinSchreierPoleFiltration
 import LocalFieldReconstruction.ArtinSchreierRank
+import LocalFieldReconstruction.AuxConstant
 import LocalFieldReconstruction.AuxCriterion
 import LocalFieldReconstruction.AuxExpansion
 import LocalFieldReconstruction.AuxField
