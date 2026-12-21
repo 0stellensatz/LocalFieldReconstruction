@@ -22,6 +22,7 @@ import LocalFieldReconstruction.Basic
 import LocalFieldReconstruction.CohenStructure
 import LocalFieldReconstruction.Compatibility
 import LocalFieldReconstruction.CompletedGroupAlgebraEval
+import LocalFieldReconstruction.ConstantField
 import LocalFieldReconstruction.ExplicitGenerators
 import LocalFieldReconstruction.ExplicitIdeal
 import LocalFieldReconstruction.FieldIsomorphism
