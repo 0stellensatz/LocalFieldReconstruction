@@ -10,6 +10,7 @@ import LocalFieldReconstruction.ArtinSchreierNormalForm
 import LocalFieldReconstruction.ArtinSchreierPairing
 import LocalFieldReconstruction.ArtinSchreierPoleFiltration
 import LocalFieldReconstruction.AuxField
+import LocalFieldReconstruction.AuxParameters
 import LocalFieldReconstruction.AuxSeries
 import LocalFieldReconstruction.AuxTower
 import LocalFieldReconstruction.Basic
