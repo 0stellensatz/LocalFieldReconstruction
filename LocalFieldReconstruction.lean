@@ -26,6 +26,7 @@ import LocalFieldReconstruction.LiftingDescent
 import LocalFieldReconstruction.LiftingFlat
 import LocalFieldReconstruction.LiftingLaurent
 import LocalFieldReconstruction.MagnusAlgebra
+import LocalFieldReconstruction.MagnusCompletedGroupAlgebra
 import LocalFieldReconstruction.MagnusContinuity
 import LocalFieldReconstruction.MagnusEmbedding
 import LocalFieldReconstruction.MagnusGenerators
