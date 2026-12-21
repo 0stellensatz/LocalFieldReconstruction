@@ -11,6 +11,7 @@ import LocalFieldReconstruction.ArtinSchreierPairing
 import LocalFieldReconstruction.ArtinSchreierPoleFiltration
 import LocalFieldReconstruction.AuxField
 import LocalFieldReconstruction.AuxSeries
+import LocalFieldReconstruction.AuxTower
 import LocalFieldReconstruction.Basic
 import LocalFieldReconstruction.CohenStructure
 import LocalFieldReconstruction.Compatibility
