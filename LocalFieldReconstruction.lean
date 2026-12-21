@@ -49,6 +49,7 @@ import LocalFieldReconstruction.Main
 import LocalFieldReconstruction.MaximalPExtension
 import LocalFieldReconstruction.MaximalPExtensionTransport
 import LocalFieldReconstruction.PBasis
+import LocalFieldReconstruction.ProPAutomorphism
 import LocalFieldReconstruction.ProPFiltration
 import LocalFieldReconstruction.ProPRestriction
 import LocalFieldReconstruction.QuotientCoefficients
