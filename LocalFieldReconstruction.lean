@@ -15,6 +15,7 @@ import LocalFieldReconstruction.Basic
 import LocalFieldReconstruction.CohenStructure
 import LocalFieldReconstruction.Compatibility
 import LocalFieldReconstruction.CompletedGroupAlgebraEval
+import LocalFieldReconstruction.ExplicitGenerators
 import LocalFieldReconstruction.FieldIsomorphism
 import LocalFieldReconstruction.Gluing
 import LocalFieldReconstruction.HerbrandExamples
