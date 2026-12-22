@@ -58,6 +58,7 @@ import LocalFieldReconstruction.ProPRestriction
 import LocalFieldReconstruction.QuotientCoefficients
 import LocalFieldReconstruction.Reduction
 import LocalFieldReconstruction.ResidueCard
+import LocalFieldReconstruction.ResidueTrace
 import LocalFieldReconstruction.Restriction
 import LocalFieldReconstruction.Rigidity
 import LocalFieldReconstruction.Shifts
