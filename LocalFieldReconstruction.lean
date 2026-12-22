@@ -2,6 +2,7 @@ import LocalFieldReconstruction.AbsoluteSubgroup
 import LocalFieldReconstruction.AdditiveArtinSchreier
 import LocalFieldReconstruction.AnalyticCoeff
 import LocalFieldReconstruction.AnalyticNormalization
+import LocalFieldReconstruction.AnalyticRigidity
 import LocalFieldReconstruction.ArtinSchreier
 import LocalFieldReconstruction.ArtinSchreierArray
 import LocalFieldReconstruction.ArtinSchreierBreak
