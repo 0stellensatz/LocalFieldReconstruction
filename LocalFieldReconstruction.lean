@@ -76,6 +76,7 @@ import LocalFieldReconstruction.ResidueMap
 import LocalFieldReconstruction.ResidueTrace
 import LocalFieldReconstruction.ResidueTraceIntegral
 import LocalFieldReconstruction.Restriction
+import LocalFieldReconstruction.RestrictionCoeff
 import LocalFieldReconstruction.Rigidity
 import LocalFieldReconstruction.Shifts
 import LocalFieldReconstruction.SpecialCoeff
