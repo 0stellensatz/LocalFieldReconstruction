@@ -37,6 +37,7 @@ import LocalFieldReconstruction.Gluing
 import LocalFieldReconstruction.HerbrandExamples
 import LocalFieldReconstruction.HerbrandUpper
 import LocalFieldReconstruction.Inertia
+import LocalFieldReconstruction.LaurentSeriesAutomorphism
 import LocalFieldReconstruction.LaurentWitt
 import LocalFieldReconstruction.Lifting
 import LocalFieldReconstruction.LiftingDescent
