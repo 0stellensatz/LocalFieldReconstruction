@@ -72,6 +72,7 @@ import LocalFieldReconstruction.QuotientCoefficients
 import LocalFieldReconstruction.RamificationIdealStep
 import LocalFieldReconstruction.Reduction
 import LocalFieldReconstruction.ResidueCard
+import LocalFieldReconstruction.ResidueMap
 import LocalFieldReconstruction.ResidueTrace
 import LocalFieldReconstruction.ResidueTraceIntegral
 import LocalFieldReconstruction.Restriction
