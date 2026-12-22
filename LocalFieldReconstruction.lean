@@ -73,6 +73,7 @@ import LocalFieldReconstruction.ResidueTraceIntegral
 import LocalFieldReconstruction.Restriction
 import LocalFieldReconstruction.Rigidity
 import LocalFieldReconstruction.Shifts
+import LocalFieldReconstruction.SpecialCoeff
 import LocalFieldReconstruction.Subextension
 import LocalFieldReconstruction.SubstChart
 import LocalFieldReconstruction.SubstChartBasis
