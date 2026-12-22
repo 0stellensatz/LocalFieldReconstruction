@@ -33,6 +33,7 @@ import LocalFieldReconstruction.Basic
 import LocalFieldReconstruction.CartierIdentity
 import LocalFieldReconstruction.CohenStructure
 import LocalFieldReconstruction.Compatibility
+import LocalFieldReconstruction.CompatibleSystem
 import LocalFieldReconstruction.CompletedGroupAlgebraEval
 import LocalFieldReconstruction.ConstantField
 import LocalFieldReconstruction.ExplicitGenNormal
