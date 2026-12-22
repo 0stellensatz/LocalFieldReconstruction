@@ -34,6 +34,7 @@ import LocalFieldReconstruction.CohenStructure
 import LocalFieldReconstruction.Compatibility
 import LocalFieldReconstruction.CompletedGroupAlgebraEval
 import LocalFieldReconstruction.ConstantField
+import LocalFieldReconstruction.ExplicitGenNormal
 import LocalFieldReconstruction.ExplicitGenerators
 import LocalFieldReconstruction.ExplicitIdeal
 import LocalFieldReconstruction.ExplicitRamificationIdeal
