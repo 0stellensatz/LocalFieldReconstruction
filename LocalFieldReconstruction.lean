@@ -21,6 +21,7 @@ import LocalFieldReconstruction.AuxParameters
 import LocalFieldReconstruction.AuxSeries
 import LocalFieldReconstruction.AuxTower
 import LocalFieldReconstruction.Basic
+import LocalFieldReconstruction.CartierIdentity
 import LocalFieldReconstruction.CohenStructure
 import LocalFieldReconstruction.Compatibility
 import LocalFieldReconstruction.CompletedGroupAlgebraEval
