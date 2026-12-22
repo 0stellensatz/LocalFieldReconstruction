@@ -1,6 +1,7 @@
 import LocalFieldReconstruction.AbsoluteSubgroup
 import LocalFieldReconstruction.AdditiveArtinSchreier
 import LocalFieldReconstruction.AdmissibleArray
+import LocalFieldReconstruction.AdmissibleNormalization
 import LocalFieldReconstruction.AnalyticCoeff
 import LocalFieldReconstruction.AnalyticNormalization
 import LocalFieldReconstruction.AnalyticRigidity
