@@ -58,6 +58,7 @@ import LocalFieldReconstruction.ProPAutomorphism
 import LocalFieldReconstruction.ProPFiltration
 import LocalFieldReconstruction.ProPRestriction
 import LocalFieldReconstruction.QuotientCoefficients
+import LocalFieldReconstruction.RamificationIdealStep
 import LocalFieldReconstruction.Reduction
 import LocalFieldReconstruction.ResidueCard
 import LocalFieldReconstruction.ResidueTrace
