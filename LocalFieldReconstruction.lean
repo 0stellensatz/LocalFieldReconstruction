@@ -83,6 +83,7 @@ import LocalFieldReconstruction.Subextension
 import LocalFieldReconstruction.SubstChart
 import LocalFieldReconstruction.SubstChartBasis
 import LocalFieldReconstruction.UnramifiedTower
+import LocalFieldReconstruction.UnramifiedTowerDual
 import LocalFieldReconstruction.WittArtinSchreier
 import LocalFieldReconstruction.WittCharP
 import LocalFieldReconstruction.WittVectorFiniteField
