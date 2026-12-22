@@ -60,6 +60,7 @@ import LocalFieldReconstruction.QuotientCoefficients
 import LocalFieldReconstruction.Reduction
 import LocalFieldReconstruction.ResidueCard
 import LocalFieldReconstruction.ResidueTrace
+import LocalFieldReconstruction.ResidueTraceIntegral
 import LocalFieldReconstruction.Restriction
 import LocalFieldReconstruction.Rigidity
 import LocalFieldReconstruction.Shifts
