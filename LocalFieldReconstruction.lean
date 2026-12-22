@@ -1,6 +1,7 @@
 import LocalFieldReconstruction.AbsoluteSubgroup
 import LocalFieldReconstruction.AdditiveArtinSchreier
 import LocalFieldReconstruction.AnalyticCoeff
+import LocalFieldReconstruction.AnalyticNormalization
 import LocalFieldReconstruction.ArtinSchreier
 import LocalFieldReconstruction.ArtinSchreierBreak
 import LocalFieldReconstruction.ArtinSchreierDuality
