@@ -58,6 +58,7 @@ import LocalFieldReconstruction.MagnusCompletedGroupAlgebra
 import LocalFieldReconstruction.MagnusContinuity
 import LocalFieldReconstruction.MagnusDGenerators
 import LocalFieldReconstruction.MagnusDescent
+import LocalFieldReconstruction.MagnusDual
 import LocalFieldReconstruction.MagnusEmbedding
 import LocalFieldReconstruction.MagnusEmbeddingLocalField
 import LocalFieldReconstruction.MagnusGenerators
