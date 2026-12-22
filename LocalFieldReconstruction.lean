@@ -19,6 +19,7 @@ import LocalFieldReconstruction.AuxField
 import LocalFieldReconstruction.AuxFiltration
 import LocalFieldReconstruction.AuxLifting
 import LocalFieldReconstruction.AuxParameters
+import LocalFieldReconstruction.AuxReduction
 import LocalFieldReconstruction.AuxSeries
 import LocalFieldReconstruction.AuxTower
 import LocalFieldReconstruction.Basic
