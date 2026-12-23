@@ -40,11 +40,21 @@ classification:
   msc2020: ["11S20", "11S15"]
 
 status:
-  scope: "Draft: the targets are stated in Challenge.lean; none is proved yet."
-  sorry_count: 20
+  scope: "Draft: the targets are stated in Challenge.lean; two are proved, Abrashkin's theorem in positive characteristic for the absolute Galois groups and for the maximal pro-p quotients."
+  sorry_count: 18
   sorry_in_definitions: 0
-  axioms: []
-  main_results: []
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "LocalFieldReconstruction.Galois.exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero"
+      file: "LocalFieldReconstruction/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LocalFieldReconstruction.GaloisProP.exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero"
+      file: "LocalFieldReconstruction/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
 
 automation:
   methods:
