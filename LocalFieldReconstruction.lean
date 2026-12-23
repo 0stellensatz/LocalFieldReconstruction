@@ -85,6 +85,7 @@ import LocalFieldReconstruction.RestrictionCoeff
 import LocalFieldReconstruction.Rigidity
 import LocalFieldReconstruction.Shifts
 import LocalFieldReconstruction.SpecialCoeff
+import LocalFieldReconstruction.SpecialSystems
 import LocalFieldReconstruction.Subextension
 import LocalFieldReconstruction.SubstChart
 import LocalFieldReconstruction.SubstChartBasis
