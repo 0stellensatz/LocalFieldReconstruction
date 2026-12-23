@@ -53,6 +53,7 @@ import LocalFieldReconstruction.Lifting
 import LocalFieldReconstruction.LiftingDescent
 import LocalFieldReconstruction.LiftingFlat
 import LocalFieldReconstruction.LiftingLaurent
+import LocalFieldReconstruction.MagnusAdmissible
 import LocalFieldReconstruction.MagnusAlgebra
 import LocalFieldReconstruction.MagnusArray
 import LocalFieldReconstruction.MagnusArrayProduct
