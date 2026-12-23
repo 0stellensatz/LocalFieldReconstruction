@@ -42,6 +42,7 @@ import LocalFieldReconstruction.ExplicitGenerators
 import LocalFieldReconstruction.ExplicitIdeal
 import LocalFieldReconstruction.ExplicitRamificationIdeal
 import LocalFieldReconstruction.FieldIsomorphism
+import LocalFieldReconstruction.FrobeniusTwistDual
 import LocalFieldReconstruction.Gluing
 import LocalFieldReconstruction.HerbrandExamples
 import LocalFieldReconstruction.HerbrandUpper
