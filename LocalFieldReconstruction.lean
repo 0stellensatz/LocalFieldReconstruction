@@ -87,6 +87,7 @@ import LocalFieldReconstruction.ProPAutomorphism
 import LocalFieldReconstruction.ProPCharacteristic
 import LocalFieldReconstruction.ProPFiltration
 import LocalFieldReconstruction.ProPRestriction
+import LocalFieldReconstruction.ProPTheorem
 import LocalFieldReconstruction.ProPTowerSystem
 import LocalFieldReconstruction.QuotientCoefficients
 import LocalFieldReconstruction.RamificationIdealStep
