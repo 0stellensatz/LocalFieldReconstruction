@@ -50,6 +50,7 @@ import LocalFieldReconstruction.Gluing
 import LocalFieldReconstruction.HerbrandExamples
 import LocalFieldReconstruction.HerbrandUpper
 import LocalFieldReconstruction.Inertia
+import LocalFieldReconstruction.InfinityComparability
 import LocalFieldReconstruction.LaurentSeriesAutomorphism
 import LocalFieldReconstruction.LaurentWitt
 import LocalFieldReconstruction.Lifting
