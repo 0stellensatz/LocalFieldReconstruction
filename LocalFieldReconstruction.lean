@@ -69,6 +69,7 @@ import LocalFieldReconstruction.MagnusDual
 import LocalFieldReconstruction.MagnusEmbedding
 import LocalFieldReconstruction.MagnusEmbeddingLocalField
 import LocalFieldReconstruction.MagnusGenerators
+import LocalFieldReconstruction.MagnusNormalizationStep
 import LocalFieldReconstruction.MagnusSolution
 import LocalFieldReconstruction.Main
 import LocalFieldReconstruction.MaximalPExtension
