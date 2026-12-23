@@ -36,6 +36,7 @@ import LocalFieldReconstruction.CartierIdentity
 import LocalFieldReconstruction.CohenStructure
 import LocalFieldReconstruction.Compatibility
 import LocalFieldReconstruction.CompatibleSystem
+import LocalFieldReconstruction.CompatibleSystemChart
 import LocalFieldReconstruction.CompletedGroupAlgebraEval
 import LocalFieldReconstruction.ConstantField
 import LocalFieldReconstruction.ExplicitGenNormal
