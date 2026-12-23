@@ -1,6 +1,7 @@
 import Mathlib
 import TauCeti.NumberTheory.LocalField.Herbrand.AbsoluteFiltration
 import LocalFieldReconstruction.Basic
+import LocalFieldReconstruction.ProPTheorem
 
 /-!
 # Anabelian reconstruction of nonarchimedean local fields
@@ -172,7 +173,7 @@ theorem exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero (h₀ : ringChar K₀ 
     ∃ f : K₀ ≃+* K₁, ∃ θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁,
       ∃ hθ : ∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a),
         ∀ σ, α σ = conjugate hθ σ :=
-  sorry
+  exists_ringEquiv_eq_conjugate_of_proPTheorem proPTheorem K₀ K₁ h₀ α hα
 
 /-- Every isomorphism `α : Field.absoluteGaloisGroup K₀ ≃ₜ* Field.absoluteGaloisGroup K₁` respecting
 the upper ramification groups of positive index, between local fields `K₀`, `K₁`, is conjugation by
@@ -285,7 +286,7 @@ theorem exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero (p : ℕ) (hK : ringCh
     ∃ f : K₀ ≃+* K₁, ∃ θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁,
       ∃ hθ : ∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a),
         ∀ σ, g (QuotientGroup.mk σ) = QuotientGroup.mk (conjugate hθ σ) :=
-  sorry
+  proPTheorem K₀ K₁ p hK h₀ g hg
 
 /-- Every isomorphism `g : ProPQuotient K₀ p ≃ₜ* ProPQuotient K₁ p` respecting the upper
 ramification filtrations, between local fields `K₀`, `K₁` with `K₀` of residue characteristic `p`,
