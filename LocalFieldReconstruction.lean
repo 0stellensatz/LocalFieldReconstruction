@@ -60,6 +60,7 @@ import LocalFieldReconstruction.LocallyAnalytic
 import LocalFieldReconstruction.MagnusAdmissible
 import LocalFieldReconstruction.MagnusAlgebra
 import LocalFieldReconstruction.MagnusArray
+import LocalFieldReconstruction.MagnusArrayBridge
 import LocalFieldReconstruction.MagnusArrayProduct
 import LocalFieldReconstruction.MagnusArtinSchreier
 import LocalFieldReconstruction.MagnusCompletedGroupAlgebra
