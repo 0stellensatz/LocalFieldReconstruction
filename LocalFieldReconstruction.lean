@@ -94,6 +94,7 @@ import LocalFieldReconstruction.SpecialSystems
 import LocalFieldReconstruction.Subextension
 import LocalFieldReconstruction.SubstChart
 import LocalFieldReconstruction.SubstChartBasis
+import LocalFieldReconstruction.TwistRigidity
 import LocalFieldReconstruction.UnramifiedTower
 import LocalFieldReconstruction.UnramifiedTowerDual
 import LocalFieldReconstruction.WittArtinSchreier
