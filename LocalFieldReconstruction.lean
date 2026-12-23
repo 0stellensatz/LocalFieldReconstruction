@@ -4,6 +4,7 @@ import LocalFieldReconstruction.AdmissibleArray
 import LocalFieldReconstruction.AdmissibleNormalization
 import LocalFieldReconstruction.AnalyticCoeff
 import LocalFieldReconstruction.AnalyticNormalization
+import LocalFieldReconstruction.AnalyticPart
 import LocalFieldReconstruction.AnalyticRigidity
 import LocalFieldReconstruction.AnalyticSystems
 import LocalFieldReconstruction.ArtinSchreier
