@@ -21,9 +21,9 @@ nonarchimedean local fields.
 ## Building
 
 ```bash
-lake exe cache get                 # Mathlib's build outputs
-python3 scripts/tauceti_cache.py   # Tau Ceti's; again when a file imports another of its modules
-lake build                         # every module, the Challenge included
+lake exe cache get                     # Mathlib's build outputs
+lake cache get --package=TauCeti       # Tau Ceti's, once per pin
+LAKE_ARTIFACT_CACHE=true lake build    # every module, the Challenge included
 ```
 
 Without the first two steps, `lake build` compiles Mathlib and the Tau Ceti modules imported here

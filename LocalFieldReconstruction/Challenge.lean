@@ -45,7 +45,7 @@ noncomputable def conjugate {K₀ K₁ : Type*} [Field K₀] [Field K₁] {f : K
     {θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁}
     (hθ : ∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a))
     (σ : Field.absoluteGaloisGroup K₀) : Field.absoluteGaloisGroup K₁ :=
-  AlgEquiv.ofRingEquiv (f := (θ.symm.trans (galoisAut σ).toRingEquiv).trans θ) fun b => by
+  AlgEquiv.ofCommutes (e := (θ.symm.trans (galoisAut σ).toRingEquiv).trans θ) fun b => by
     have h := hθ (f.symm b)
     rw [RingEquiv.apply_symm_apply] at h
     simp only [RingEquiv.trans_apply, AlgEquiv.coe_toRingEquiv]
