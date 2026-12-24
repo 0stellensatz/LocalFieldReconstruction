@@ -1,6 +1,8 @@
-import Mathlib
-import TauCeti.RingTheory.PowerSeries.Coordinate.Jet
-import LocalFieldReconstruction.AnalyticCoeff
+module
+
+public import Mathlib
+public import TauCeti.RingTheory.PowerSeries.Coordinate.Jet
+public import LocalFieldReconstruction.AnalyticCoeff
 
 /-!
 # Rigidity of formal coordinates through their analytic coefficients
@@ -75,6 +77,8 @@ abelianized inertia group, modulo p, of the maximal p-extension, in a range of i
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux 22 (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 open PowerSeries
 

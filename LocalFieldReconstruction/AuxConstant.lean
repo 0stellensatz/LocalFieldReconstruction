@@ -1,5 +1,7 @@
-import Mathlib
-import LocalFieldReconstruction.AuxExpansion
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.AuxExpansion
 
 /-!
 # The constant of X and the choice of X^c
@@ -78,6 +80,8 @@ congruent to Λ₁ w modulo 𝔦₂, and the lift α̃ of the paper is not chang
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -201,7 +205,7 @@ theorem orderGE_antitone :
   exact ⟨PowerSeries.X ^ (n - m) * g, by rw [hg, ← mul_assoc, ← pow_add, Nat.add_sub_of_le h]⟩
 
 /-- The part of positive order of a Laurent series, as a power series. -/
-private def posPart (f : (WittVector p k)⸨X⸩) : PowerSeries (WittVector p k) :=
+def posPart (f : (WittVector p k)⸨X⸩) : PowerSeries (WittVector p k) :=
   PowerSeries.X * PowerSeries.mk fun i ↦ f.coeff ((i + 1 : ℕ) : ℤ)
 
 /-- The part of positive order of a power series. -/
@@ -229,7 +233,7 @@ private theorem posPart_zero : posPart (0 : (WittVector p k)⸨X⸩) = 0 := by
     map_zero, sub_zero]
 
 /-- The part of positive order has constant coefficient `0`. -/
-private theorem constantCoeff_posPart (f : (WittVector p k)⸨X⸩) :
+theorem constantCoeff_posPart (f : (WittVector p k)⸨X⸩) :
     PowerSeries.constantCoeff (posPart f) = 0 := by
   rw [posPart, map_mul, PowerSeries.constantCoeff_X, zero_mul]
 
@@ -265,20 +269,20 @@ variable {p : ℕ} [hp : Fact p.Prime] {k : Type*} [CommRing k] {ι : Type*}
 
 /-- The family of power series that solves the equations of `artinSchreierSolution γ` word by
 word. -/
-private def artinSchreierCoeff (γ : WordSeries ι (WittVector p k)⸨X⸩) :
+def artinSchreierSolutionCoeff (γ : WordSeries ι (WittVector p k)⸨X⸩) :
     FreeMonoid ι → PowerSeries (WittVector p k) :=
   (PowerSeries.exists_sub_expandMap_eq p WittVector.frobenius (Equiv.refl (FreeMonoid ι))
     fun w ↦ constantCoeff_posPart (WordSeries.coeff w γ)).choose
 
-/-- The equations solved by `artinSchreierCoeff γ`, its constant coefficients, and the transfer of
-divisibility by `PowerSeries.X ^ c`. -/
+/-- The equations solved by `artinSchreierSolutionCoeff γ`, its constant coefficients, and the
+transfer of divisibility by `PowerSeries.X ^ c`. -/
 private theorem artinSchreierCoeff_spec (γ : WordSeries ι (WittVector p k)⸨X⸩) :
-    (∀ w, artinSchreierCoeff γ w -
-        PowerSeries.expandMap p WittVector.frobenius (artinSchreierCoeff γ w) =
+    (∀ w, artinSchreierSolutionCoeff γ w -
+        PowerSeries.expandMap p WittVector.frobenius (artinSchreierSolutionCoeff γ w) =
           posPart (WordSeries.coeff w γ)) ∧
-      (∀ w, PowerSeries.constantCoeff (artinSchreierCoeff γ w) = 0) ∧
+      (∀ w, PowerSeries.constantCoeff (artinSchreierSolutionCoeff γ w) = 0) ∧
       ∀ c, (∀ w, PowerSeries.X ^ c ∣ posPart (WordSeries.coeff w γ)) →
-        ∀ w, PowerSeries.X ^ c ∣ artinSchreierCoeff γ w :=
+        ∀ w, PowerSeries.X ^ c ∣ artinSchreierSolutionCoeff γ w :=
   (PowerSeries.exists_sub_expandMap_eq p WittVector.frobenius (Equiv.refl (FreeMonoid ι))
     fun w ↦ constantCoeff_posPart (WordSeries.coeff w γ)).choose_spec
 
@@ -290,13 +294,13 @@ have positive order, `w` solves the equation
 ([Abrashkin 2010, §4.5][Abrashkin2010]). -/
 def artinSchreierSolution (γ : WordSeries ι (WittVector p k)⸨X⸩) :
     WordSeries ι (WittVector p k)⸨X⸩ :=
-  WordSeries.mk fun w ↦ HahnSeries.ofPowerSeries ℤ _ (artinSchreierCoeff γ w)
+  WordSeries.mk fun w ↦ HahnSeries.ofPowerSeries ℤ _ (artinSchreierSolutionCoeff γ w)
 
 /-- The coefficients of `artinSchreierSolution γ`. -/
 private theorem coeff_artinSchreierSolution (γ : WordSeries ι (WittVector p k)⸨X⸩)
     (w : FreeMonoid ι) :
     WordSeries.coeff w (artinSchreierSolution γ) =
-      HahnSeries.ofPowerSeries ℤ _ (artinSchreierCoeff γ w) :=
+      HahnSeries.ofPowerSeries ℤ _ (artinSchreierSolutionCoeff γ w) :=
   WordSeries.coeff_mk _ _
 
 /-- If the coefficients of `γ` have positive order, then `artinSchreierSolution γ` solves w − σ_𝓛 w
@@ -339,15 +343,15 @@ theorem artinSchreierSolution_eq_sum_add {γ : WordSeries ι (WittVector p k)⸨
 theorem coeff_artinSchreierSolution_eq_zero {γ : WordSeries ι (WittVector p k)⸨X⸩}
     {w : FreeMonoid ι} (hw : WordSeries.coeff w γ = 0) :
     WordSeries.coeff w (artinSchreierSolution γ) = 0 := by
-  have hfix : PowerSeries.expandMap p WittVector.frobenius (artinSchreierCoeff γ w) =
-      artinSchreierCoeff γ w := by
+  have hfix : PowerSeries.expandMap p WittVector.frobenius (artinSchreierSolutionCoeff γ w) =
+      artinSchreierSolutionCoeff γ w := by
     have h := (artinSchreierCoeff_spec γ).1 w
     rw [hw, posPart_zero, sub_eq_zero] at h
     exact h.symm
-  have hX : PowerSeries.X ^ 1 ∣ artinSchreierCoeff γ w := by
+  have hX : PowerSeries.X ^ 1 ∣ artinSchreierSolutionCoeff γ w := by
     rw [pow_one]
     exact PowerSeries.X_dvd_iff.2 ((artinSchreierCoeff_spec γ).2.1 w)
-  have h0 : artinSchreierCoeff γ w = 0 := PowerSeries.eq_zero_of_forall_X_pow_dvd fun m ↦ by
+  have h0 : artinSchreierSolutionCoeff γ w = 0 := PowerSeries.eq_zero_of_forall_X_pow_dvd fun m ↦ by
     have h := X_pow_dvd_iterate_expandMap hX m
     rw [Function.iterate_fixed hfix, mul_one] at h
     exact (pow_dvd_pow _ (Nat.lt_pow_self hp.out.one_lt).le).trans h
@@ -575,7 +579,7 @@ private theorem toZModPow_constantCoeff_eq_zero {a : magnusAlgebra p N0}
     (PadicInt.toZModPow (M + 1)).comp WordSeries.constantCoeff a = 0 := by
   obtain ⟨f, hf, l, hl, rfl⟩ := Submodule.mem_sup.1 (auxRamificationIdeal_le d C M v0 ha)
   rw [RingHom.comp_apply, map_add, WordSeries.mem_filtration_one_iff.1 hf, zero_add,
-    ← RingHom.mem_ker, PadicInt.ker_toZModPow]
+    ← RingHom.mem_ker, PadicInt.ker_toZModPow, WordSeries.constantCoeff_apply]
   exact mem_magnusLevelIdeal.1 hl 1 (by simp) (by simp)
 
 end Ramification

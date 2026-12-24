@@ -1,5 +1,7 @@
-import Mathlib
-import LocalFieldReconstruction.CohenStructure
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.CohenStructure
 
 /-!
 # `p`-bases of separable algebraic extensions in characteristic `p`
@@ -75,6 +77,8 @@ liftings begins ([Abrashkin 2010, §1.1][Abrashkin2010]).
   in Advanced Mathematics **8**, Cambridge University Press, Cambridge (1987).
 -/
 
+@[expose] public section
+
 open Polynomial
 
 namespace LocalFieldReconstruction
@@ -102,7 +106,7 @@ variable {F : Type*} [Field F] [CharP F p]
 
 /-- The bijection from `Fin (p ^ m) × Fin p` to `Fin (p ^ (m + 1))` sending `(i, j)` to
 `j + p * i`. -/
-private def powSuccEquiv (p m : ℕ) : Fin (p ^ m) × Fin p ≃ Fin (p ^ (m + 1)) :=
+def powSuccEquiv (p m : ℕ) : Fin (p ^ m) × Fin p ≃ Fin (p ^ (m + 1)) :=
   finProdFinEquiv.trans (finCongr (pow_succ p m).symm)
 
 omit hp in
@@ -159,7 +163,7 @@ private theorem eq_zero_of_sum_pow_mul_pow_eq_zero_one {t : F} (ht : ∀ s : F, 
   let a : R := ⟨t ^ p, hR t⟩
   have hirr : Irreducible (X ^ p - C a) := by
     refine irreducible_X_pow_sub_C_of_prime hp.out fun c hc ↦ ?_
-    obtain ⟨s, hs⟩ := mem_powSubfield_iff.1 c.2
+    obtain ⟨s, hs⟩ := mem_powSubfield_iff.1 c.property
     have hct : (c : F) = t := frobenius_inj F p (congrArg Subtype.val hc)
     exact ht s (by rw [pow_one] at hs; rw [hs, hct])
   have hmin : X ^ p - C a = minpoly R t :=
@@ -183,7 +187,7 @@ theorem eq_zero_of_sum_pow_mul_pow_eq_zero {t : F} (ht : ∀ s : F, s ^ p ≠ t)
     a i = 0 := by
   induction m with
   | zero =>
-    have hi : i = ⟨0, by simp⟩ := Fin.ext (by simpa using i.2)
+    have hi : i = ⟨0, by simp⟩ := Fin.ext (by simpa using i.isLt)
     subst hi
     rw [sum_fin_pow_zero] at h
     simpa using h
@@ -200,7 +204,7 @@ noncomputable def pBasis {t : F} (h : ∀ x : F, ∃ b : Fin p → F, x = ∑ i,
     (ht : ∀ s : F, s ^ p ≠ t) (m : ℕ) : Module.Basis (Fin (p ^ m)) (powSubfield F p m) F :=
   Module.Basis.mk (v := fun i : Fin (p ^ m) ↦ t ^ (i : ℕ))
     (Fintype.linearIndependent_iff.2 fun g hg i ↦ by
-      choose a ha using fun j ↦ mem_powSubfield_iff.1 (g j).2
+      choose a ha using fun j ↦ mem_powSubfield_iff.1 (g j).property
       have h0 : ∑ j, a j ^ p ^ m * t ^ (j : ℕ) = 0 := by
         rw [← hg]
         exact Finset.sum_congr rfl fun j _ ↦ by rw [ha j]; rfl
@@ -295,7 +299,7 @@ theorem exists_eq_sum_pow_mul_algebraMap_pow {t : K}
     | add _ _ _ _ h1 h2 => exact S.add_mem h1 h2
     | smul c _ _ h => rw [Algebra.smul_def]; exact hmul (hK' c) h
   obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun R).1 hx
-  choose a ha using fun i ↦ mem_powSubfield_iff.1 (c i).2
+  choose a ha using fun i ↦ mem_powSubfield_iff.1 (c i).property
   refine ⟨a, hc.symm.trans (Finset.sum_congr rfl fun i _ ↦ ?_)⟩
   rw [Subfield.smul_def, ← ha i, pow_one, smul_eq_mul]
 
@@ -361,7 +365,7 @@ theorem exists_eq_sum_pow_mul_X_pow {k : Type*} [Field k] [CharP k p] [PerfectRi
     split_ifs with h1 h2
     · obtain ⟨c, hc⟩ := h2
       have hn : n = p * c + j := by omega
-      exact (hj (Fin.ext (by simp [hn, Nat.mod_eq_of_lt j.2]))).elim
+      exact (hj (Fin.ext (by simp [hn, Nat.mod_eq_of_lt j.isLt]))).elim
     · exact map_zero _
     · rfl
   · simp

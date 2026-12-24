@@ -1,9 +1,11 @@
-import Mathlib
-import LocalFieldReconstruction.WittCharP
-import LocalFieldReconstruction.WordSeriesTopology
-import LocalFieldReconstruction.WittVectorPadicInt
-import LocalFieldReconstruction.WordSeriesLetters
-import LocalFieldReconstruction.MagnusAlgebra
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.WittCharP
+public import LocalFieldReconstruction.WordSeriesTopology
+public import LocalFieldReconstruction.WittVectorPadicInt
+public import LocalFieldReconstruction.WordSeriesLetters
+public import LocalFieldReconstruction.MagnusAlgebra
 
 /-!
 # The Magnus embedding attached to a solution of the Frobenius equation
@@ -118,6 +120,8 @@ conjugation by this series ([Abrashkin 2010, Prop. 1.2(c)][Abrashkin2010]).
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 noncomputable section
 

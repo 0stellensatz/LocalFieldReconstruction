@@ -1,8 +1,10 @@
-import Mathlib
-import TauCeti.Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.Basic
-import TauCeti.Topology.Algebra.Group.Profinite.ProP.Basic
-import TauCeti.RepresentationTheory.PGroupInvariants
-import LocalFieldReconstruction.WordSeriesEval
+module
+
+public import Mathlib
+public import TauCeti.Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.Basic
+public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Basic
+public import TauCeti.RepresentationTheory.PGroupInvariants
+public import LocalFieldReconstruction.WordSeriesEval
 
 /-!
 # Evaluation of word series in the completed group algebra of a pro-`p` group
@@ -94,6 +96,8 @@ the paper's own proof.
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 namespace LocalFieldReconstruction
 
@@ -210,7 +214,7 @@ theorem MonoidAlgebra.pow_dvd_prod_single_sub_one_of_isPGroup (hQ : IsPGroup p Q
     have hdvd : ∀ g, (p : ℤ_[p]) ∣ x.coeff g := fun g ↦ by
       have h := congrArg (fun y ↦ y.coeff g) h0
       simp only [MonoidAlgebra.coeff_mapRingHom, MonoidAlgebra.coeff_zero,
-        Finsupp.coe_zero, Pi.zero_apply] at h
+        FunLike.coe_zero, Pi.zero_apply] at h
       rw [← Ideal.mem_span_singleton, ← PadicInt.maximalIdeal_eq_span_p, ← PadicInt.ker_toZMod]
       exact h
     choose c hc using hdvd
@@ -283,7 +287,7 @@ theorem mem_levelKer_iff {U : OpenNormalSubgroup Γ} {M : ℕ} {x : completedGro
     x ∈ levelKer U M ↔ ∀ g, (p : ℤ_[p]) ^ M ∣ (proj ℤ_[p] Γ U x).coeff g := by
   rw [mem_levelKer, ← MonoidAlgebra.coeff_eq_zero, Finsupp.ext_iff]
   refine forall_congr' fun g ↦ ?_
-  rw [MonoidAlgebra.coeff_mapRingHom, Finsupp.coe_zero, Pi.zero_apply, ← RingHom.mem_ker,
+  rw [MonoidAlgebra.coeff_mapRingHom, FunLike.coe_zero, Pi.zero_apply, ← RingHom.mem_ker,
     PadicInt.ker_toZModPow, Ideal.mem_span_singleton]
 
 /-- The levels decrease as the subgroup shrinks and as the exponent grows. -/
@@ -355,7 +359,7 @@ theorem hasBasis_nhds_zero_levelKer :
         (mem_levelKer_iff.1 (Set.mem_iInter.1 hx (U, M)) g)
     rw [biInter_basis_nhds (TauCeti.WordSeries.WithPiTopology.padicInt_hasBasis_nhds_zero p)]
       at h
-    rw [MonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply]
+    rw [MonoidAlgebra.coeff_zero, FunLike.coe_zero, Pi.zero_apply]
     exact h
   have : Nonempty (OpenNormalSubgroup Γ × ℕ) := ⟨(⟨⊤, by simp⟩, 0)⟩
   have hdisj : Disjoint (interior t)ᶜ

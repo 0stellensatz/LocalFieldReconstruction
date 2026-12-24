@@ -1,6 +1,8 @@
-import Mathlib
-import TauCeti.RingTheory.PowerSeries.Order
-import LocalFieldReconstruction.InfinityComparability
+module
+
+public import Mathlib
+public import TauCeti.RingTheory.PowerSeries.Order
+public import LocalFieldReconstruction.InfinityComparability
 
 /-!
 # Inertia in the chart and condition C at infinity
@@ -70,6 +72,8 @@ intertwines the restrictions along the inverses of ρ_τ and of ρ′_τ
   Mathematics **67**, Springer, New York (1979).
 -/
 
+@[expose] public section
+
 noncomputable section
 
 open ValuativeRel
@@ -93,9 +97,9 @@ variable {θ : κ⟦X⟧} [Fact (PowerSeries.constantCoeff θ = 0)] [Fact (θ �
 
 /-- The automorphism of `SubstChart κ θ` over `κ⸨X⸩` that the substitution of a formal coordinate
 `ρ` fixing `θ` induces on the underlying Laurent series. -/
-private def substChartAut (ρ : TauCeti.FormalCoordinate κ) (hρ : θ.subst ρ.toPowerSeries = θ) :
+def substChartAut (ρ : TauCeti.FormalCoordinate κ) (hρ : θ.subst ρ.toPowerSeries = θ) :
     SubstChart κ θ ≃ₐ[κ⸨X⸩] SubstChart κ θ :=
-  AlgEquiv.ofRingEquiv (f := ((SubstChart.ringEquivLaurentSeries θ).trans
+  AlgEquiv.ofCommutes (e := ((SubstChart.ringEquivLaurentSeries θ).trans
       (TauCeti.LaurentSeries.substAlgEquiv ρ).toRingEquiv).trans
       (SubstChart.ringEquivLaurentSeries θ).symm) fun f ↦ by
     refine SubstChart.ext ?_
@@ -207,8 +211,8 @@ def restrictInertia (σ : Field.absoluteGaloisGroup E)
     letI := (IntermediateField.inclusion hKL).toRingHom.toAlgebra
     L ≃ₐ[K] L :=
   letI := (IntermediateField.inclusion hKL).toRingHom.toAlgebra
-  AlgEquiv.ofRingEquiv (f := ((galoisAut σ).restrictNormal L).toRingEquiv) fun x ↦
-    Subtype.ext ((AlgEquiv.restrictNormal_commutes (galoisAut σ) L _).trans (hσK x x.2))
+  AlgEquiv.ofCommutes (e := ((galoisAut σ).restrictNormal L).toRingEquiv) fun x ↦
+    Subtype.ext ((AlgEquiv.restrictNormal_commutes (galoisAut σ) L _).trans (hσK x x.property))
 
 /-- Under the hypotheses of `LocalFieldReconstruction.restrictInertia`, the restriction
 `restrictInertia hKL σ hσK` acts on `L` as `σ` does. -/
@@ -232,18 +236,18 @@ variable {E : Type*} [Field E] [ValuativeRel E] [TopologicalSpace E] [IsNonarchi
 `τ` of the inertia group of `L` over `K` fixes every constant `c` of `L`: `τ.1 c - c` is a constant
 in the maximal ideal, hence `0`. -/
 theorem apply_eq_self_of_mem_inertia (τ : 𝕀[K, L, hKL]) {c : L}
-    (hc : (c : AlgebraicClosure E) ∈ constantSubfield (AlgebraicClosure E) p) : τ.1 c = c := by
+    (hc : (c : AlgebraicClosure E) ∈ constantSubfield (AlgebraicClosure E) p) : τ.val c = c := by
   let := (IntermediateField.inclusion hKL).toRingHom.toAlgebra
   have := valuativeExtension_inclusion hKL
   have := moduleFinite_inclusion hKL
   have hcL : c ∈ constantSubfield L p := by
     rw [← comap_constantSubfield p L.val.toRingHom]
     exact hc
-  have hτc : τ.1 c ∈ constantSubfield L p := by
+  have hτc : τ.val c ∈ constantSubfield L p := by
     obtain ⟨n, hn, hcn⟩ := hcL
     exact ⟨n, hn, by rw [← map_pow, hcn]⟩
   have hint : c ∈ 𝒪[L] := valuation_le_one_of_mem_constantSubfield hcL
-  have hmem := TauCeti.LocalFieldsRamification.mem_lowerRamificationGroup_iff.1 τ.2 ⟨c, hint⟩
+  have hmem := TauCeti.LocalFieldsRamification.mem_lowerRamificationGroup_iff.1 τ.property ⟨c, hint⟩
   rw [show ((0 : ℤ) + 1).toNat = 1 from rfl, pow_one] at hmem
   rw [← sub_eq_zero, ← valuation_lt_one_iff_eq_zero_of_mem_constantSubfield (sub_mem hτc hcL)]
   exact (valuation L).mem_maximalIdeal_iff.mp hmem
@@ -255,15 +259,15 @@ the upper ramification group at `0`, onto which the inertia subgroup of `E` maps
 theorem exists_lift_inertia [IsGalois E L] (τ : 𝕀[K, L, hKL]) :
     ∃ σ : Field.absoluteGaloisGroup E, σ ∈ TauCeti.inertiaSubgroup E ∧
       (∀ x ∈ K, galoisAut σ x = x) ∧
-        ∀ x : L, galoisAut σ (x : AlgebraicClosure E) = (τ.1 x : AlgebraicClosure E) := by
+        ∀ x : L, galoisAut σ (x : AlgebraicClosure E) = (τ.val x : AlgebraicClosure E) := by
   let := (IntermediateField.inclusion hKL).toRingHom.toAlgebra
   have := valuativeExtension_inclusion hKL
   have := moduleFinite_inclusion hKL
   have := isScalarTower_inclusion hKL
-  let τE : L ≃ₐ[E] L := τ.1.restrictScalars E
+  let τE : L ≃ₐ[E] L := τ.val.restrictScalars E
   have hτE : τE ∈ TauCeti.LocalFieldsRamification.lowerRamificationGroup E L 0 :=
     TauCeti.LocalFieldsRamification.mem_lowerRamificationGroup_iff.2 fun x ↦
-      TauCeti.LocalFieldsRamification.mem_lowerRamificationGroup_iff.1 τ.2 x
+      TauCeti.LocalFieldsRamification.mem_lowerRamificationGroup_iff.1 τ.property x
   have h0 : (0 : ℝ) = ((0 : ℤ) : ℝ) := Int.cast_zero.symm
   have hup : τE ∈ TauCeti.LocalFieldsRamification.upperRamificationGroup E L
       ⟨0, by norm_num⟩ := by
@@ -278,7 +282,7 @@ theorem exists_lift_inertia [IsGalois E L] (τ : 𝕀[K, L, hKL]) :
   · have h1 := AlgEquiv.restrictNormal_commutes σ L (IntermediateField.inclusion hKL ⟨x, hx⟩)
     have h2 : τE (IntermediateField.inclusion hKL ⟨x, hx⟩) =
         IntermediateField.inclusion hKL ⟨x, hx⟩ :=
-      τ.1.commutes ⟨x, hx⟩
+      τ.val.commutes ⟨x, hx⟩
     rw [hσL, h2] at h1
     exact h1.symm
   · have h1 := AlgEquiv.restrictNormal_commutes σ L x
@@ -316,7 +320,7 @@ theorem galoisAut_inertiaLift_of_mem [IsGalois E L] (τ : 𝕀[K, L, hKL]) {x : 
 
 /-- The lift `inertiaLift hKL τ` acts on `L` as `τ` does. -/
 theorem galoisAut_inertiaLift [IsGalois E L] (τ : 𝕀[K, L, hKL]) (x : L) :
-    galoisAut (inertiaLift hKL τ) (x : AlgebraicClosure E) = (τ.1 x : AlgebraicClosure E) :=
+    galoisAut (inertiaLift hKL τ) (x : AlgebraicClosure E) = (τ.val x : AlgebraicClosure E) :=
   (exists_lift_inertia hKL τ).choose_spec.2.2 x
 
 /-- An element `σ` of the inertia subgroup of the absolute Galois group of `E` fixes
@@ -339,14 +343,14 @@ field of `L` having `p ^ M0` elements (`hM`), with `M0 ≠ 0`, and let `ϖ` be a
 coordinate. -/
 def inertiaCoord (τ : 𝕀[K, L, hKL]) :
     TauCeti.FormalCoordinate (powFixedSubfield (AlgebraicClosure E) p M0) :=
-  coordOfRingEquiv (((constantsChart L.val.toRingHom hM hϖ).trans (τ.1 : L ≃+* L)).trans
+  coordOfRingEquiv (((constantsChart L.val.toRingHom hM hϖ).trans (τ.val : L ≃+* L)).trans
     (constantsChart L.val.toRingHom hM hϖ).symm)
 
 /-- Under the hypotheses of `LocalFieldReconstruction.inertiaCoord`, the element `τ` of the inertia
 group, read in the chart `constantsChart L.val.toRingHom hM hϖ`, is the substitution of
 `inertiaCoord hKL hM hϖ τ`: it fixes the constants. -/
 theorem chart_inertiaCoord (τ : 𝕀[K, L, hKL]) :
-    ((constantsChart L.val.toRingHom hM hϖ).trans (τ.1 : L ≃+* L)).trans
+    ((constantsChart L.val.toRingHom hM hϖ).trans (τ.val : L ≃+* L)).trans
         (constantsChart L.val.toRingHom hM hϖ).symm =
       (TauCeti.LaurentSeries.substAlgEquiv (inertiaCoord hKL hM hϖ τ)).toRingEquiv :=
   eq_substAlgEquiv_coordOfRingEquiv _ fun c ↦ by
@@ -355,7 +359,7 @@ theorem chart_inertiaCoord (τ : 𝕀[K, L, hKL]) :
     have h : ((constantsChart L.val.toRingHom hM hϖ (HahnSeries.C c) : L) :
         AlgebraicClosure E) = c := ι_constantsChart_C L.val.toRingHom hM hϖ c
     rw [h]
-    exact powFixedSubfield_le_constantSubfield _ p (Nat.pos_of_neZero M0) c.2
+    exact powFixedSubfield_le_constantSubfield _ p (Nat.pos_of_neZero M0) c.property
 
 /-- Under the hypotheses of `LocalFieldReconstruction.inertiaCoord`, the series
 `chartCoeff hKL hM π hϖ`, which the chart of `L` sends to `π`, is fixed by the substitution of
@@ -364,8 +368,8 @@ theorem chartCoeff_subst_inertiaCoord (π : 𝒪[K]) (τ : 𝕀[K, L, hKL]) :
     (chartCoeff hKL hM π hϖ).subst (inertiaCoord hKL hM hϖ τ).toPowerSeries =
       chartCoeff hKL hM π hϖ := by
   let := (IntermediateField.inclusion hKL).toRingHom.toAlgebra
-  have hτ : τ.1 (IntermediateField.inclusion hKL (π : K)) = IntermediateField.inclusion hKL π :=
-    τ.1.commutes (π : K)
+  have hτ : τ.val (IntermediateField.inclusion hKL (π : K)) = IntermediateField.inclusion hKL π :=
+    τ.val.commutes (π : K)
   refine HahnSeries.ofPowerSeries_injective (Γ := ℤ) ?_
   have h := DFunLike.congr_fun (chart_inertiaCoord hKL hM hϖ τ)
     (chartCoeff hKL hM π hϖ : LaurentSeries _)
@@ -414,8 +418,9 @@ theorem chartInf_subst_inertiaCoordInf (π : 𝒪[K]) (τ : 𝕀[K, L, hKL]) :
 inertia group have distinct coordinates over `maximalPExtensionConstantField E p`. -/
 theorem injective_inertiaCoordInf : Function.Injective (inertiaCoordInf hKL hL hM hϖ) :=
   fun _ _ h ↦ injective_inertiaCoord hKL hM hϖ (TauCeti.FormalCoordinate.ext
-    (PowerSeries.map_injective _ (RingHom.injective _)
-      (congrArg TauCeti.FormalCoordinate.toPowerSeries h)))
+    (PowerSeries.map_injective _ (RingHom.injective _) (by
+      simpa only [inertiaCoordInf, TauCeti.FormalCoordinate.toPowerSeries_map] using
+        congrArg TauCeti.FormalCoordinate.toPowerSeries h)))
 
 /-- Under the hypotheses of `LocalFieldReconstruction.inertiaCoord`, the coordinate
 `inertiaCoord hKL hM hϖ τ` read over the level field of level `0` of the tower of `L`, whose
@@ -434,7 +439,7 @@ on `L` as `τ` does (`hτ`). Its restriction to the level `s` of the unramified 
 ρ_τ(`ϖ`) ([Abrashkin 2010, §6][Abrashkin2010]). -/
 theorem restrictNormal_eq_levelIso [IsGalois E L] {σ : Field.absoluteGaloisGroup E}
     (hσ : σ ∈ TauCeti.inertiaSubgroup E) (τ : 𝕀[K, L, hKL])
-    (hτ : ∀ x : L, galoisAut σ (x : AlgebraicClosure E) = (τ.1 x : AlgebraicClosure E))
+    (hτ : ∀ x : L, galoisAut σ (x : AlgebraicClosure E) = (τ.val x : AlgebraicClosure E))
     (s : ℕ) :
     ((galoisAut σ).restrictNormal (unramifiedTower L p s)).toRingEquiv =
       levelIso hM hϖ hM hϖ (inertiaCoord₀ hKL hM hϖ τ) s := by
@@ -450,11 +455,11 @@ theorem restrictNormal_eq_levelIso [IsGalois E L] {σ : Field.absoluteGaloisGrou
     refine Subtype.ext ?_
     rw [hr', coe_unramifiedTowerChart_C]
     exact apply_eq_self_of_mem_inertiaSubgroup_of_mem_kp hσ
-      (powFixedSubfield_le_maximalPExtensionConstantField L p hL hM s c.2)
+      (powFixedSubfield_le_maximalPExtensionConstantField L p hL hM s c.property)
   -- in the chart of `L`, the coordinate of `τ` is the image of `ϖ` under `τ`
   have hρ : (constantsChart L.val.toRingHom hM hϖ
       ((inertiaCoord hKL hM hϖ τ).toPowerSeries : LaurentSeries _) : L) =
-      (τ.1 : L ≃+* L) (ϖ : L) := by
+      (τ.val : L ≃+* L) (ϖ : L) := by
     let := (IntermediateField.inclusion hKL).toRingHom.toAlgebra
     have h := DFunLike.congr_fun (chart_inertiaCoord hKL hM hϖ τ) (HahnSeries.single 1 1)
     rw [RingEquiv.trans_apply, RingEquiv.trans_apply, RingEquiv.symm_apply_eq,
@@ -472,7 +477,10 @@ theorem restrictNormal_eq_levelIso [IsGalois E L] {σ : Field.absoluteGaloisGrou
       (HahnSeries.ofPowerSeries ℤ _ (inertiaCoord hKL hM hϖ τ).toPowerSeries) =
       HahnSeries.ofPowerSeries ℤ _ (PowerSeries.map (Subfield.inclusion (powFixedSubfield_mono _ p
         (dvd_mul_right M0 (p ^ s)))) (inertiaCoord hKL hM hϖ τ).toPowerSeries) :=
-    HahnSeries.map_ofPowerSeries (Γ := ℤ) _ _
+    by
+      ext n
+      rw [HahnSeries.coeff_mapRingHom, PowerSeries.coeff_coe, PowerSeries.coeff_coe]
+      split_ifs <;> simp
   have hX : ε (HahnSeries.single 1 1) = ((TauCeti.FormalCoordinate.map (Subfield.inclusion
       (powFixedSubfield_mul_pow_le (F := AlgebraicClosure E) p M0 (Nat.zero_le s)))
         (inertiaCoord₀ hKL hM hϖ τ)).toPowerSeries : LaurentSeries _) := by
@@ -577,7 +585,7 @@ private theorem iterateFrobeniusEquiv_symm_inclusion {s : ℕ} {M : Subfield Ω}
         ← iterateFrobeniusEquiv_def, RingEquiv.apply_symm_apply]
   rw [hx, ← frobeniusZPow_neg_natCast_eq, ← frobeniusZPow_neg_natCast_eq]
   exact frobeniusZPow_eq_of_pow_eq p (N := N0 * p ^ s)
-    (Subtype.ext (mem_powFixedSubfield_iff.1 c.2))
+    (Subtype.ext (mem_powFixedSubfield_iff.1 c.property))
     (by rw [Int.cast_neg, Int.cast_neg, Int.cast_natCast, Int.cast_natCast, h])
 
 /-- For `N0 ≠ 0`, a family `n` of compatible classes `n s` modulo `N0 * p ^ s` and a formal
@@ -606,7 +614,8 @@ theorem frobeniusSystem_comp_analyticSystem (n : ∀ s, ZMod (N0 * p ^ s))
         RingHom.ext fun c ↦ iterateFrobeniusEquiv_symm_inclusion _ hcast c
       rw [comp_toLinearMap, comp_toLinearMap, LinearMap.comp_apply, LinearMap.comp_apply,
         frobeniusSystem_toLinearMap, analyticSystem_toLinearMap, analyticSystem_toLinearMap,
-        LinearEquiv.coe_coe, LinearEquiv.coe_coe, LinearEquiv.coe_coe, substDual, substDual,
+        LinearEquiv.coe_toLinearMap, LinearEquiv.coe_toLinearMap, LinearEquiv.coe_toLinearMap,
+        substDual, substDual,
         frobeniusDual, polarAut_mk, polarAut_mk, polarAut_mk, polarAut_mk]
       congr 1
       have h := TauCeti.LaurentSeries.mapRingHom_substAlgEquiv
@@ -661,7 +670,7 @@ variable (E : Type*) [Field E] [ValuativeRel E] [TopologicalSpace E] [IsNonarchi
 
 omit [FiniteDimensional E K] [IsGalois E K] in
 include hg in
-private theorem exists_inertiaImageLift (τ : 𝕀[K, L, hKL]) :
+theorem exists_inertiaImageLift (τ : 𝕀[K, L, hKL]) :
     ∃ ι ∈ TauCeti.inertiaSubgroup E,
       (QuotientGroup.mk ι : ProPQuotient E p) = g (QuotientGroup.mk (inertiaLift hKL τ)) := by
   have h₀ := ringChar_residueField_of_charP E p hp.out.ne_zero
@@ -732,7 +741,7 @@ def inertiaImage (τ : 𝕀[K, L, hKL]) :
 `inertiaImage E p g hg hKL τ` does. -/
 theorem galoisAut_inertiaImageLift (τ : 𝕀[K, L, hKL]) (x : proPCorrespondingField g L) :
     galoisAut (inertiaImageLift E p g hg hKL τ) (x : AlgebraicClosure E) =
-      ((inertiaImage E p g hg hKL τ).1 x : AlgebraicClosure E) :=
+      ((inertiaImage E p g hg hKL τ).val x : AlgebraicClosure E) :=
   (coe_restrictInertia_apply (proPCorrespondingField_mono g hKL) (inertiaImageLift E p g hg hKL τ)
     (fun _ hx ↦ galoisAut_inertiaImageLift_of_mem E p g hg hKL τ hx) x).symm
 
@@ -741,10 +750,10 @@ of `σ` (`h`). Then `σ'` acts on `proPCorrespondingField g L` as `inertiaImage 
 whatever the choice of `σ` and `σ'`: `σ⁻¹ * inertiaLift hKL τ` fixes `L`, so the image of its class
 fixes `proPCorrespondingField g L`. Neither `σ` nor `σ'` need lie in the inertia subgroup. -/
 theorem galoisAut_eq_inertiaImage (τ : 𝕀[K, L, hKL]) {σ σ' : Field.absoluteGaloisGroup E}
-    (hσ : ∀ x : L, galoisAut σ (x : AlgebraicClosure E) = (τ.1 x : AlgebraicClosure E))
+    (hσ : ∀ x : L, galoisAut σ (x : AlgebraicClosure E) = (τ.val x : AlgebraicClosure E))
     (h : g (QuotientGroup.mk σ) = QuotientGroup.mk σ') (x : proPCorrespondingField g L) :
     galoisAut σ' (x : AlgebraicClosure E) =
-      ((inertiaImage E p g hg hKL τ).1 x : AlgebraicClosure E) := by
+      ((inertiaImage E p g hg hKL τ).val x : AlgebraicClosure E) := by
   have h1 : (QuotientGroup.mk (σ⁻¹ * inertiaLift hKL τ) : ProPQuotient E p) ∈
       proPFixingSubgroup L p :=
     Subgroup.mem_map_of_mem _ (inv_mul_mem_fixingSubgroup_iff.2 fun y hy ↦
@@ -756,7 +765,7 @@ theorem galoisAut_eq_inertiaImage (τ : 𝕀[K, L, hKL]) {σ σ' : Field.absolut
       ((proPCorrespondingField g L).fixingSubgroup : Subgroup (Field.absoluteGaloisGroup E)) := by
     rw [← comap_mk_proPFixingSubgroup (proPCorrespondingField_le_maximalPExtension g L)]
     exact h1
-  exact ((inv_mul_mem_fixingSubgroup_iff.1 h2 x x.2).symm.trans
+  exact ((inv_mul_mem_fixingSubgroup_iff.1 h2 x x.property).symm.trans
     (galoisAut_inertiaImageLift E p g hg hKL τ x))
 
 include hL in
@@ -781,7 +790,7 @@ theorem injective_inertiaImage : Function.Injective (inertiaImage E p g hg hKL) 
     exact h1
   refine Subtype.ext (AlgEquiv.ext fun x ↦ Subtype.ext ?_)
   rw [← galoisAut_inertiaLift hKL τ₁ x, ← galoisAut_inertiaLift hKL τ₂ x]
-  exact (inv_mul_mem_fixingSubgroup_iff.1 h2 x x.2).symm
+  exact (inv_mul_mem_fixingSubgroup_iff.1 h2 x x.property).symm
 
 include hK hL hg in
 /-- Let `K ≤ L` (`hKL`) be finite Galois over `E` inside `maximalPExtension E p` (`hK`, `hL`), and
@@ -873,8 +882,9 @@ theorem trace_eq_sum_subst_twisted [Fact (Irreducible π')]
         y.subst (twistedInertiaCoord E p g hg hL hKL hM hϖ hϖ' τ).toPowerSeries := by
   refine trace_eq_sum_subst_of_card _ (fun τ₁ τ₂ h ↦ injective_inertiaImage E p g hg hL hKL
     (injective_inertiaCoordInf _ _ _ hϖ' (TauCeti.FormalCoordinate.ext
-      (PowerSeries.map_injective _ (RingHom.injective _)
-        (congrArg TauCeti.FormalCoordinate.toPowerSeries h))))) (fun τ ↦ ?_) ?_ y q h
+      (PowerSeries.map_injective _ (RingHom.injective _) (by
+        simpa only [twistedInertiaCoord, TauCeti.FormalCoordinate.toPowerSeries_map] using
+          congrArg TauCeti.FormalCoordinate.toPowerSeries h))))) (fun τ ↦ ?_) ?_ y q h
   · rw [twistedChartInf, ← TauCeti.FormalCoordinate.substAlgEquiv_apply, twistedInertiaCoord,
       ← TauCeti.FormalCoordinate.map_substAlgEquiv, TauCeti.FormalCoordinate.substAlgEquiv_apply,
       chartInf_subst_inertiaCoordInf]
@@ -982,7 +992,7 @@ theorem specialMapOf_comp_restrictionCoeff_inv (τ : 𝕀[K, L, hKL]) :
       (dvd_mul_right M0 (p ^ 0))) c) (p ^ (twistIndex E p g hg L hL hM hϖ hϖ' 0).val)).trans
         (twistAut_apply_of_mem E p g hg L hL hM hϖ hϖ' 0 (x := Subfield.inclusion
           ((powFixedSubfield_mono _ p (dvd_mul_right M0 (p ^ 0))).trans (hkp 0)) c)
-          (powFixedSubfield_mono _ p (dvd_mul_right M0 (p ^ 0)) c.2)).symm
+          (powFixedSubfield_mono _ p (dvd_mul_right M0 (p ^ 0)) c.property)).symm
   rw [hρ, hψk] at h
   exact h.symm
 

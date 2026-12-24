@@ -1,5 +1,7 @@
-import Mathlib
-import LocalFieldReconstruction.LiftingFlat
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.LiftingFlat
 
 /-!
 # The Witt–Artin–Schreier sequence of the liftings
@@ -95,6 +97,8 @@ tensoring with any abelian group.
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 open WittVector (teichmuller)
@@ -186,7 +190,7 @@ theorem exists_frobenius_sub_self_eq (hPB : IsPBasis p L t)
         WittVector.frobenius y - y - j ∈ wittKer p Ω (N + 1 + 1)},
         (y : 𝕎 Ω) - x ∈ wittKer p Ω (N + 1) := by
     obtain ⟨y, hy, hyj, hyx⟩ := exists_frobenius_sub_self_sub_mem_wittKer_succ hPB hAS
-      (mem_absLifting_iff.1 hj (N + 1)) x.2.1 x.2.2
+      (mem_absLifting_iff.1 hj (N + 1)) x.property.1 x.property.2
     exact ⟨⟨y, hy, hyj⟩, hyx⟩
   choose next hnext using step
   obtain ⟨i₀, hi₀, hi₀j⟩ :=
@@ -199,7 +203,7 @@ theorem exists_frobenius_sub_self_eq (hPB : IsPBasis p L t)
     rw [hx]
     exact hnext N (x N)
   obtain ⟨i, hi, hix⟩ := exists_mem_absLifting_forall_sub_mem_wittKer (L := L) (t := t)
-    (fun N ↦ (x N : 𝕎 Ω)) (fun N ↦ (x N).2.1) hxx
+    (fun N ↦ (x N : 𝕎 Ω)) (fun N ↦ (x N).property.1) hxx
   -- step 3: its limit is an exact solution
   refine ⟨i, hi, sub_eq_zero.1 ?_⟩
   have hmem : WittVector.frobenius i - i - j ∈ ⨅ N, wittKer p Ω N := by
@@ -210,7 +214,7 @@ theorem exists_frobenius_sub_self_eq (hPB : IsPBasis p L t)
       rw [map_sub]
       ring
     rw [e]
-    exact add_mem (x N).2.2 (sub_mem (frobenius_mem_wittKer (hix N)) (hix N))
+    exact add_mem (x N).property.2 (sub_mem (frobenius_mem_wittKer (hix N)) (hix N))
   rwa [iInf_wittKer, Ideal.mem_bot] at hmem
 
 /-! ## The lifting as a ring -/
@@ -298,7 +302,8 @@ def liftingQuotMap (f : 𝕎 Ω →+* 𝕎 Ω') (hf : ∀ x ∈ lifting p L t M,
 theorem liftingQuotMap_mk (f : 𝕎 Ω →+* 𝕎 Ω')
     (hf : ∀ x ∈ lifting p L t M, f x ∈ lifting p L' t' M')
     (hI : ∀ x ∈ wittKer p Ω M, f x ∈ wittKer p Ω' M') (x : ↥(lifting p L t M)) :
-    liftingQuotMap f hf hI (liftingQuotMk p L t M x) = liftingQuotMk p L' t' M' ⟨f x, hf x x.2⟩ :=
+    liftingQuotMap f hf hI (liftingQuotMk p L t M x) =
+      liftingQuotMk p L' t' M' ⟨f x, hf x x.property⟩ :=
   rfl
 
 /-- `liftingQuotMap` sends the identity to the identity. -/
@@ -329,7 +334,7 @@ def liftingQuotFrobenius : liftingQuot p L t M →+* liftingQuot p L t M :=
 @[simp]
 theorem liftingQuotFrobenius_mk (x : ↥(lifting p L t M)) :
     liftingQuotFrobenius p L t M (liftingQuotMk p L t M x) =
-      liftingQuotMk p L t M ⟨WittVector.frobenius x, frobenius_mem_lifting x.2⟩ :=
+      liftingQuotMk p L t M ⟨WittVector.frobenius x, frobenius_mem_lifting x.property⟩ :=
   rfl
 
 /-- A ring homomorphism `τ : Ω →+* Ω'` with `L.map τ ≤ L'` and `τ t = t'` sends `lifting p L t M`
@@ -351,7 +356,7 @@ def liftingQuotRingHom (τ : Ω →+* Ω') (hτL : L.map τ ≤ L') (ht : τ t =
 theorem liftingQuotRingHom_mk (τ : Ω →+* Ω') (hτL : L.map τ ≤ L') (ht : τ t = t')
     (x : ↥(lifting p L t M)) :
     liftingQuotRingHom τ hτL ht (liftingQuotMk p L t M x) =
-      liftingQuotMk p L' t' M ⟨WittVector.map τ x, map_mem_lifting_of_map_le hτL ht x.2⟩ :=
+      liftingQuotMk p L' t' M ⟨WittVector.map τ x, map_mem_lifting_of_map_le hτL ht x.property⟩ :=
   rfl
 
 /-- `liftingQuotRingHom` sends the identity to the identity. -/
@@ -391,7 +396,7 @@ def liftingQuotInclusion (h : L ≤ L') : liftingQuot p L t M →+* liftingQuot 
 @[simp]
 theorem liftingQuotInclusion_mk (h : L ≤ L') (x : ↥(lifting p L t M)) :
     liftingQuotInclusion h (liftingQuotMk p L t M x) =
-      liftingQuotMk p L' t M ⟨x, lifting_mono h x.2⟩ :=
+      liftingQuotMk p L' t M ⟨x, lifting_mono h x.property⟩ :=
   rfl
 
 /-- `liftingQuotInclusion` is injective: both quotients are taken modulo `wittKer p Ω M`. -/
@@ -419,7 +424,7 @@ def liftingQuotLevel (h : M' ≤ M) : liftingQuot p L t M →+* liftingQuot p L 
 @[simp]
 theorem liftingQuotLevel_mk (h : M' ≤ M) (x : ↥(lifting p L t M)) :
     liftingQuotLevel h (liftingQuotMk p L t M x) =
-      liftingQuotMk p L t M' ⟨x, lifting_antitone L t h x.2⟩ :=
+      liftingQuotMk p L t M' ⟨x, lifting_antitone L t h x.property⟩ :=
   rfl
 
 /-- If `t` is a `p`-basis of `L`, the truncation `liftingQuotLevel` is onto. -/
@@ -427,7 +432,7 @@ theorem liftingQuotLevel_surjective (hL : IsPBasis p L t) (h : M' ≤ M) :
     Function.Surjective (liftingQuotLevel (p := p) (L := L) (t := t) h) := by
   intro y
   obtain ⟨y, rfl⟩ := liftingQuotMk_surjective p L t M' y
-  obtain ⟨x, hx, hyx⟩ := (mem_lifting_iff_exists_sub_mem hL h).1 y.2
+  obtain ⟨x, hx, hyx⟩ := (mem_lifting_iff_exists_sub_mem hL h).1 y.property
   refine ⟨liftingQuotMk p L t M ⟨x, hx⟩, ?_⟩
   rw [liftingQuotLevel_mk, liftingQuotMk_eq_iff]
   have h' := neg_mem hyx
@@ -544,7 +549,7 @@ theorem wittArtinSchreier_surjective (hL : IsPBasis p L t)
     Function.Surjective (wittArtinSchreier p L t M) := by
   intro y
   obtain ⟨j, rfl⟩ := liftingQuotMk_surjective p L t M y
-  obtain ⟨i, hi, h⟩ := exists_frobenius_sub_self_sub_mem_wittKer hL hAS j.2
+  obtain ⟨i, hi, h⟩ := exists_frobenius_sub_self_sub_mem_wittKer hL hAS j.property
   refine ⟨liftingQuotMk p L t M ⟨i, hi⟩, ?_⟩
   rw [wittArtinSchreier_apply, liftingQuotFrobenius_mk, ← map_sub, liftingQuotMk_eq_iff]
   exact h

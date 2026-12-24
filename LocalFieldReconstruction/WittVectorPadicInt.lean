@@ -1,5 +1,7 @@
-import Mathlib
-import LocalFieldReconstruction.WittCharP
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.WittCharP
 
 /-!
 # The `p`-adic integers in the Witt vectors over a ring of characteristic `p`
@@ -62,6 +64,8 @@ Frobenius are the Witt vectors over the prime field ([Abrashkin 2010, §1.1][Abr
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -129,7 +133,7 @@ theorem algebraMap_mem_wittKer_iff (c : ℤ_[p]) (M : ℕ) :
     RingHom.mem_ker, ← PadicInt.ker_toZModPow, RingHom.mem_ker]
   change truncate M (fromPadicInt p c) = 0 ↔ _
   rw [fromPadicInt, truncate_lift, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
-    RingEquiv.coe_toRingHom, EmbeddingLike.map_eq_zero_iff]
+    RingHom.coe_coe, EmbeddingLike.map_eq_zero_iff]
 
 /-- The preimage of `wittKer p R M` under the structure map `ℤ_[p] →+* 𝕎 R` is the ideal generated
 by `p ^ M` ([Abrashkin 2010, §1.1][Abrashkin2010]). -/
@@ -153,7 +157,7 @@ of the Witt vector `w` over `ZMod p`. -/
 theorem toZMod_equiv_eq_coeff_zero (w : 𝕎 (ZMod p)) :
     PadicInt.toZMod (WittVector.equiv p w) = w.coeff 0 := by
   rw [← constantCoeff_comp_equiv_symm, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
-    RingEquiv.coe_toRingHom, RingEquiv.symm_apply_apply, constantCoeff_apply]
+    RingHom.coe_coe, RingEquiv.symm_apply_apply, constantCoeff_apply]
 
 /-- The zeroth coordinate of the image of a `p`-adic integer `c` in `𝕎 R` is the image in `R` of the
 reduction of `c` modulo `p`. -/

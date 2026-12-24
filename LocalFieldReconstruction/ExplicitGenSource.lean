@@ -1,5 +1,7 @@
-import Mathlib
-import LocalFieldReconstruction.ExplicitGenNormal
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.ExplicitGenNormal
 
 /-!
 # The source of a word of two letters in the normalised elements
@@ -86,6 +88,8 @@ automorphism that preserves the explicit ideals ([Abrashkin 2010, §5.3][Abrashk
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 noncomputable section
 

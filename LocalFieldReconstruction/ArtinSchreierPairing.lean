@@ -1,12 +1,14 @@
-import Mathlib
-import TauCeti.FieldTheory.ArtinSchreier.Basic
-import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
-import TauCeti.FieldTheory.GaloisCohomology.AdditiveHilbert90
-import TauCeti.Topology.Algebra.ContinuousZModDual
-import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
-import LocalFieldReconstruction.ArtinSchreierNormalForm
-import LocalFieldReconstruction.Compatibility
-import LocalFieldReconstruction.MaximalPExtensionTransport
+module
+
+public import Mathlib
+public import TauCeti.FieldTheory.ArtinSchreier.Basic
+public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+public import TauCeti.FieldTheory.GaloisCohomology.AdditiveHilbert90
+public import TauCeti.Topology.Algebra.ContinuousZModDual
+public import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
+public import LocalFieldReconstruction.ArtinSchreierNormalForm
+public import LocalFieldReconstruction.Compatibility
+public import LocalFieldReconstruction.MaximalPExtensionTransport
 
 /-!
 # The Artin–Schreier pairing
@@ -87,6 +89,8 @@ absolute Galois group of an intermediate field `N` pulls the character of `x` ba
 * [Serre1979] J.-P. Serre, *Local Fields*, translated by M. J. Greenberg, Graduate Texts in
   Mathematics **67**, Springer, New York (1979).
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -330,7 +334,7 @@ theorem exists_artinSchreierCharacter_eq
       (map_zmodCast p (algebraMap (SeparableClosure F) (AlgebraicClosure F)) _)
   -- So `w ^ p - w` is fixed by every `σ`, and separable: it lies in `F`.
   have hsep : (w : AlgebraicClosure F) ^ p - w ∈ separableClosure F (AlgebraicClosure F) :=
-    sub_mem (pow_mem w.2 p) w.2
+    sub_mem (pow_mem w.property p) w.property
   have hfix (σ : Field.absoluteGaloisGroup F) :
       galoisAut σ ((w : AlgebraicClosure F) ^ p - w) = (w : AlgebraicClosure F) ^ p - w := by
     rw [map_sub, map_pow, hσ σ, add_pow_char, ← ZMod.cast_pow', ZMod.pow_card]
@@ -401,8 +405,7 @@ theorem artinSchreierCharacter_conjugate (x : K₀) (σ : Field.absoluteGaloisGr
 ([Abrashkin 2010, §2.1][Abrashkin2010]). -/
 theorem artinSchreierDualMap_mapEquiv (q : ArtinSchreierQuotient K₀ p) :
     artinSchreierDualMap p (ArtinSchreierQuotient.mapEquiv p f q) =
-      ((conjugateEquiv hθ).symm :
-        Field.absoluteGaloisGroup K₁ →ₜ* Field.absoluteGaloisGroup K₀).continuousZModDualMap
+      (conjugateEquiv hθ).symm.toContinuousMonoidHom.continuousZModDualMap
         (artinSchreierDualMap p q) := by
   obtain ⟨x, rfl⟩ := ArtinSchreierQuotient.mk_surjective p q
   refine Additive.toMul.injective (ContinuousMonoidHom.ext fun τ ↦ ?_)

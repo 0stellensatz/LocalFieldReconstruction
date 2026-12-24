@@ -1,6 +1,8 @@
-import Mathlib
-import LocalFieldReconstruction.AuxCommutator
-import LocalFieldReconstruction.ExplicitIdeal
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.AuxCommutator
+public import LocalFieldReconstruction.ExplicitIdeal
 
 /-!
 # The reduction of X^c to one term
@@ -63,6 +65,8 @@ F′_γ with γ = v0, where b = q v0 − m* and F′_γ is F_γ without the comm
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -211,7 +215,7 @@ section Terms
 variable {p : ℕ} [hp : Fact p.Prime]
 
 /-- The linear terms of level `(C, M)`. -/
-private def levelTerms1 (p C M : ℕ) : Finset (FTerm1 p) :=
+def levelTerms1 (p C M : ℕ) : Finset (FTerm1 p) :=
   (Finset.range M ×ˢ (PrimeToPNat.finite_setOf_le p C).toFinset).preimage (fun x ↦ (x.s, x.a))
     (Function.Injective.injOn fun _ _ h ↦ FTerm1.ext (congrArg Prod.snd h) (congrArg Prod.fst h))
 
@@ -233,7 +237,7 @@ private theorem sum_levelTerms1 {B : Type*} [AddCommMonoid B] {C M : ℕ}
     fun y _ hy ↦ absurd ⟨⟨y.2, y.1⟩, rfl⟩ hy).symm
 
 /-- The quadratic terms of level `(C, M)`. -/
-private def levelTerms2 (p C M : ℕ) : Finset (FTerm2 p) :=
+def levelTerms2 (p C M : ℕ) : Finset (FTerm2 p) :=
   (Finset.range M ×ˢ ((PrimeToPNat.finite_setOf_le p C).toFinset ×ˢ
     (PrimeToPNat.finite_setOf_le p C).toFinset)).preimage (fun x ↦ (x.n, x.a₁, x.a₂))
     (Function.Injective.injOn fun _ _ h ↦ FTerm2.ext (congrArg (·.2.1) h) (congrArg (·.2.2) h)
@@ -259,7 +263,7 @@ private theorem sum_levelTerms2 {B : Type*} [AddCommMonoid B] {C M : ℕ}
     (fun y ↦ f y.1 y.2.1 y.2.2) fun y _ hy ↦ absurd ⟨⟨y.2.1, y.2.2, y.1⟩, rfl⟩ hy).symm
 
 /-- The commutator terms of level `(C, M)` with exponent `FTerm3.n₂` above `N`. -/
-private def cutTerms3 (p C M : ℕ) (N : ℤ) : Finset (FTerm3 p) :=
+def cutTerms3 (p C M : ℕ) (N : ℤ) : Finset (FTerm3 p) :=
   ((Finset.range M).sigma fun n₁ ↦ Finset.Ioo N n₁ ×ˢ
     ((PrimeToPNat.finite_setOf_le p C).toFinset ×ˢ
       (PrimeToPNat.finite_setOf_le p C).toFinset)).preimage

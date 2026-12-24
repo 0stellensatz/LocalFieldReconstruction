@@ -1,6 +1,8 @@
-import Mathlib
-import LocalFieldReconstruction.Rigidity
-import LocalFieldReconstruction.Subextension
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.Rigidity
+public import LocalFieldReconstruction.Subextension
 
 /-!
 # Isomorphisms of algebraic closures compatible with Artin–Schreier extensions
@@ -71,6 +73,8 @@ rigidity.
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux 22 (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 open IntermediateField
 
@@ -151,7 +155,7 @@ theorem exists_finite_forall_exists_eq_add_pow_sub
   have : Nonempty N' := ⟨0⟩
   -- the restrictions to `M'` of the automorphisms fixing `N'`: finitely many
   let Q : Set (M' →ₐ[K] AlgebraicClosure K) :=
-    Set.range fun τ : N'.fixingSubgroup ↦ (τ.1 : AlgebraicClosure K →ₐ[K] _).comp M'.val
+    Set.range fun τ : N'.fixingSubgroup ↦ (τ.val : AlgebraicClosure K →ₐ[K] _).comp M'.val
   -- a root in `M'` of `Y ^ p - Y - a`, when there is one
   let w : N' → M' := fun a ↦
     if h : ∃ w : M', (w : AlgebraicClosure K) ^ p - w = a then h.choose else 0
@@ -162,19 +166,20 @@ theorem exists_finite_forall_exists_eq_add_pow_sub
     simp only [w, dite_eq_left h]
     exact h.choose_spec
   -- the displacements of the chosen root, which lie in the prime field
-  let χ : N' → Q → AlgebraicClosure K := fun a φ ↦ φ.1 (w a) - w a
+  let χ : N' → Q → AlgebraicClosure K := fun a φ ↦ φ.val (w a) - w a
   let T : Set (AlgebraicClosure K) := (fun n : ℕ ↦ (n : AlgebraicClosure K)) '' Set.Iio p
   have hχ : ∀ a ∈ V, ∀ φ, χ a φ ∈ T := by
     rintro a ha ⟨_, τ, rfl⟩
-    have hτa : τ.1 (a : AlgebraicClosure K) = a := (mem_fixingSubgroup_iff _ _).mp τ.2 a a.2
-    have h : τ.1 (w a : AlgebraicClosure K) ^ p - τ.1 (w a) = a := by
+    have hτa : τ.val (a : AlgebraicClosure K) = a :=
+      (mem_fixingSubgroup_iff _ _).mp τ.property a a.property
+    have h : τ.val (w a : AlgebraicClosure K) ^ p - τ.val (w a) = a := by
       rw [← map_pow, ← map_sub, hw a ha, hτa]
     obtain ⟨n, hn⟩ := exists_natCast_eq_of_pow_eq_self p
-      (a := τ.1 (w a : AlgebraicClosure K) - w a) (by
+      (a := τ.val (w a : AlgebraicClosure K) - w a) (by
         rw [sub_pow_char]
         linear_combination h - hw a ha)
     refine ⟨n % p, Nat.mod_lt n hp.out.pos, ?_⟩
-    change ((n % p : ℕ) : AlgebraicClosure K) = τ.1 (w a : AlgebraicClosure K) - w a
+    change ((n % p : ℕ) : AlgebraicClosure K) = τ.val (w a : AlgebraicClosure K) - w a
     rw [hn]
     exact (CharP.cast_eq_mod _ p n).symm
   have hfin : (χ '' V).Finite := by
@@ -196,7 +201,7 @@ theorem exists_finite_forall_exists_eq_add_pow_sub
     refine mem_of_forall_fixingSubgroup_apply_eq hN' ?_ fun τ hτ ↦ ?_
     · refine mem_separableClosure_of_pow_sub_self_mem p ?_
       rw [hu]
-      exact hN' (sub_mem a.2 s.2)
+      exact hN' (sub_mem a.property s.property)
     · have h := congrFun hsχ ⟨_, ⟨τ, hτ⟩, rfl⟩
       change τ (w s : AlgebraicClosure K) - w s = τ (w a) - w a at h
       rw [map_sub]
@@ -290,7 +295,7 @@ theorem eq_of_isASCompatible_of_le {N M : IntermediateField K₀ (AlgebraicClosu
   let e₂ : N ≃+* N' := Θ₂.restrict N N' h₂
   have hε : e₂.symm.trans e₁ = RingEquiv.refl N' := by
     refine hrig _ S hSfin fun x' ↦ hS _ ?_
-    obtain ⟨w, hw, hwx⟩ := hdefect _ (e₂.symm x').2
+    obtain ⟨w, hw, hwx⟩ := hdefect _ (e₂.symm x').property
     refine ⟨w, hw, hwx.trans ?_⟩
     have h : (x' : AlgebraicClosure K₁) = Θ₂ (e₂.symm x') :=
       congrArg Subtype.val (e₂.apply_symm_apply x').symm

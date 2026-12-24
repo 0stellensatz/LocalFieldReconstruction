@@ -1,7 +1,9 @@
-import Mathlib
-import TauCeti.RingTheory.LaurentSeries.Substitution.Basic
-import LocalFieldReconstruction.AnalyticCoeff
-import LocalFieldReconstruction.ArtinSchreierNormalForm
+module
+
+public import Mathlib
+public import TauCeti.RingTheory.LaurentSeries.Substitution.Basic
+public import LocalFieldReconstruction.AnalyticCoeff
+public import LocalFieldReconstruction.ArtinSchreierNormalForm
 
 /-!
 # Automorphisms of Laurent series fields as substitutions
@@ -82,6 +84,8 @@ and to their extensions to larger fields of constants.
   conjecture*, J. Théor. Nombres Bordeaux 22 (2010), no. 1, 1–50.
 -/
 
+@[expose] public section
+
 open HahnSeries LaurentSeries
 open scoped LaurentSeries PowerSeries
 
@@ -126,8 +130,9 @@ theorem eq_substAlgEquiv_coordOfRingEquiv (ε : k⸨X⸩ ≃+* k⸨X⸩) (hC : �
   have h := eq_refl_of_map_C_of_map_X
     (ε.trans (TauCeti.LaurentSeries.substAlgEquiv (coordOfRingEquiv ε)).symm.toRingEquiv)
     (fun c ↦ by
-      rw [RingEquiv.trans_apply, hC, ← LaurentSeries.algebraMap_apply]
-      exact AlgEquiv.commutes _ c)
+      rw [RingEquiv.trans_apply, hC]
+      change (TauCeti.LaurentSeries.substAlgEquiv (coordOfRingEquiv ε)).symm (C c) = C c
+      rw [← mul_one (C c), HahnSeries.C_mul_eq_smul, map_smul, map_one])
     (by
       rw [RingEquiv.trans_apply, ← hX]
       exact AlgEquiv.symm_apply_apply _ _)
@@ -180,8 +185,8 @@ noncomputable def laurentSubstMulEquiv :
   left_inv := coordOfRingEquiv_substAlgEquiv
   right_inv ε := MulOpposite.unop_injective <| AlgEquiv.ext fun x ↦
     (congr($(eq_substAlgEquiv_coordOfRingEquiv ε.unop.toRingEquiv fun c ↦ by
-      rw [← LaurentSeries.algebraMap_apply]
-      exact ε.unop.commutes c) x)).symm
+      change ε.unop (C c) = C c
+      rw [← mul_one (C c), HahnSeries.C_mul_eq_smul, map_smul, map_one]) x)).symm
   map_mul' φ ψ := MulOpposite.unop_injective (TauCeti.LaurentSeries.substAlgEquiv_mul φ ψ)
 
 /-- `laurentSubstMulEquiv k` sends a formal coordinate over the finite field `k` to its substitution

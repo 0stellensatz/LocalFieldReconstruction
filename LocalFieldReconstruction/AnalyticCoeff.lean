@@ -1,6 +1,8 @@
-import Mathlib
-import TauCeti.RingTheory.PowerSeries.Substitution
-import TauCeti.RingTheory.PowerSeries.Coordinate.Basic
+module
+
+public import Mathlib
+public import TauCeti.RingTheory.PowerSeries.Substitution
+public import TauCeti.RingTheory.PowerSeries.Coordinate.Basic
 
 /-!
 # Analytic coefficients of a formal coordinate
@@ -71,6 +73,8 @@ and the entries near the diagonal are polynomials in the first coefficients of `
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux 22 (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 open PowerSeries
 

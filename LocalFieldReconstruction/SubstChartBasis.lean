@@ -1,6 +1,8 @@
-import Mathlib
-import TauCeti.RingTheory.LaurentSeries.Substitution.Coefficient
-import LocalFieldReconstruction.SubstChart
+module
+
+public import Mathlib
+public import TauCeti.RingTheory.LaurentSeries.Substitution.Coefficient
+public import LocalFieldReconstruction.SubstChart
 
 /-!
 # The power basis of the substitution chart
@@ -73,6 +75,8 @@ direct computation with power series.
 * [Serre1979] J.-P. Serre, *Local Fields*, translated by M. J. Greenberg, Graduate Texts in
   Mathematics **67**, Springer, New York (1979).
 -/
+
+@[expose] public section
 
 open HahnSeries PowerSeries TauCeti.LaurentSeries
 open scoped LaurentSeries PowerSeries
@@ -217,7 +221,7 @@ theorem toLaurentSeries_sum_smul_parameter_pow (φ : Fin g.order.toNat → κ⸨
     one_pow, nsmul_one]
 
 /-- The powers 1, u, …, uᵉ⁻¹, where e is the order of `g`, are linearly independent in the chart. -/
-private theorem linearIndependent_parameter_pow :
+theorem linearIndependent_parameter_pow :
     LinearIndependent κ⸨X⸩ fun i : Fin g.order.toNat ↦ parameter g ^ (i : ℕ) :=
   Fintype.linearIndependent_iff.mpr fun φ hφ ↦ congrFun <|
     sum_substAlgHom_mul_X_pow_eq_zero g <| by
@@ -233,7 +237,7 @@ private theorem ofLaurentSeries_coe_mem_span (h : κ⟦X⟧) :
 
 /-- The powers 1, u, …, uᵉ⁻¹, where e is the order of `g`, span the chart: a power of t clears the
 pole of any element. -/
-private theorem top_le_span_parameter_pow :
+theorem top_le_span_parameter_pow :
     ⊤ ≤ Submodule.span κ⸨X⸩
       (Set.range fun i : Fin g.order.toNat ↦ parameter g ^ (i : ℕ)) := by
   rintro x -

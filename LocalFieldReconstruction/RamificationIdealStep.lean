@@ -1,6 +1,8 @@
-import Mathlib
-import LocalFieldReconstruction.AuxReduction
-import LocalFieldReconstruction.ArtinSchreierBreak
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.AuxReduction
+public import LocalFieldReconstruction.ArtinSchreierBreak
 
 /-!
 # The ramification ideal at one index
@@ -67,6 +69,8 @@ upper break `b` to that of the residue of x′.
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -213,14 +217,14 @@ theorem exists_lTensorHom_auxAction_ne {N0 C : ℕ} {𝔦 : Ideal (magnusAlgebra
     ring
   have hstab (τ : Field.absoluteGaloisGroup K) (hτ : τ ∈ auxGaloisGroup π P) :=
     stabilizer_eq_of_sub_sub_eq (auxFrob π P M).toAddMonoidHom
-      (fun τ : auxGaloisGroup π P ↦ (auxAction π P M τ τ.2).toAddMonoidHom)
-      (fun y hy τ ↦ auxAction_eq_of_auxFrob_eq π P τ.2 hy)
+      (fun τ : auxGaloisGroup π P ↦ (auxAction π P M τ τ.property).toAddMonoidHom)
+      (fun y hy τ ↦ auxAction_eq_of_auxFrob_eq π P τ.property hy)
       (x := (p : auxCoeff π P M) ^ (M - j) * dualApply μ x)
       (x' := auxCoeffMk π P M (WittVector.pPowTeichmuller p (M + 1) y)
         (pPowTeichmuller_mem_lifting hy))
       (z := (p : auxCoeff π P M) ^ (M - j) * dualApply μ (auxReduce π P h𝔦 z))
       (fun τ ↦ by
-        change auxAction π P M τ τ.2 _ = _
+        change auxAction π P M τ τ.property _ = _
         rw [map_mul, map_pow, map_natCast, ← dualApply_lTensorHom,
           lTensorHom_auxAction_auxReduce])
       hE ⟨τ, hτ⟩
@@ -684,7 +688,7 @@ theorem ramificationIdeal_le_iff_explicitGen_mem_of_filtration_two
     have hk (hG : auxLinearTop d.hN C M (v0 : ℝ) ∉ extendIdeal d.hN 𝔦) :
         ∃ k : ℤ, (P.q : ℝ) * v0 = k ∧ (p : ℤ) ∣ k := by
       obtain ⟨x, hx⟩ : ((FTerm1.fiber p γ).filter (FTerm1.IsLevel C (M + 1))).Nonempty :=
-        Finset.nonempty_iff_ne_empty.2 fun he ↦ hG (by
+        Finset.ne_empty_iff_nonempty.1 fun he ↦ hG (by
           rw [auxLinearTop_eq d.hN hγ, he, Finset.sum_empty]
           exact zero_mem _)
       have hq := P.q_mul_value1_eq x
@@ -738,7 +742,8 @@ private theorem sup_eq_sup_of_criterion {C M n : ℕ} {𝔏 : Ideal (magnusAlgeb
         (explicitGen_mem_extendIdeal d.hN hγ.ge)
   · have hgt (γ : ℚ) (hγ : (v0 : ℝ) < γ) :
         explicitGen d.hN γ ∈ extendIdeal d.hN (ramificationIdeal d v0 ⊔ 𝔏) := by
-      have hw : (γ : ℝ) ∈ Set.Ici (-1 : ℝ) := Set.mem_Ici.2 ((Set.mem_Ici.1 v0.2).trans hγ.le)
+      have hw : (γ : ℝ) ∈ Set.Ici (-1 : ℝ) :=
+        Set.mem_Ici.2 ((Set.mem_Ici.1 v0.property).trans hγ.le)
       refine extendIdeal_mono d.hN (le_sup_left.trans ((hIH ⟨γ, hw⟩ hγ).ge.trans
         (sup_le ?_ le_sup_right))) (explicitGen_mem_extendIdeal d.hN le_rfl)
       exact ramificationIdeal_le_of_le d (h𝔏.trans le_sup_right) (Subtype.mk_le_mk.2 hγ.le)

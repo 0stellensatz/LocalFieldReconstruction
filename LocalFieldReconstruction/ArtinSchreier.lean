@@ -1,7 +1,9 @@
-import Mathlib
-import TauCeti.RingTheory.LaurentSeries.LocalField
-import TauCeti.RingTheory.LaurentSeries.Basic
-import LocalFieldReconstruction.FieldIsomorphism
+module
+
+public import Mathlib
+public import TauCeti.RingTheory.LaurentSeries.LocalField
+public import TauCeti.RingTheory.LaurentSeries.Basic
+public import LocalFieldReconstruction.FieldIsomorphism
 
 /-!
 # Artin–Schreier rigidity of Laurent series fields
@@ -39,6 +41,8 @@ needs ([Abrashkin 2010, p.2][Abrashkin2010]).
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux 22 (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 open HahnSeries LaurentSeries ValuativeRel WithZero
 open scoped LaurentSeries PowerSeries

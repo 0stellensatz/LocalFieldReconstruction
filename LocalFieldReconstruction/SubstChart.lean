@@ -1,6 +1,8 @@
-import Mathlib
-import TauCeti.RingTheory.LaurentSeries.Substitution.Basic
-import TauCeti.RingTheory.Derivation.FormallyEtale
+module
+
+public import Mathlib
+public import TauCeti.RingTheory.LaurentSeries.Substitution.Basic
+public import TauCeti.RingTheory.Derivation.FormallyEtale
 
 /-!
 # The substitution chart of a Laurent series field
@@ -78,6 +80,8 @@ over the base: separability forces g' to be nonzero, a standard argument.
 * [Serre1979] J.-P. Serre, *Local Fields*, translated by M. J. Greenberg, Graduate Texts in
   Mathematics **67**, Springer, New York (1979).
 -/
+
+@[expose] public section
 
 open HahnSeries PowerSeries TauCeti.LaurentSeries
 open scoped LaurentSeries PowerSeries
@@ -255,10 +259,7 @@ theorem toLaurentSeries_smul (c : κ) (x : SubstChart κ g) :
 /-- Reading the chart in its variable u is a `κ`-algebra isomorphism. -/
 noncomputable def algEquivLaurentSeries : SubstChart κ g ≃ₐ[κ] κ⸨X⸩ where
   __ := ringEquivLaurentSeries g
-  commutes' c := by
-    rw [RingEquiv.toEquiv_eq_coe, Equiv.toFun_as_coe, EquivLike.coe_coe,
-      ringEquivLaurentSeries_apply, toLaurentSeries_algebraMap_const,
-      _root_.LaurentSeries.algebraMap_apply]
+  map_smul' := toLaurentSeries_smul g
 
 /-- The `κ`-algebra isomorphism to the underlying Laurent series field is `toLaurentSeries`. -/
 @[simp]

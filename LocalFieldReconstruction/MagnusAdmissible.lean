@@ -1,5 +1,7 @@
-import Mathlib
-import LocalFieldReconstruction.MagnusDiagonal
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.MagnusDiagonal
 
 /-!
 # Vanishing and periodicity of the coefficients of an automorphism preserving the explicit ideals
@@ -92,6 +94,8 @@ diagonal are periodic in `b` in these columns, of period `p` for `p ≠ 2` and o
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 namespace LocalFieldReconstruction
 

@@ -1,6 +1,8 @@
-import Mathlib
-import LocalFieldReconstruction.ResidueMap
-import LocalFieldReconstruction.LaurentSeriesAutomorphism
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.ResidueMap
+public import LocalFieldReconstruction.LaurentSeriesAutomorphism
 
 /-!
 # Restriction of the module of special coefficients along a chart
@@ -82,6 +84,8 @@ $f (\psi) \, \psi' \, dt$ ([Abrashkin 2010, §3.5][Abrashkin2010]).
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 noncomputable section
 

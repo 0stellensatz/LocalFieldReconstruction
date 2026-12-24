@@ -1,5 +1,7 @@
-import Mathlib
-import LocalFieldReconstruction.ExplicitGenSource
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.ExplicitGenSource
 
 /-!
 # The diagonal coefficients of an automorphism preserving the explicit ideals
@@ -79,6 +81,8 @@ determined by its first entry: `residueArray hN f a a 0 = residueMatrix hN f 1 1
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 noncomputable section
 

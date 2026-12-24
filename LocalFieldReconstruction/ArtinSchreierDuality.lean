@@ -1,6 +1,8 @@
-import Mathlib
-import LocalFieldReconstruction.ArtinSchreierPairing
-import LocalFieldReconstruction.Restriction
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.ArtinSchreierPairing
+public import LocalFieldReconstruction.Restriction
 
 /-!
 # Artin–Schreier duality for the maximal pro-`p` quotient
@@ -93,6 +95,8 @@ Finally, the inclusion of the absolute Galois group of an intermediate field `L`
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -588,7 +592,8 @@ theorem artinSchreierProPChar_transpose (h : ProPQuotient F p →ₜ* ProPQuotie
     (artinSchreierProPChar p τ).toAdd (artinSchreierTranspose p h q) =
       (artinSchreierProPChar p (h τ)).toAdd q := by
   rw [artinSchreierProPChar_apply, artinSchreierProPChar_apply, artinSchreierTranspose,
-    LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.coe_coe,
+    LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+    LinearEquiv.coe_toLinearMap,
     LinearEquiv.apply_symm_apply, ContinuousMonoidHom.toMul_continuousZModDualMap_apply]
 
 /-- The transpose of `h` is the only linear map compatible with the pairing as in
@@ -629,7 +634,8 @@ theorem artinSchreierTranspose_id :
 as a linear isomorphism, with inverse the transpose of `h.symm`. -/
 def artinSchreierTransposeEquiv (h : ProPQuotient F p ≃ₜ* ProPQuotient F' p) :
     ArtinSchreierQuotient F' p ≃ₗ[ZMod p] ArtinSchreierQuotient F p :=
-  LinearEquiv.ofLinearMap (artinSchreierTranspose p h) (artinSchreierTranspose p h.symm)
+  LinearEquiv.ofLinearMap (artinSchreierTranspose p h.toContinuousMonoidHom)
+    (artinSchreierTranspose p h.symm.toContinuousMonoidHom)
     (LinearMap.ext fun q ↦ eq_of_forall_artinSchreierProPChar_eq p fun τ ↦ by
       simp [artinSchreierProPChar_transpose])
     (LinearMap.ext fun q ↦ eq_of_forall_artinSchreierProPChar_eq p fun τ ↦ by
@@ -639,7 +645,7 @@ def artinSchreierTransposeEquiv (h : ProPQuotient F p ≃ₜ* ProPQuotient F' p)
 @[simp]
 theorem artinSchreierTransposeEquiv_apply (h : ProPQuotient F p ≃ₜ* ProPQuotient F' p)
     (q : ArtinSchreierQuotient F' p) :
-    artinSchreierTransposeEquiv p h q = artinSchreierTranspose p h q :=
+    artinSchreierTransposeEquiv p h q = artinSchreierTranspose p h.toContinuousMonoidHom q :=
   rfl
 
 end Transpose
@@ -682,7 +688,8 @@ theorem artinSchreierTranspose_of_mk_conjugate (g : ProPQuotient K₀ p →ₜ* 
 theorem artinSchreierTransposeEquiv_of_mk_conjugate (g : ProPQuotient K₀ p ≃ₜ* ProPQuotient K₁ p)
     (hg : ∀ σ, g (QuotientGroup.mk σ) = QuotientGroup.mk (conjugate hθ σ)) :
     artinSchreierTransposeEquiv p g = ArtinSchreierQuotient.mapEquiv p f.symm :=
-  LinearEquiv.toLinearMap_injective (artinSchreierTranspose_of_mk_conjugate p hθ g hg)
+  LinearEquiv.toLinearMap_injective
+    (artinSchreierTranspose_of_mk_conjugate p hθ g.toContinuousMonoidHom hg)
 
 end Conjugation
 

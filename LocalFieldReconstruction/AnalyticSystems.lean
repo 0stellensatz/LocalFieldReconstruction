@@ -1,7 +1,9 @@
-import Mathlib
-import LocalFieldReconstruction.SpecialSystems
-import LocalFieldReconstruction.RestrictionCoeff
-import LocalFieldReconstruction.AdmissibleNormalization
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.SpecialSystems
+public import LocalFieldReconstruction.RestrictionCoeff
+public import LocalFieldReconstruction.AdmissibleNormalization
 
 /-!
 # Analytic systems and Frobenius systems on the levels of the unramified tower
@@ -95,6 +97,8 @@ family shifted by `x`.
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 open Filter
@@ -139,7 +143,7 @@ private theorem iterateFrobeniusEquiv_symm_inclusion {s : ℕ} {L : Subfield Ω}
         ← iterateFrobeniusEquiv_def, RingEquiv.apply_symm_apply]
   rw [hx, ← frobeniusZPow_neg_natCast_eq, ← frobeniusZPow_neg_natCast_eq]
   exact frobeniusZPow_eq_of_pow_eq p (N := N0 * p ^ s)
-    (Subtype.ext (mem_powFixedSubfield_iff.1 c.2))
+    (Subtype.ext (mem_powFixedSubfield_iff.1 c.property))
     (by rw [Int.cast_neg, Int.cast_neg, Int.cast_natCast, Int.cast_natCast, h])
 
 /-! ## Analytic systems -/
@@ -158,7 +162,8 @@ def analyticSystem (ψ : TauCeti.FormalCoordinate (powFixedSubfield Ω p (N0 * p
     (Subfield.inclusion (powFixedSubfield_mul_pow_le (F := Ω) p N0 (Nat.zero_le s))) ψ) :
       levelSpace Ω p N0 s ≃ₗ[ZMod p] levelSpace Ω p N0 s)
   map_levelIncl s v := ArtinSchreierPolarQuotient.induction_on p v fun z ↦ by
-    rw [LinearEquiv.coe_coe, LinearEquiv.coe_coe, levelIncl_mk, substDual, substDual, polarAut_mk,
+    rw [LinearEquiv.coe_toLinearMap, LinearEquiv.coe_toLinearMap, levelIncl_mk, substDual,
+      substDual, polarAut_mk,
       polarAut_mk, levelIncl_mk, mapRingHom_substAlgEquiv_inv_map _ _
         (Subfield.inclusion (powFixedSubfield_mul_pow_le p N0 (Nat.zero_le (s + 1)))) rfl]
 
@@ -216,7 +221,8 @@ theorem specialMap_analyticSystem
   rw [evalPolar_restrictionCoeff p (TauCeti.FormalCoordinate.constantCoeff_toPowerSeries _)
     (TauCeti.FormalCoordinate.toPowerSeries_ne_zero _)]
   refine congrArg (evalPolar p D) (ArtinSchreierPolarQuotient.induction_on p v fun z ↦ ?_)
-  rw [levelToInf_mk, polarSubst_mk, analyticSystem_toLinearMap, LinearEquiv.coe_coe, substDual,
+  rw [levelToInf_mk, polarSubst_mk, analyticSystem_toLinearMap, LinearEquiv.coe_toLinearMap,
+    substDual,
     polarAut_mk, levelToInf_mk,
     mapRingHom_substAlgEquiv_inv_map _ _ (Subfield.inclusion (hkp 0)) rfl,
     AlgEquiv.coe_toRingEquiv, TauCeti.LaurentSeries.coe_substAlgEquiv]
@@ -300,7 +306,8 @@ def frobeniusSystem (n : ∀ s, ZMod (N0 * p ^ s))
             (polarQuotientCoord p a w) :=
       Subtype.ext (polarQuotientCoord_levelIncl p N0 (Nat.le_succ s) a w)
     refine polarQuotientCoord_injective p fun a ↦ ?_
-    rw [LinearEquiv.coe_coe, LinearEquiv.coe_coe, polarQuotientCoord_frobeniusDual, hc, hc,
+    rw [LinearEquiv.coe_toLinearMap, LinearEquiv.coe_toLinearMap, polarQuotientCoord_frobeniusDual,
+      hc, hc,
       iterateFrobeniusEquiv_symm_inclusion _ hcast, polarQuotientCoord_frobeniusDual]
 
 /-- For `N0 ≠ 0`, the endomorphism of level `s` of `frobeniusSystem n hn` is

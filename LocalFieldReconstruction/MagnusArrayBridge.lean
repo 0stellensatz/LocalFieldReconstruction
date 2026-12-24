@@ -1,10 +1,12 @@
-import Mathlib
-import LocalFieldReconstruction.MagnusNormalization
-import LocalFieldReconstruction.MagnusArtinSchreier
-import LocalFieldReconstruction.ExplicitRamificationIdeal
-import LocalFieldReconstruction.ProPAutomorphism
-import LocalFieldReconstruction.CompatibleSystemChart
-import LocalFieldReconstruction.FrobeniusTwistDual
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.MagnusNormalization
+public import LocalFieldReconstruction.MagnusArtinSchreier
+public import LocalFieldReconstruction.ExplicitRamificationIdeal
+public import LocalFieldReconstruction.ProPAutomorphism
+public import LocalFieldReconstruction.CompatibleSystemChart
+public import LocalFieldReconstruction.FrobeniusTwistDual
 
 /-!
 # The arrays of an automorphism of Abrashkin's algebra and of the dual automorphism
@@ -74,6 +76,8 @@ chart.
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 namespace LocalFieldReconstruction
@@ -99,7 +103,7 @@ theorem artinSchreierTranspose_mk_laurentSeriesEquiv (h : ProPQuotient K p ≃�
         proPFiltration K p v)
     (n : ℕ) (z : 𝓀[K]⸨X⸩) (hz : ∀ j < -(n : ℤ), z.coeff j = 0) :
     ∃ z' : 𝓀[K]⸨X⸩, (∀ j < -(n : ℤ), z'.coeff j = 0) ∧
-      artinSchreierTranspose p (h : ProPQuotient K p →ₜ* ProPQuotient K p)
+      artinSchreierTranspose p h.toContinuousMonoidHom
           (ArtinSchreierQuotient.mk p (laurentSeriesEquiv p hπ z)) =
         ArtinSchreierQuotient.mk p (laurentSeriesEquiv p hπ z') := by
   let e := laurentSeriesEquiv p hπ
@@ -109,7 +113,7 @@ theorem artinSchreierTranspose_mk_laurentSeriesEquiv (h : ProPQuotient K p ≃�
   have hb : poleBound v = n := by
     change ⌈((n + 1 : ℕ) : ℝ)⌉₊ - 1 = n
     rw [Nat.ceil_natCast, Nat.add_sub_cancel]
-  set φ : ProPQuotient K p →ₜ* ProPQuotient K p := (h : ProPQuotient K p →ₜ* ProPQuotient K p)
+  set φ : ProPQuotient K p →ₜ* ProPQuotient K p := h.toContinuousMonoidHom
   obtain ⟨x, hx⟩ := ArtinSchreierQuotient.mk_surjective p
     (artinSchreierTranspose p φ (ArtinSchreierQuotient.mk p (e z)))
   have hy : e z ∈ artinSchreierRange K p ⊔ poleLE π (poleBound v) := by
@@ -142,7 +146,7 @@ theorem polarConj_artinSchreierTranspose_cond (h : ProPQuotient K p ≃ₜ* ProP
       (proPFiltration K p v).map (h : ProPQuotient K p →* ProPQuotient K p) =
         proPFiltration K p v) :
     ∀ z ∈ integralPart 𝓀[K], ∃ z' ∈ integralPart 𝓀[K],
-      artinSchreierTranspose p (h : ProPQuotient K p →ₜ* ProPQuotient K p)
+      artinSchreierTranspose p h.toContinuousMonoidHom
           (ArtinSchreierQuotient.mk p (laurentSeriesEquiv p hπ z)) =
         ArtinSchreierQuotient.mk p (laurentSeriesEquiv p hπ z') :=
   polarConj_cond_of_pole p (artinSchreierTranspose_mk_laurentSeriesEquiv p hπ h hh)
@@ -180,7 +184,8 @@ theorem preservesExplicitIdeals_ramificationAlgEquiv (h : ProPQuotient K p ≃�
     change x ∈ explicitIdeal d.hN w ⊔ _ at hx
     change _ ∈ explicitIdeal d.hN w ⊔ _
     rw [← hB] at hx ⊢
-    have hx' := Ideal.mem_map_of_mem (ramificationAlgEquiv d d h) hx
+    have hx' := Ideal.mem_map_of_mem
+      (ramificationAlgEquiv d d h : magnusAlgebra p N0 →+* magnusAlgebra p N0) hx
     rwa [Ideal.map_sup, map_ramificationIdeal_ramificationAlgEquiv d d h hh hw,
       map_filtration_ramificationAlgEquiv] at hx'
 
@@ -193,14 +198,14 @@ the array of the transpose of `h` read in that chart
 theorem residueArray_ramificationAlgEquiv [Algebra (ZMod p) 𝓀[K]] [NeZero N0]
     (h : ProPQuotient K p ≃ₜ* ProPQuotient K p)
     (hint : ∀ z ∈ integralPart 𝓀[K], ∃ z' ∈ integralPart 𝓀[K],
-      artinSchreierTranspose p (h : ProPQuotient K p →ₜ* ProPQuotient K p)
+      artinSchreierTranspose p h.toContinuousMonoidHom
           (ArtinSchreierQuotient.mk p (laurentSeriesEquiv p (Fact.out : Irreducible π) z)) =
         ArtinSchreierQuotient.mk p (laurentSeriesEquiv p (Fact.out : Irreducible π) z'))
     (a b : PrimeToPNat p) (m : ZMod N0) :
     residueArray hN (ramificationAlgEquiv (traceMagnusData π hN) (traceMagnusData π hN) h) a b m =
       artinSchreierCoeff p hN (polarConj p (laurentSeriesEquiv p (Fact.out : Irreducible π))
         (laurentSeriesEquiv p (Fact.out : Irreducible π))
-        (artinSchreierTranspose p (h : ProPQuotient K p →ₜ* ProPQuotient K p)) hint) a b m := by
+        (artinSchreierTranspose p h.toContinuousMonoidHom) hint) a b m := by
   have hπ : Irreducible π := Fact.out
   rw [artinSchreierCoeff_polarConj p hN a b (artinSchreierQuotientCoord hπ a)
     (fun y ↦ artinSchreierQuotientCoord_mk hπ a y) (artinSchreierQuotientMonomial π b)
@@ -219,14 +224,14 @@ numbers ([Abrashkin 2010, §5][Abrashkin2010]). -/
 theorem residueMatrix_ramificationAlgEquiv [Algebra (ZMod p) 𝓀[K]] [NeZero N0]
     (h : ProPQuotient K p ≃ₜ* ProPQuotient K p)
     (hint : ∀ z ∈ integralPart 𝓀[K], ∃ z' ∈ integralPart 𝓀[K],
-      artinSchreierTranspose p (h : ProPQuotient K p →ₜ* ProPQuotient K p)
+      artinSchreierTranspose p h.toContinuousMonoidHom
           (ArtinSchreierQuotient.mk p (laurentSeriesEquiv p (Fact.out : Irreducible π) z)) =
         ArtinSchreierQuotient.mk p (laurentSeriesEquiv p (Fact.out : Irreducible π) z'))
     (a b : ℕ) :
     residueMatrix hN (ramificationAlgEquiv (traceMagnusData π hN) (traceMagnusData π hN) h) a b =
       analyticArray p hN (polarConj p (laurentSeriesEquiv p (Fact.out : Irreducible π))
         (laurentSeriesEquiv p (Fact.out : Irreducible π))
-        (artinSchreierTranspose p (h : ProPQuotient K p →ₜ* ProPQuotient K p)) hint) a b := by
+        (artinSchreierTranspose p h.toContinuousMonoidHom) hint) a b := by
   unfold residueMatrix analyticArray
   split_ifs
   · exact residueArray_ramificationAlgEquiv p π hN h hint _ _ 0
@@ -239,13 +244,13 @@ of indices `1` and `1` of the residue matrix of the automorphism of Abrashkin's 
 theorem residueMatrix_one_one_ramificationAlgEquiv [Algebra (ZMod p) 𝓀[K]] [NeZero N0]
     (h : ProPQuotient K p ≃ₜ* ProPQuotient K p)
     (hint : ∀ z ∈ integralPart 𝓀[K], ∃ z' ∈ integralPart 𝓀[K],
-      artinSchreierTranspose p (h : ProPQuotient K p →ₜ* ProPQuotient K p)
+      artinSchreierTranspose p h.toContinuousMonoidHom
           (ArtinSchreierQuotient.mk p (laurentSeriesEquiv p (Fact.out : Irreducible π) z)) =
         ArtinSchreierQuotient.mk p (laurentSeriesEquiv p (Fact.out : Irreducible π) z')) :
     residueMatrix hN (ramificationAlgEquiv (traceMagnusData π hN) (traceMagnusData π hN) h) 1 1 =
       artinSchreierCoeff p hN (polarConj p (laurentSeriesEquiv p (Fact.out : Irreducible π))
         (laurentSeriesEquiv p (Fact.out : Irreducible π))
-        (artinSchreierTranspose p (h : ProPQuotient K p →ₜ* ProPQuotient K p)) hint)
+        (artinSchreierTranspose p h.toContinuousMonoidHom) hint)
         PrimeToPNat.one PrimeToPNat.one 0 := by
   refine (residueMatrix_one_one hN _).trans ?_
   exact residueArray_ramificationAlgEquiv p π hN h hint _ _ 0
@@ -277,7 +282,7 @@ def proPQuotientAut (f : K ≃+* K) : ProPQuotient K p ≃ₜ* ProPQuotient K p 
 induced by a field automorphism `f` of `K` is the map induced by `f.symm` on the Artin–Schreier
 quotient ([Abrashkin 2010, §2.1][Abrashkin2010]). -/
 theorem artinSchreierTranspose_proPQuotientAut [Fact p.Prime] [CharP K p] (f : K ≃+* K) :
-    artinSchreierTranspose p (proPQuotientAut p f : ProPQuotient K p →ₜ* ProPQuotient K p) =
+    artinSchreierTranspose p (proPQuotientAut p f).toContinuousMonoidHom =
       ArtinSchreierQuotient.map p f.symm.toRingHom :=
   artinSchreierTranspose_of_mk_conjugate p _ _
     (proPQuotientCongr_mk (Classical.choose_spec (exists_algebraicClosure_ringEquiv f)) p)
@@ -417,28 +422,28 @@ is the coefficient of index `m` for `h`. -/
 theorem artinSchreierCoeff_chartTwistAut [Algebra (ZMod p) 𝓀[K]] [NeZero N0]
     (h : ProPQuotient K p ≃ₜ* ProPQuotient K p) (x : ℕ)
     (hint : ∀ z ∈ integralPart 𝓀[K], ∃ z' ∈ integralPart 𝓀[K],
-      artinSchreierTranspose p (h : ProPQuotient K p →ₜ* ProPQuotient K p)
+      artinSchreierTranspose p h.toContinuousMonoidHom
           (ArtinSchreierQuotient.mk p (laurentSeriesEquiv p (Fact.out : Irreducible π) z)) =
         ArtinSchreierQuotient.mk p (laurentSeriesEquiv p (Fact.out : Irreducible π) z'))
     (hint' : ∀ z ∈ integralPart 𝓀[K], ∃ z' ∈ integralPart 𝓀[K],
-      artinSchreierTranspose p (chartTwistAut p π h x : ProPQuotient K p →ₜ* ProPQuotient K p)
+      artinSchreierTranspose p (chartTwistAut p π h x).toContinuousMonoidHom
           (ArtinSchreierQuotient.mk p (laurentSeriesEquiv p (Fact.out : Irreducible π) z)) =
         ArtinSchreierQuotient.mk p (laurentSeriesEquiv p (Fact.out : Irreducible π) z'))
     (a b : PrimeToPNat p) (m : ZMod N0) :
     artinSchreierCoeff p hN (polarConj p (laurentSeriesEquiv p (Fact.out : Irreducible π))
         (laurentSeriesEquiv p (Fact.out : Irreducible π))
-        (artinSchreierTranspose p (chartTwistAut p π h x : ProPQuotient K p →ₜ* ProPQuotient K p))
+        (artinSchreierTranspose p (chartTwistAut p π h x).toContinuousMonoidHom)
         hint') a b (m - x) =
       artinSchreierCoeff p hN (polarConj p (laurentSeriesEquiv p (Fact.out : Irreducible π))
         (laurentSeriesEquiv p (Fact.out : Irreducible π))
-        (artinSchreierTranspose p (h : ProPQuotient K p →ₜ* ProPQuotient K p)) hint) a b m := by
-  have hc : (chartTwistAut p π h x : ProPQuotient K p →ₜ* ProPQuotient K p) =
-      (proPQuotientAut p (chartFrobenius p π x) : ProPQuotient K p →ₜ* ProPQuotient K p).comp
-        (h : ProPQuotient K p →ₜ* ProPQuotient K p) :=
+        (artinSchreierTranspose p h.toContinuousMonoidHom) hint) a b m := by
+  have hc : (chartTwistAut p π h x).toContinuousMonoidHom =
+      (proPQuotientAut p (chartFrobenius p π x)).toContinuousMonoidHom.comp
+        h.toContinuousMonoidHom :=
     ContinuousMonoidHom.ext fun _ ↦ rfl
   have hT := artinSchreierTranspose_comp p
-    (proPQuotientAut p (chartFrobenius p π x) : ProPQuotient K p →ₜ* ProPQuotient K p)
-    (h : ProPQuotient K p →ₜ* ProPQuotient K p)
+    (proPQuotientAut p (chartFrobenius p π x)).toContinuousMonoidHom
+    h.toContinuousMonoidHom
   rw [← hc, artinSchreierTranspose_proPQuotientAut] at hT
   rw [polarConj_eq_of_eq p _ _ (polarConj_comp_cond p hint (polarConj_map_symm_cond p _ _ _)) hT,
     ← polarConj_comp p _ _ _ _ hint _ (polarConj_map_symm_cond p _ _ (chartFrobenius p π x)),
@@ -578,16 +583,16 @@ theorem isAdmissibleBelow_polarConj [Algebra (ZMod p) 𝓀[K]] [NeZero N0]
         proPFiltration K p v)
     (h3 : 3 ≤ N0)
     (hint : ∀ z ∈ integralPart 𝓀[K], ∃ z' ∈ integralPart 𝓀[K],
-      artinSchreierTranspose p (h : ProPQuotient K p →ₜ* ProPQuotient K p)
+      artinSchreierTranspose p h.toContinuousMonoidHom
           (ArtinSchreierQuotient.mk p (laurentSeriesEquiv p hπ z)) =
         ArtinSchreierQuotient.mk p (laurentSeriesEquiv p hπ z'))
     (h1 : artinSchreierCoeff p hN (polarConj p (laurentSeriesEquiv p hπ)
         (laurentSeriesEquiv p hπ)
-        (artinSchreierTranspose p (h : ProPQuotient K p →ₜ* ProPQuotient K p)) hint)
+        (artinSchreierTranspose p h.toContinuousMonoidHom) hint)
         PrimeToPNat.one PrimeToPNat.one 0 ≠ 0) :
     IsAdmissibleBelow p hN (p ^ (N0 - 2))
       (polarConj p (laurentSeriesEquiv p hπ) (laurentSeriesEquiv p hπ)
-        (artinSchreierTranspose p (h : ProPQuotient K p →ₜ* ProPQuotient K p)) hint) := by
+        (artinSchreierTranspose p h.toContinuousMonoidHom) hint) := by
   have : Fact (Irreducible π) := ⟨hπ⟩
   have h1' := (residueMatrix_one_one_ramificationAlgEquiv p π hN h hint).trans_ne h1
   rw [isAdmissibleBelow_iff]
@@ -610,17 +615,17 @@ theorem exists_formalCoordinate_artinSchreierCoeff_eq [Algebra (ZMod p) 𝓀[K]]
         proPFiltration K p v)
     (h3 : 3 ≤ N0)
     (hint : ∀ z ∈ integralPart 𝓀[K], ∃ z' ∈ integralPart 𝓀[K],
-      artinSchreierTranspose p (h : ProPQuotient K p →ₜ* ProPQuotient K p)
+      artinSchreierTranspose p h.toContinuousMonoidHom
           (ArtinSchreierQuotient.mk p (laurentSeriesEquiv p hπ z)) =
         ArtinSchreierQuotient.mk p (laurentSeriesEquiv p hπ z'))
     (h1 : artinSchreierCoeff p hN (polarConj p (laurentSeriesEquiv p hπ)
         (laurentSeriesEquiv p hπ)
-        (artinSchreierTranspose p (h : ProPQuotient K p →ₜ* ProPQuotient K p)) hint)
+        (artinSchreierTranspose p h.toContinuousMonoidHom) hint)
         PrimeToPNat.one PrimeToPNat.one 0 ≠ 0) :
     ∃ ψ : TauCeti.FormalCoordinate 𝓀[K], ∀ a b : PrimeToPNat p, (a : ℕ) ≤ b →
       (b : ℕ) < p ^ (N0 - 3) →
         artinSchreierCoeff p hN (polarConj p (laurentSeriesEquiv p hπ) (laurentSeriesEquiv p hπ)
-          (artinSchreierTranspose p (h : ProPQuotient K p →ₜ* ProPQuotient K p)) hint) a b 0 =
+          (artinSchreierTranspose p h.toContinuousMonoidHom) hint) a b 0 =
           analyticCoeff ψ.toPowerSeries a b := by
   have : Fact (Irreducible π) := ⟨hπ⟩
   obtain ⟨ψ, hψ⟩ := exists_formalCoordinate_residueMatrix_eq
@@ -647,12 +652,12 @@ theorem existsUnique_artinSchreierCoeff_one_one [Algebra (ZMod p) 𝓀[K]] [NeZe
         proPFiltration K p v)
     (h3 : 3 ≤ N0)
     (hint : ∀ z ∈ integralPart 𝓀[K], ∃ z' ∈ integralPart 𝓀[K],
-      artinSchreierTranspose p (h : ProPQuotient K p →ₜ* ProPQuotient K p)
+      artinSchreierTranspose p h.toContinuousMonoidHom
           (ArtinSchreierQuotient.mk p (laurentSeriesEquiv p hπ z)) =
         ArtinSchreierQuotient.mk p (laurentSeriesEquiv p hπ z')) :
     ∃! n : ZMod N0, artinSchreierCoeff p hN
       (polarConj p (laurentSeriesEquiv p hπ) (laurentSeriesEquiv p hπ)
-        (artinSchreierTranspose p (h : ProPQuotient K p →ₜ* ProPQuotient K p)) hint)
+        (artinSchreierTranspose p h.toContinuousMonoidHom) hint)
         PrimeToPNat.one PrimeToPNat.one n ≠ 0 := by
   have : Fact (Irreducible π) := ⟨hπ⟩
   have hh' : ∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 < (v : ℝ) →

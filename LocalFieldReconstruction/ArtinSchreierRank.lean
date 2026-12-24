@@ -1,6 +1,8 @@
-import Mathlib
-import TauCeti.Topology.Algebra.Group.Profinite.DualRank
-import LocalFieldReconstruction.ArtinSchreierFiltration
+module
+
+public import Mathlib
+public import TauCeti.Topology.Algebra.Group.Profinite.DualRank
+public import LocalFieldReconstruction.ArtinSchreierFiltration
 
 /-!
 # The rank of the maximal pro-`p` quotient in characteristic `p`
@@ -63,6 +65,8 @@ forces the residue fields to have the same order ([Abrashkin 2010, §6][Abrashki
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 open ValuativeRel TauCeti TauCeti.LocalFieldsRamification HahnSeries
@@ -79,7 +83,7 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchi
 
 /-- The Artin–Schreier coordinate of index `a`, in the coordinates given by `ϖ`, descended to
 `ArtinSchreierQuotient K p`. -/
-private def quotientCoord (a : PrimeToPNat p) : ArtinSchreierQuotient K p →+ 𝓀[K] :=
+def quotientCoord (a : PrimeToPNat p) : ArtinSchreierQuotient K p →+ 𝓀[K] :=
   ArtinSchreierQuotient.lift p
     ((artinSchreierCoord p a).comp ((laurentSeriesEquiv p hϖ).symm : K →+ 𝓀[K]⸨X⸩)) fun y ↦ by
       change artinSchreierCoord p a ((laurentSeriesEquiv p hϖ).symm (y ^ p - y)) = 0
@@ -107,7 +111,7 @@ private theorem laurentSeriesEquiv_symm_zpow (n : ℤ) :
     OneMemClass.coe_one, one_mul])
 
 /-- The element `1` of `PrimeToPNat p`. -/
-private def primeToPNatOne : PrimeToPNat p := ⟨1, one_pos, hp.out.not_dvd_one⟩
+def primeToPNatOne : PrimeToPNat p := ⟨1, one_pos, hp.out.not_dvd_one⟩
 
 end Coordinates
 
@@ -309,7 +313,7 @@ theorem natCard_residueField_eq {K₀ K₁ : Type*} [Field K₀] [ValuativeRel K
         proPFiltration K₁ p v) :
     Nat.card 𝓀[K₀] = Nat.card 𝓀[K₁] := by
   let T := LinearEquiv.ofBijective
-    ((g : ProPQuotient K₀ p →ₜ* ProPQuotient K₁ p).continuousZModDualMap (n := p))
+    (g.toContinuousMonoidHom.continuousZModDualMap (n := p))
     (ContinuousMulEquiv.continuousZModDualMap_bijective g)
   have hT (v : RamificationIndexDomain) (hv : 0 < (v : ℝ)) :
       (proPFiltrationOrth K₁ p v).map T.toLinearMap = proPFiltrationOrth K₀ p v := by

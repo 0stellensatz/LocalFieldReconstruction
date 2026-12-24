@@ -1,5 +1,7 @@
-import Mathlib
-import LocalFieldReconstruction.FrobeniusTwistDual
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.FrobeniusTwistDual
 
 /-!
 # The rigidity of the twist between comparable special admissible maps
@@ -79,6 +81,8 @@ of exponent `d` is the shift `twistInt p d`.
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 open scoped PowerSeries
 

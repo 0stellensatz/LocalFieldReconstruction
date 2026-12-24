@@ -1,6 +1,8 @@
-import Mathlib
-import TauCeti.NumberTheory.LocalField.Teichmuller
-import TauCeti.RingTheory.Valuation.Continuous.TopologicallyNilpotent
+module
+
+public import Mathlib
+public import TauCeti.NumberTheory.LocalField.Teichmuller
+public import TauCeti.RingTheory.Valuation.Continuous.TopologicallyNilpotent
 
 /-!
 # Local fields of characteristic `p` are Laurent series fields
@@ -31,6 +33,8 @@ no further topology is used.
 * [Serre1979] J.-P. Serre, *Local Fields*, translated by M. J. Greenberg, Graduate Texts in
   Mathematics 67, Springer, New York (1979).
 -/
+
+@[expose] public section
 
 open ValuativeRel IsLocalRing
 

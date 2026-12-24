@@ -1,5 +1,7 @@
-import Mathlib
-import LocalFieldReconstruction.WittVectorPadicInt
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.WittVectorPadicInt
 
 /-!
 # Witt vectors over a finite field
@@ -108,6 +110,8 @@ form a `ZMod p`-basis of `K`.
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 open Function
@@ -162,7 +166,7 @@ private theorem coeff_zero_sum_smul {ι : Type*} (s : Finset ι) (c : ι → ℤ
 
 omit [PerfectRing K p] in
 /-- The zeroth coordinates of a `ℤ_[p]`-basis of `𝕎 K` span `K` over `ZMod p`. -/
-private theorem top_le_span_coeff_zero {ι : Type*} [Finite ι] (α : Module.Basis ι ℤ_[p] (𝕎 K)) :
+theorem top_le_span_coeff_zero {ι : Type*} [Finite ι] (α : Module.Basis ι ℤ_[p] (𝕎 K)) :
     ⊤ ≤ Submodule.span (ZMod p) (Set.range fun i ↦ (α i).coeff 0) := by
   have := Fintype.ofFinite ι
   intro c _
@@ -170,7 +174,7 @@ private theorem top_le_span_coeff_zero {ι : Type*} [Finite ι] (α : Module.Bas
   exact Submodule.sum_mem _ fun i _ ↦ Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
 
 /-- The zeroth coordinates of a `ℤ_[p]`-basis of `𝕎 K` are linearly independent over `ZMod p`. -/
-private theorem linearIndependent_coeff_zero {ι : Type*} [Finite ι]
+theorem linearIndependent_coeff_zero {ι : Type*} [Finite ι]
     (α : Module.Basis ι ℤ_[p] (𝕎 K)) : LinearIndependent (ZMod p) fun i ↦ (α i).coeff 0 := by
   have := Fintype.ofFinite ι
   refine Fintype.linearIndependent_iff.2 fun g hg i ↦ ?_
@@ -183,7 +187,7 @@ private theorem linearIndependent_coeff_zero {ι : Type*} [Finite ι]
   have h := congrArg (fun x ↦ α.repr x i) hy
   simp only [α.repr_sum_self] at h
   rw [← hc i, ← h, mul_comm, ← map_natCast (algebraMap ℤ_[p] (𝕎 K)), ← Algebra.smul_def,
-    map_smul, Finsupp.smul_apply, smul_eq_mul, map_mul, map_natCast, ZMod.natCast_self, zero_mul]
+    map_smul, smul_apply, smul_eq_mul, map_mul, map_natCast, ZMod.natCast_self, zero_mul]
 
 /-- The `ZMod p`-basis of `K` formed by the zeroth coordinates of a `ℤ_[p]`-basis `α` of `𝕎 K`: the
 reduction of `α` modulo `p`. -/
@@ -247,7 +251,7 @@ private theorem finrank_eq_of_natCard_eq [Algebra (ZMod p) k] (hN : Nat.card k =
 /-! ## The trace -/
 
 /-- The sum of the first `n` iterates of the Frobenius, a `ℤ_[p]`-linear endomorphism of `𝕎 k`. -/
-private def frobeniusSum (n : ℕ) : 𝕎 k →ₗ[ℤ_[p]] 𝕎 k where
+def frobeniusSum (n : ℕ) : 𝕎 k →ₗ[ℤ_[p]] 𝕎 k where
   toFun x := ∑ j ∈ Finset.range n, WittVector.frobenius^[j] x
   map_add' x y := by simp only [iterate_map_add, Finset.sum_add_distrib]
   map_smul' c x := by
@@ -281,7 +285,7 @@ private theorem frobenius_frobeniusSum (hN : Nat.card k = p ^ N0) (x : 𝕎 k) :
 
 /-- The sum of the first `N0` iterates of the Frobenius at `x` is the image of a `p`-adic
 integer. -/
-private theorem frobeniusSum_mem_range (hN : Nat.card k = p ^ N0) (x : 𝕎 k) :
+theorem frobeniusSum_mem_range (hN : Nat.card k = p ^ N0) (x : 𝕎 k) :
     frobeniusSum N0 x ∈ LinearMap.range (Algebra.linearMap ℤ_[p] (𝕎 k)) := by
   obtain ⟨c, hc⟩ :=
     RingHom.mem_range.1 (frobenius_eq_self_iff_mem_range_algebraMap.1 (frobenius_frobeniusSum hN x))
@@ -289,7 +293,7 @@ private theorem frobeniusSum_mem_range (hN : Nat.card k = p ^ N0) (x : 𝕎 k) :
 
 omit [Finite k] in
 /-- The structure map `ℤ_[p] →+* 𝕎 k`, as a `ℤ_[p]`-linear map, is injective. -/
-private theorem injective_linearMap : Injective (Algebra.linearMap ℤ_[p] (𝕎 k)) := by
+theorem injective_linearMap : Injective (Algebra.linearMap ℤ_[p] (𝕎 k)) := by
   rw [Algebra.coe_linearMap]
   exact algebraMap_injective
 

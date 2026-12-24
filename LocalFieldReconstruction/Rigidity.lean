@@ -1,6 +1,8 @@
-import LocalFieldReconstruction.ArtinSchreier
-import LocalFieldReconstruction.Basic
-import LocalFieldReconstruction.CohenStructure
+module
+
+public import LocalFieldReconstruction.ArtinSchreier
+public import LocalFieldReconstruction.Basic
+public import LocalFieldReconstruction.CohenStructure
 
 /-!
 # Field isomorphisms inducing the same map of maximal pro-`p` quotients
@@ -43,6 +45,8 @@ Laurent series presentation (`LocalFieldReconstruction.CohenStructure`).
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux 22 (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 open ValuativeRel IsLocalRing HahnSeries WithZero
 open scoped LaurentSeries
@@ -281,7 +285,7 @@ theorem galoisAut_conjugate_apply {f : K₀ ≃+* K₁} {θ : AlgebraicClosure K
 theorem exists_conjugate_eq {f : K₀ ≃+* K₁} {θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁}
     (hθ : ∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a))
     (τ : Field.absoluteGaloisGroup K₁) : ∃ σ, conjugate hθ σ = τ := by
-  refine ⟨AlgEquiv.ofRingEquiv (f := (θ.trans (galoisAut τ).toRingEquiv).trans θ.symm)
+  refine ⟨AlgEquiv.ofCommutes (e := (θ.trans (galoisAut τ).toRingEquiv).trans θ.symm)
     fun a ↦ ?_, ?_⟩
   · simp only [RingEquiv.trans_apply, AlgEquiv.coe_toRingEquiv, hθ, AlgEquiv.commutes]
     rw [← hθ, RingEquiv.symm_apply_apply]

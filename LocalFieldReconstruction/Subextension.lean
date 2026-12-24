@@ -1,8 +1,10 @@
-import Mathlib
-import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
-import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Map
-import LocalFieldReconstruction.Basic
-import LocalFieldReconstruction.Rigidity
+module
+
+public import Mathlib
+public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Map
+public import LocalFieldReconstruction.Basic
+public import LocalFieldReconstruction.Rigidity
 
 /-!
 # Subextensions of an algebraic closure and their absolute Galois groups
@@ -86,6 +88,8 @@ and does not write out. Two facts about separable elements used there close the 
 * [MilneFT] J. S. Milne, *Fields and Galois Theory*, version 5.10, course notes (2022),
   <https://www.jmilne.org/math/CourseNotes/FT.pdf>.
 -/
+
+@[expose] public section
 
 namespace LocalFieldReconstruction
 
@@ -180,7 +184,7 @@ noncomputable def absoluteGaloisGroupInclEquiv :
     ((absoluteGaloisGroupIncl N).toMonoidHom.codRestrict N.fixingSubgroup
       (absoluteGaloisGroupIncl_mem_fixingSubgroup N))
     ⟨fun σ τ h ↦ absoluteGaloisGroupIncl_injective N (congrArg Subtype.val h), fun τ ↦ by
-      obtain ⟨σ, hσ⟩ := (range_absoluteGaloisGroupIncl N).ge τ.2
+      obtain ⟨σ, hσ⟩ := (range_absoluteGaloisGroupIncl N).ge τ.property
       exact ⟨σ, Subtype.ext hσ⟩⟩
   have hf : Continuous f := (absoluteGaloisGroupIncl N).continuous.subtype_mk _
   { f with

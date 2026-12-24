@@ -1,7 +1,9 @@
-import Mathlib
-import LocalFieldReconstruction.HerbrandExamples
-import LocalFieldReconstruction.MaximalPExtensionTransport
-import LocalFieldReconstruction.ArtinSchreierDuality
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.HerbrandExamples
+public import LocalFieldReconstruction.MaximalPExtensionTransport
+public import LocalFieldReconstruction.ArtinSchreierDuality
 
 /-!
 # The upper ramification filtration of the maximal pro-`p` quotient
@@ -100,6 +102,8 @@ factors through `ProPQuotient K p`, as `proPRestrictNormalHom hL`, with kernel
 * [Serre1979] J.-P. Serre, *Local Fields*, translated by M. J. Greenberg, Graduate Texts in
   Mathematics **67**, Springer, New York (1979).
 -/
+
+@[expose] public section
 
 open TauCeti TauCeti.LocalFieldsRamification IntermediateField
 open scoped ValuativeRel

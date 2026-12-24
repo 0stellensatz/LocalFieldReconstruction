@@ -1,8 +1,10 @@
-import Mathlib
-import TauCeti.Topology.Algebra.Group.ClosedSubgroup
-import TauCeti.Topology.Algebra.Group.Profinite.ProP.KernelSubgroup
-import LocalFieldReconstruction.MaximalPExtension
-import LocalFieldReconstruction.Gluing
+module
+
+public import Mathlib
+public import TauCeti.Topology.Algebra.Group.ClosedSubgroup
+public import TauCeti.Topology.Algebra.Group.Profinite.ProP.KernelSubgroup
+public import LocalFieldReconstruction.MaximalPExtension
+public import LocalFieldReconstruction.Gluing
 
 /-!
 # Transport of the maximal `p`-extension along an isomorphism of algebraic closures
@@ -90,6 +92,8 @@ onto `maximalPExtension K p`.
 * [MilneFT] J. S. Milne, *Fields and Galois Theory*, version 5.10, course notes (2022),
   <https://www.jmilne.org/math/CourseNotes/FT.pdf>.
 -/
+
+@[expose] public section
 
 namespace LocalFieldReconstruction
 
@@ -366,8 +370,8 @@ theorem galoisAut_maximalPExtensionEquiv (σ : Field.absoluteGaloisGroup K₀)
     galoisAut τ (maximalPExtensionEquiv hθ p x : AlgebraicClosure K₁) =
       maximalPExtensionEquiv hθ p y := by
   rw [proPQuotientCongr_mk, mk_eq_mk_iff_forall_maximalPExtension] at hστ
-  rw [← hστ _ (maximalPExtensionEquiv hθ p x).2, galoisAut_conjugate_maximalPExtensionEquiv, hxy,
-    coe_maximalPExtensionEquiv]
+  rw [← hστ _ (maximalPExtensionEquiv hθ p x).property,
+    galoisAut_conjugate_maximalPExtensionEquiv, hxy, coe_maximalPExtensionEquiv]
 
 end Image
 
@@ -405,7 +409,7 @@ theorem exists_ringEquiv_eq_conjugate_of_maximalPExtension (p : ℕ)
     IsAlgClosure.equivOfEquiv_symm_algebraMap _ _ μ y
   have hσ (σ : Field.absoluteGaloisGroup K₀) (x : maximalPExtension K₀ p) :
       galoisAut σ (x : AlgebraicClosure K₀) ∈ maximalPExtension K₀ p :=
-    galoisAut_mem_maximalPExtension σ x.2
+    galoisAut_mem_maximalPExtension σ x.property
   -- step 2: `θ` maps `K₀` onto `K₁`
   have hbase : ∀ x, x ∈ Set.range (algebraMap K₀ (AlgebraicClosure K₀)) ↔
       θ x ∈ Set.range (algebraMap K₁ (AlgebraicClosure K₁)) := by
@@ -416,7 +420,7 @@ theorem exists_ringEquiv_eq_conjugate_of_maximalPExtension (p : ℕ)
       change θ (x' : AlgebraicClosure K₀) ∈ _
       rw [hθμ]
       refine mem_range_of_forall_galoisAut_apply_eq
-        (maximalPExtension_le_separableClosure K₁ p (μ x').2) fun τ ↦ ?_
+        (maximalPExtension_le_separableClosure K₁ p (μ x').property) fun τ ↦ ?_
       obtain ⟨σ, hστ⟩ := QuotientGroup.mk_surjective (g.symm (QuotientGroup.mk τ))
       refine hμ σ τ ?_ x' x' ((galoisAut σ).commutes a)
       rw [hστ, ContinuousMulEquiv.apply_symm_apply]
@@ -426,7 +430,7 @@ theorem exists_ringEquiv_eq_conjugate_of_maximalPExtension (p : ℕ)
         rw [← hθμ', ← θ.symm_apply_apply x, ← hb]
       rw [hx]
       refine mem_range_of_forall_galoisAut_apply_eq
-        (maximalPExtension_le_separableClosure K₀ p (μ.symm y).2) fun σ ↦ ?_
+        (maximalPExtension_le_separableClosure K₀ p (μ.symm y).property) fun σ ↦ ?_
       obtain ⟨τ, hτ⟩ := QuotientGroup.mk_surjective (g (QuotientGroup.mk σ))
       have h := hμ σ τ hτ.symm (μ.symm y) ⟨_, hσ σ (μ.symm y)⟩ rfl
       rw [μ.apply_symm_apply] at h

@@ -1,9 +1,11 @@
-import Mathlib
-import TauCeti.FieldTheory.GaloisCohomology.AdditiveHilbert90
-import TauCeti.FieldTheory.KrullTopology
-import TauCeti.Algebra.Module.ZMod.Extend
-import TauCeti.Algebra.Module.ZMod.Injective
-import LocalFieldReconstruction.WittArtinSchreier
+module
+
+public import Mathlib
+public import TauCeti.FieldTheory.GaloisCohomology.AdditiveHilbert90
+public import TauCeti.FieldTheory.KrullTopology
+public import TauCeti.Algebra.Module.ZMod.Extend
+public import TauCeti.Algebra.Module.ZMod.Injective
+public import LocalFieldReconstruction.WittArtinSchreier
 
 /-!
 # Galois descent for the liftings
@@ -100,6 +102,8 @@ of `K`.
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 open WittVector (teichmuller)
@@ -141,7 +145,7 @@ private theorem pPowTeichmuller_sub_sub_mem_wittKer (M : ℕ) (u v : Ω) :
 variable (p) in
 /-- The ring homomorphism from `liftingQuot p L t M` to `𝕎 Ω ⧸ wittKer p Ω M` induced by the
 inclusion of `lifting p L t M`. It is injective. -/
-private def liftingQuotToQuot (L : Subfield Ω) (t : Ω) (M : ℕ) :
+def liftingQuotToQuot (L : Subfield Ω) (t : Ω) (M : ℕ) :
     liftingQuot p L t M →+* 𝕎 Ω ⧸ wittKer p Ω M :=
   liftingQuotLift ((Ideal.Quotient.mk (wittKer p Ω M)).comp (lifting p L t M).subtype)
     fun _ hx ↦ Ideal.Quotient.eq_zero_iff_mem.2 hx
@@ -233,7 +237,8 @@ theorem smul_liftingQuot_eq (σ : Ω ≃ₐ[K] Ω) (x : liftingQuot p ⊤ (algeb
 theorem smul_liftingQuotMk (σ : Ω ≃ₐ[K] Ω) (x : ↥(lifting p ⊤ (algebraMap K Ω t₀) M)) :
     σ • liftingQuotMk p ⊤ (algebraMap K Ω t₀) M x =
       liftingQuotMk p ⊤ (algebraMap K Ω t₀) M
-        ⟨WittVector.map (σ : Ω →+* Ω) x, map_mem_lifting_of_map_le le_top (σ.commutes t₀) x.2⟩ :=
+        ⟨WittVector.map (σ : Ω →+* Ω) x,
+          map_mem_lifting_of_map_le le_top (σ.commutes t₀) x.property⟩ :=
   rfl
 
 /-- The action of `Ω ≃ₐ[K] Ω` fixes the image of the lifting of `K`
@@ -244,7 +249,7 @@ theorem smul_liftingQuotInclusion (σ : Ω ≃ₐ[K] Ω)
   obtain ⟨y, rfl⟩ := liftingQuotMk_surjective p _ _ M y
   rw [liftingQuotInclusion_mk, smul_liftingQuotMk, liftingQuotMk_eq_iff]
   exact map_sub_self_mem_wittKer_of_mem_lifting (algEquiv_apply_eq_of_mem_fieldRange σ)
-    (σ.commutes t₀) y.2
+    (σ.commutes t₀) y.property
 
 /-- The action commutes with the Frobenius. -/
 theorem smul_liftingQuotFrobenius (σ : Ω ≃ₐ[K] Ω) (x : liftingQuot p ⊤ (algebraMap K Ω t₀) M) :
@@ -353,7 +358,7 @@ theorem forall_smul_eq_self_iff_mem_range_liftingQuotInclusion
         (M := M) le_top).range := by
   refine ⟨fun h ↦ ?_, ?_⟩
   · obtain ⟨x, rfl⟩ := liftingQuotMk_surjective p _ _ M x
-    have hx := mem_lifting_of_forall_map_sub_mem_wittKer hK ht₀ x.2 fun σ ↦ by
+    have hx := mem_lifting_of_forall_map_sub_mem_wittKer hK ht₀ x.property fun σ ↦ by
       have h' := h σ
       rwa [smul_liftingQuotMk, liftingQuotMk_eq_iff] at h'
     exact ⟨liftingQuotMk p _ _ M ⟨x, hx⟩, rfl⟩
@@ -471,7 +476,7 @@ theorem isCoboundary₁_liftingQuot_of_isCocycle₁
     rw [e]
     exact hc.comp _
   obtain ⟨x, hx, hfx⟩ :=
-    exists_mem_lifting_forall_sub_mem_wittKer hK ht₀ (fun σ ↦ (F σ).2) hcoc hlc
+    exists_mem_lifting_forall_sub_mem_wittKer hK ht₀ (fun σ ↦ (F σ).property) hcoc hlc
   refine ⟨liftingQuotMk p _ _ M ⟨x, hx⟩, fun σ ↦ ?_⟩
   rw [smul_liftingQuotMk, ← map_sub, ← hF σ, liftingQuotMk_eq_iff]
   have h := neg_mem (hfx σ)
@@ -499,7 +504,7 @@ theorem ker_liftingQuotLevel (hL : IsPBasis p L t) (he : e ≤ M) :
   refine le_antisymm (fun x hx ↦ ?_) (Ideal.span_le.2 ?_)
   · obtain ⟨x, rfl⟩ := liftingQuotMk_surjective p L t M x
     rw [RingHom.mem_ker, liftingQuotLevel_mk, liftingQuotMk_eq_zero_iff] at hx
-    obtain ⟨y, hy, v, hv, hxyv⟩ := (mem_lifting_and_mem_wittKer_iff hL he).1 ⟨x.2, hx⟩
+    obtain ⟨y, hy, v, hv, hxyv⟩ := (mem_lifting_and_mem_wittKer_iff hL he).1 ⟨x.property, hx⟩
     refine Ideal.mem_span_singleton'.2 ⟨liftingQuotMk p L t M ⟨y, hy⟩, ?_⟩
     rw [← map_natCast (liftingQuotMk p L t M), ← map_pow, ← map_mul, liftingQuotMk_eq_iff]
     change y * (p : 𝕎 Ω) ^ e - x ∈ wittKer p Ω M

@@ -1,8 +1,10 @@
-import Mathlib
-import LocalFieldReconstruction.RamificationIdealStep
-import LocalFieldReconstruction.HerbrandExamples
-import LocalFieldReconstruction.ProPFiltration
-import LocalFieldReconstruction.ArtinSchreierFiltration
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.RamificationIdealStep
+public import LocalFieldReconstruction.HerbrandExamples
+public import LocalFieldReconstruction.ProPFiltration
+public import LocalFieldReconstruction.ArtinSchreierFiltration
 
 /-!
 # The ramification ideals modulo the third power of the augmentation ideal
@@ -84,6 +86,8 @@ about A.
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -240,10 +244,10 @@ private theorem ramificationIdeal_sup_eq_explicitIdeal_sup_of_forall_step {C M n
   refine forall_pos_of_forall_gt_of_forall_lt
     (P := fun x : ℝ ↦ ∀ hx : x ∈ Set.Ici (-1 : ℝ),
       ramificationIdeal d ⟨x, hx⟩ ⊔ 𝔏 = explicitIdeal d.hN x ⊔ 𝔏)
-    (W := W) (fun x hx hx1 ↦ ?_) (fun v0 hv0 hIH hv01 ↦ ?_) (fun v0 hv0 h0 ↦ ?_) v hv v.2
+    (W := W) (fun x hx hx1 ↦ ?_) (fun v0 hv0 hIH hv01 ↦ ?_) (fun v0 hv0 h0 ↦ ?_) v hv v.property
   · -- at the large indices both ideals lie in `𝔏`
     exact (sup_eq_right.2 (hW ⟨x, hx1⟩ hx).1).trans (sup_eq_right.2 (hW ⟨x, hx1⟩ hx).2).symm
-  · exact hstep ⟨v0, hv01⟩ hv0 fun w hw ↦ hIH w hw w.2
+  · exact hstep ⟨v0, hv01⟩ hv0 fun w hw ↦ hIH w hw w.property
   · -- both families are left continuous modulo `𝔏`
     have hv01 : v0 ∈ Set.Ici (-1 : ℝ) := Set.mem_Ici.2 (by linarith)
     obtain ⟨a, ha, hA⟩ := exists_ramificationIdeal_sup_eq_of_lt d h𝔏 ⟨v0, hv01⟩
@@ -526,7 +530,7 @@ theorem ramificationIdeal_le_iff_of_filtration_two {v : RamificationIndexDomain}
       hpos (w := ⟨1, by norm_num⟩) one_pos]
     have h1 (a : PrimeToPNat p) (s : ℕ) : (1 : ℝ) ≤ (p : ℝ) ^ s * ((a : ℕ) : ℝ) :=
       one_le_mul_of_one_le_of_one_le (one_le_pow₀ (by exact_mod_cast hp.out.one_le))
-        (by exact_mod_cast a.2.1)
+        (by exact_mod_cast a.property.1)
     exact forall₃_congr fun a s n ↦ ⟨fun H _ ↦ H (h1 a s), fun H _ ↦ H (by linarith [h1 a s])⟩
   · exact hpos h
 

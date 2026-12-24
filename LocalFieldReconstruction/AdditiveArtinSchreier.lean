@@ -1,8 +1,10 @@
-import Mathlib
-import TauCeti.FieldTheory.ArtinSchreier.Additive
-import TauCeti.NumberTheory.LocalField.Eisenstein.TotallyRamified
-import LocalFieldReconstruction.ArtinSchreierBreak
-import LocalFieldReconstruction.HerbrandExamples
+module
+
+public import Mathlib
+public import TauCeti.FieldTheory.ArtinSchreier.Additive
+public import TauCeti.NumberTheory.LocalField.Eisenstein.TotallyRamified
+public import LocalFieldReconstruction.ArtinSchreierBreak
+public import LocalFieldReconstruction.HerbrandExamples
 
 /-!
 # Additive Artin–Schreier extensions of local fields, and the Kummer step
@@ -85,6 +87,8 @@ injective ring homomorphism.
   Mathematics **67**, Springer, New York (1979).
 -/
 
+@[expose] public section
+
 open ValuativeRel TauCeti TauCeti.LocalFieldsRamification Polynomial
 open scoped IntermediateField
 
@@ -140,7 +144,7 @@ theorem one_lt_valuation_of_aeval_additivePolynomial_eq (hVint : ∀ x ∈ V, va
     rw [V.aeval_additivePolynomial, map_prod]
     refine Finset.prod_le_one fun x _ ↦ Valuation.map_sub_le _ h ?_
     rw [Valuation.HasExtension.val_map_le_one_iff (vR := valuation F) (vA := valuation L)]
-    exact hVint x x.2
+    exact hVint x x.property
   rw [hU, Valuation.HasExtension.val_map_le_one_iff (vR := valuation F) (vA := valuation L)] at hle
   exact hc1.not_ge hle
 
@@ -156,7 +160,7 @@ theorem valuation_pow_card_of_aeval_additivePolynomial_eq (hVint : ∀ x ∈ V, 
   refine Finset.prod_congr rfl fun x _ ↦ (Valuation.map_sub_eq_of_lt_left _ ?_).symm
   refine lt_of_le_of_lt ?_ hU1
   rw [Valuation.HasExtension.val_map_le_one_iff (vR := valuation F) (vA := valuation L)]
-  exact hVint x x.2
+  exact hVint x x.property
 
 /-- Let `V` be a finite additive subgroup of `F` contained in the valuation ring, and let `U` be a
 root of `V.additivePolynomial - C c`, with `c` of valuation greater than `1`. Then `U ≠ 0`. -/
@@ -318,10 +322,10 @@ theorem lowerIndex_eq_of_aeval_additivePolynomial_eq [Module.Finite F L] (σ : L
   have htF0 : (t : F) ≠ 0 := by simpa using ht0
   have htv : valuation L (algebraMap F L (t : F)) = 1 := by
     rw [Valuation.HasExtension.val_map_eq_one_iff (vR := valuation F) (vA := valuation L)]
-    exact hV t t.2 htF0
+    exact hV t t.property htF0
   -- the exponent `α` is prime to `p`, which divides `Fintype.card V`, so it has valuation `1`
   have hα : valuation L (α : L) = 1 := valuation_intCast_eq_one_of_not_dvd _
-    (not_dvd_of_mul_sub_mul_eq_one (dvd_card_addSubgroup_of_mem p V t.2 htF0) hαβ)
+    (not_dvd_of_mul_sub_mul_eq_one (dvd_card_addSubgroup_of_mem p V t.property htF0) hαβ)
   have hdisp := valuation_apply_zpow_mul_sub_self σ hσU (by rwa [htv]) hα β (ϖ : F)
   have hvU : valuation L U = valuation L (U ^ α * algebraMap F L ϖ ^ β) ^ (-(m : ℤ)) := by
     simpa using (toAdd_normalizedValuation_eq_iff_valuation_eq_zpow
@@ -426,7 +430,7 @@ theorem valuation_le_one_of_pow_eq_algebraMap : valuation L u ≤ 1 := by
   refine (pow_le_one_iff hn.ne').1 ?_
   rw [← map_pow, hu, Valuation.HasExtension.val_map_le_one_iff (vR := valuation F)
     (vA := valuation L)]
-  exact π.2
+  exact π.property
 
 omit [TopologicalSpace F] [IsNonarchimedeanLocalField F] [TopologicalSpace L]
   [IsNonarchimedeanLocalField L] in

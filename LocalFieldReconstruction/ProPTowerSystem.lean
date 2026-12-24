@@ -1,7 +1,9 @@
-import Mathlib
-import LocalFieldReconstruction.ProPRestriction
-import LocalFieldReconstruction.CompatibleSystemChart
-import LocalFieldReconstruction.ArtinSchreierFiltration
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.ProPRestriction
+public import LocalFieldReconstruction.CompatibleSystemChart
+public import LocalFieldReconstruction.ArtinSchreierFiltration
 
 /-!
 # The compatible system of an isomorphism of maximal pro-`p` quotients on the unramified towers
@@ -70,6 +72,8 @@ homomorphisms induced by `g` commute with the maps induced by restrictions of el
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 open scoped ValuativeRel
@@ -115,7 +119,7 @@ theorem map_proPQuotientEqCongr_proPFiltration [ValuativeRel F] [TopologicalSpac
 /-- The transpose of `proPQuotientEqCongr p h` is the map induced by the identification of `L'` with
 `L`. -/
 theorem artinSchreierTranspose_proPQuotientEqCongr [Fact p.Prime] [CharP F p] (h : L = L') :
-    artinSchreierTranspose p (proPQuotientEqCongr p h : ProPQuotient L p →ₜ* ProPQuotient L' p) =
+    artinSchreierTranspose p (proPQuotientEqCongr p h).toContinuousMonoidHom =
       ArtinSchreierQuotient.map p (IntermediateField.equivOfEq h).symm.toRingEquiv.toRingHom := by
   subst h
   exact (artinSchreierTranspose_id p).trans (ArtinSchreierQuotient.map_id p).symm
@@ -257,7 +261,7 @@ private theorem exists_absoluteGaloisGroupIncl_eq_conj (σ : Field.absoluteGaloi
     have h2 : galoisAut (absoluteGaloisGroupIncl M' σ) (ρ ⟨m, hm⟩ : AlgebraicClosure E) =
         (ρ ⟨m, hm⟩ : AlgebraicClosure E) :=
       (IntermediateField.mem_fixingSubgroup_iff _ _).mp
-        (absoluteGaloisGroupIncl_mem_fixingSubgroup M' σ) _ (ρ ⟨m, hm⟩).2
+        (absoluteGaloisGroupIncl_mem_fixingSubgroup M' σ) _ (ρ ⟨m, hm⟩).property
     calc galoisAut (τ⁻¹ * absoluteGaloisGroupIncl M' σ * τ) m
         = galoisAut τ⁻¹ (galoisAut (absoluteGaloisGroupIncl M' σ) (galoisAut τ m)) := rfl
       _ = galoisAut (τ⁻¹ * τ) m := by rw [h1, h2, ← h1]; rfl
@@ -532,9 +536,7 @@ quotients by the integral classes ([Abrashkin 2010, §§3.1, 6][Abrashkin2010]).
 def towerTranspose (s : ℕ) :
     ArtinSchreierQuotient (unramifiedTower (proPCorrespondingField g K) p s) p →ₗ[ZMod p]
       ArtinSchreierQuotient (unramifiedTower K p s) p :=
-  artinSchreierTranspose p (towerEquiv E p g hg K hK s :
-    ProPQuotient (unramifiedTower K p s) p →ₜ*
-      ProPQuotient (unramifiedTower (proPCorrespondingField g K) p s) p)
+  artinSchreierTranspose p (towerEquiv E p g hg K hK s).toContinuousMonoidHom
 
 variable {N0 : ℕ} (hN : Nat.card 𝓀[K] = p ^ N0) {π : 𝒪[K]} (hπ : Irreducible π)
   (hN' : Nat.card 𝓀[proPCorrespondingField g K] = p ^ N0) {π' : 𝒪[proPCorrespondingField g K]}
@@ -582,9 +584,7 @@ private theorem towerTranspose_symm_mk_poleLE (s n : ℕ)
     (hz : ∀ j < -(n : ℤ), z.coeff j = 0) :
     ∃ z' : LaurentSeries (powFixedSubfield (AlgebraicClosure E) p (N0 * p ^ s)),
       (∀ j < -(n : ℤ), z'.coeff j = 0) ∧
-        artinSchreierTranspose p ((towerEquiv E p g hg K hK s).symm :
-            ProPQuotient (unramifiedTower (proPCorrespondingField g K) p s) p →ₜ*
-              ProPQuotient (unramifiedTower K p s) p)
+        artinSchreierTranspose p (towerEquiv E p g hg K hK s).symm.toContinuousMonoidHom
             (ArtinSchreierQuotient.mk p (unramifiedTowerChart hN hπ s z)) =
           ArtinSchreierQuotient.mk p (unramifiedTowerChart hN' hπ' s z') := by
   let := TauCeti.finiteIntermediateFieldValuativeRel E _ (unramifiedTower K p s)
@@ -671,11 +671,10 @@ theorem galoisSystem_toLinearMap (s : ℕ) :
 /-- The transpose of the inverse of an isomorphism, composed with its transpose, is the identity. -/
 private theorem artinSchreierTranspose_symm_comp {F F' : Type*} [Field F] [Field F'] [CharP F p]
     [CharP F' p] (φ : ProPQuotient F p ≃ₜ* ProPQuotient F' p) :
-    artinSchreierTranspose p (φ.symm : ProPQuotient F' p →ₜ* ProPQuotient F p) ∘ₗ
-      artinSchreierTranspose p (φ : ProPQuotient F p →ₜ* ProPQuotient F' p) = LinearMap.id := by
+    artinSchreierTranspose p φ.symm.toContinuousMonoidHom ∘ₗ
+      artinSchreierTranspose p φ.toContinuousMonoidHom = LinearMap.id := by
   rw [← artinSchreierTranspose_comp]
-  have h : (φ : ProPQuotient F p →ₜ* ProPQuotient F' p).comp
-      (φ.symm : ProPQuotient F' p →ₜ* ProPQuotient F p) = ContinuousMonoidHom.id _ :=
+  have h : φ.toContinuousMonoidHom.comp φ.symm.toContinuousMonoidHom = ContinuousMonoidHom.id _ :=
     ContinuousMonoidHom.ext fun x ↦ φ.apply_symm_apply x
   rw [h, artinSchreierTranspose_id]
 

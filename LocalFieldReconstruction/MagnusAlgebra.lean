@@ -1,8 +1,10 @@
-import Mathlib
-import LocalFieldReconstruction.WittCharP
-import LocalFieldReconstruction.WordSeriesLetters
-import LocalFieldReconstruction.WittVectorPadicInt
-import LocalFieldReconstruction.ArtinSchreierIndex
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.WittCharP
+public import LocalFieldReconstruction.WordSeriesLetters
+public import LocalFieldReconstruction.WittVectorPadicInt
+public import LocalFieldReconstruction.ArtinSchreierIndex
 
 /-!
 # Abrashkin's algebra A: extension of coefficients, the Frobenius, and the level ideals
@@ -93,6 +95,8 @@ is the intersection of its sums with them.
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 noncomputable section
 

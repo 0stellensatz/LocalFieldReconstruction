@@ -1,7 +1,9 @@
-import Mathlib
-import LocalFieldReconstruction.SystemFieldIsomorphism
-import LocalFieldReconstruction.TwistRigidity
-import LocalFieldReconstruction.TraceCompatibility
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.SystemFieldIsomorphism
+public import LocalFieldReconstruction.TwistRigidity
+public import LocalFieldReconstruction.TraceCompatibility
 
 /-!
 # Comparability at infinity
@@ -64,6 +66,8 @@ of `Fact`.
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -171,11 +175,11 @@ variable {K₁ L₁ : IntermediateField E (AlgebraicClosure E)} [ValuativeRel K�
   [ValuativeExtension E K₁] [ValuativeRel L₁] [ValuativeExtension E L₁] (h : K₁ ≤ L₁)
 
 omit [CharP E p] in
-private theorem inclusion_mem_integer (x : 𝒪[K₁]) :
+theorem inclusion_mem_integer (x : 𝒪[K₁]) :
     IntermediateField.inclusion h (x : K₁) ∈ 𝒪[L₁] := by
   let := (IntermediateField.inclusion h).toRingHom.toAlgebra
   have := valuativeExtension_inclusion h
-  exact (algebraMap 𝒪[K₁] 𝒪[L₁] x).2
+  exact (algebraMap 𝒪[K₁] 𝒪[L₁] x).property
 
 omit [CharP E p] in
 private theorem valuation_inclusion_lt_one {x : K₁} (hx : valuation K₁ x < 1) :
@@ -216,9 +220,9 @@ private theorem inclusion_constantsChart_eq [TopologicalSpace K₁] [IsNonarchim
           (HahnSeries.mapRingHom (Subfield.inclusion (powFixedSubfield_mono _ p hNN)))) := by
     refine laurentSeries_ringHom_ext_of_valuation_lt_one (fun f ↦ ?_) (fun f ↦ ?_) (fun c ↦ ?_)
       ?_ ?_
-    · simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
+    · simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe]
       exact inclusion_mem_integer h ⟨_, constantsChart_ofPowerSeries_mem K₁.val.toRingHom hN hπ₁ f⟩
-    · simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
+    · simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
         AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom]
       rw [HahnSeries.mapRingHom_apply, HahnSeries.map_ofPowerSeries,
         TauCeti.LaurentSeries.substAlgHom_coe]
@@ -247,7 +251,7 @@ private theorem inclusion_constantsChart_eq [TopologicalSpace K₁] [IsNonarchim
       exact valuation_inclusion_lt_one h
         (Valuation.Integer.not_isUnit_iff_valuation_lt_one.1 hπ₁.not_isUnit)
   have hz := RingHom.congr_fun key z
-  simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
+  simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
     AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom] at hz
   exact hz
 
@@ -372,7 +376,7 @@ theorem derivative_chartCoeff_ne_zero [IsGalois E L] : d⁄dX (chartCoeff hKL hM
     exact congrArg (· ^ p) hz
   -- so `π` is a `p`-th power in `𝒪[K]`
   have hzO : z ∈ 𝒪[K] := by
-    have h1 : valuation K (π : K) ≤ 1 := π.2
+    have h1 : valuation K (π : K) ≤ 1 := π.property
     rw [← hzp, map_pow] at h1
     exact (pow_le_one_iff hp.out.ne_zero).1 h1
   have hw : (⟨z, hzO⟩ : 𝒪[K]) ^ p = π := Subtype.ext (by simpa using hzp)
@@ -596,7 +600,7 @@ theorem exists_levelToInf_polarQuotientMonomial_eq (b : PrimeToPNat p)
       levelToInf p N0 (maximalPExtensionConstantField E p)
         (powFixedSubfield_le_maximalPExtensionConstantField K p hK hN) s
         (polarQuotientMonomial p b y) = polarQuotientMonomial p b x := by
-  obtain ⟨s, hs⟩ := mem_powFixedSubfield_of_mem_maximalPExtensionConstantField K p hN x.2
+  obtain ⟨s, hs⟩ := mem_powFixedSubfield_of_mem_maximalPExtensionConstantField K p hN x.property
   exact ⟨s, ⟨x, hs⟩, by rw [levelToInf_monomial]; rfl⟩
 
 /-- Under the hypotheses of `LocalFieldReconstruction.exists_levelToInf_polarQuotientMonomial_eq`,
@@ -706,7 +710,7 @@ theorem frobeniusTwist_levelToInf (s : ℕ)
   refine polarQuotientCoord_injective p fun a ↦ ?_
   rw [polarQuotientCoord_apply, polarQuotientEquiv_symm_polarQuotientMap, Finsupp.mapRange_apply,
     ← polarQuotientCoord_apply, polarQuotientCoord_levelToInf, polarQuotientCoord_levelToInf,
-    polarQuotientCoord_frobeniusDual, RingEquiv.coe_toRingHom]
+    polarQuotientCoord_frobeniusDual, RingHom.coe_coe]
   apply (twistAut E p g hg K hK hN hπ hπ').symm.injective
   rw [RingEquiv.symm_apply_apply]
   apply Subtype.ext
@@ -743,7 +747,8 @@ private theorem frobeniusTwist_evalPolar_specialMapOf
   rw [frobeniusTwist_levelToInf, specialMapOf, CompatibleSystem.evalPolar_specialMap _ _
     (eventuallyAdmissible_twistedSystem E p g hg K hK hN hπ hπ'), twistedSystem,
     CompatibleSystem.comp_toLinearMap, LinearMap.comp_apply,
-    CompatibleSystem.frobeniusSystem_toLinearMap, LinearEquiv.coe_coe, frobeniusDual_val_neg]
+    CompatibleSystem.frobeniusSystem_toLinearMap, LinearEquiv.coe_toLinearMap,
+    frobeniusDual_val_neg]
 
 /-- Under the hypotheses of `LocalFieldReconstruction.levelRestrict_galoisSystem`, with `N0 ≠ 0` and
 `M0 ≠ 0`, the systems of `L` and of `K`, twisted by the inverses of their automorphisms `twistAut`,

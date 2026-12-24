@@ -1,6 +1,8 @@
-import Mathlib
-import LocalFieldReconstruction.ProPCharacteristic
-import LocalFieldReconstruction.MuGluing
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.ProPCharacteristic
+public import LocalFieldReconstruction.MuGluing
 
 /-!
 # The theorem for maximal pro-`p` quotients in characteristic `p`
@@ -31,6 +33,8 @@ fields of which the first has positive characteristic ([Abrashkin 2010, Thm. A][
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 namespace LocalFieldReconstruction
 

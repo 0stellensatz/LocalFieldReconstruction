@@ -1,6 +1,8 @@
-import Mathlib
-import TauCeti.RingTheory.PowerSeries.Cartier
-import LocalFieldReconstruction.SpecialCoeff
+module
+
+public import Mathlib
+public import TauCeti.RingTheory.PowerSeries.Cartier
+public import LocalFieldReconstruction.SpecialCoeff
 
 /-!
 # The residue map of the module of special coefficients
@@ -78,6 +80,8 @@ map `F`, it is `infMap p F`.
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 open scoped LaurentSeries PowerSeries
@@ -108,7 +112,7 @@ variable (p)
 private theorem mul_pow_pos (a : PrimeToPNat p) (n : ℕ) : 0 < (a : ℕ) * p ^ n :=
   Nat.mul_pos a.coe_pos (pow_pos hp.out.pos n)
 
-private theorem exists_mul_pow_eq_succ (j : ℕ) :
+theorem exists_mul_pow_eq_succ (j : ℕ) :
     ∃ x : PrimeToPNat p × ℕ, (x.1 : ℕ) * p ^ x.2 = j + 1 := by
   obtain ⟨a, s, h⟩ := exists_eq_mul_pow p (j + 1) j.succ_ne_zero
   exact ⟨(a, s), h.symm⟩
@@ -164,7 +168,7 @@ private theorem cartier_index (a : PrimeToPNat p) (n : ℕ) :
   rw [pow_succ, ← mul_assoc, hm, Nat.succ_sub_one, Nat.succ_mul, Nat.add_sub_assoc hp.out.one_le,
     mul_comm]
 
-private theorem mem_finsetLE_product {a : PrimeToPNat p} {m M : ℕ} (h : (a : ℕ) * p ^ m ≤ M) :
+theorem mem_finsetLE_product {a : PrimeToPNat p} {m M : ℕ} (h : (a : ℕ) * p ^ m ≤ M) :
     (a, m) ∈ finsetLE p M ×ˢ Finset.range (M + 1) :=
   Finset.mem_product.2 ⟨mem_finsetLE.2 ((Nat.le_mul_of_pos_right _ (pow_pos hp.out.pos m)).trans h),
     Finset.mem_range.2 (Nat.lt_succ_of_le ((Nat.lt_pow_self hp.out.one_lt).le.trans
@@ -277,7 +281,7 @@ section Residue
 
 variable (p : ℕ) [hp : Fact p.Prime] {κ : Type*} [Field κ] [CharP κ p] [PerfectRing κ p]
 
-private theorem le_toNat_neg_order {z : κ⸨X⸩} {m : ℕ} (h : z.coeff (-(m : ℤ)) ≠ 0) :
+theorem le_toNat_neg_order {z : κ⸨X⸩} {m : ℕ} (h : z.coeff (-(m : ℤ)) ≠ 0) :
     m ≤ (-z.order).toNat := by
   have h1 := not_lt.1 fun hlt ↦ h (HahnSeries.coeff_eq_zero_of_lt_order hlt)
   omega
@@ -311,13 +315,13 @@ private theorem support_laurentColumn_subset (z : κ⸨X⸩) : (laurentColumn p 
 /-- The column of `0` is `0`. -/
 theorem laurentColumn_zero : laurentColumn p (0 : κ⸨X⸩) = 0 := by
   ext br
-  rw [laurentColumn_apply, HahnSeries.coeff_zero, map_zero, Finsupp.zero_apply]
+  rw [laurentColumn_apply, HahnSeries.coeff_zero, map_zero, zero_apply]
 
 /-- The column of a Laurent series is additive. -/
 theorem laurentColumn_add (z w : κ⸨X⸩) :
     laurentColumn p (z + w) = laurentColumn p z + laurentColumn p w := by
   ext br
-  rw [Finsupp.add_apply, laurentColumn_apply, laurentColumn_apply, laurentColumn_apply,
+  rw [add_apply, laurentColumn_apply, laurentColumn_apply, laurentColumn_apply,
     HahnSeries.coeff_add, map_add]
 
 /-- The column of a Laurent series that lies in `integralPart κ`, that is, of a power series, is
@@ -327,7 +331,7 @@ theorem laurentColumn_eq_zero_of_mem {z : κ⸨X⸩} (hz : z ∈ integralPart κ
   ext br
   rw [laurentColumn_apply, mem_integralPart_iff.1 hz _
     (neg_lt_zero.2 (Int.natCast_pos.2 (PrimeToPNat.mul_pow_pos p br.1 br.2))), map_zero,
-    Finsupp.zero_apply]
+    zero_apply]
 
 private theorem laurentColumn_pow_char (z : κ⸨X⸩) : laurentColumn p (z ^ p) =
     Finsupp.mapDomain (fun br : PrimeToPNat p × ℕ ↦ (br.1, br.2 + 1)) (laurentColumn p z) := by
@@ -375,7 +379,7 @@ theorem evalCoeff_apply (D : SpecialCoeff p κ) (z : κ⸨X⸩) (n : ℤ) :
 theorem evalCoeff_add (D : SpecialCoeff p κ) (z w : κ⸨X⸩) :
     evalCoeff p D (z + w) = evalCoeff p D z + evalCoeff p D w := by
   ext n
-  rw [Finsupp.add_apply, evalCoeff, evalCoeff, evalCoeff, colMap_apply, colMap_apply, colMap_apply,
+  rw [add_apply, evalCoeff, evalCoeff, evalCoeff, colMap_apply, colMap_apply, colMap_apply,
     laurentColumn_add]
   exact Finsupp.sum_add_index' (fun _ ↦ by rw [map_zero, zero_mul])
     fun _ _ _ ↦ by rw [map_add, add_mul]
@@ -439,7 +443,7 @@ theorem evalCoeff_zero (D : SpecialCoeff p κ) (z : κ⸨X⸩) :
   -- the difference of the two sides is additive in `z`
   let Δ : κ⸨X⸩ →+ κ := AddMonoidHom.mk'
     (fun z ↦ evalCoeff p D z 0 - (z * (piInf p D : κ⸨X⸩)).coeff (-1)) fun z w ↦ by
-      simp only [evalCoeff_add, Finsupp.add_apply, add_mul, HahnSeries.coeff_add, add_sub_add_comm]
+      simp only [evalCoeff_add, add_apply, add_mul, HahnSeries.coeff_add, add_sub_add_comm]
   have hΔ (z : κ⸨X⸩) : Δ z = evalCoeff p D z 0 - (z * (piInf p D : κ⸨X⸩)).coeff (-1) := rfl
   suffices h : Δ z = 0 from sub_eq_zero.1 ((hΔ z).symm.trans h)
   -- it vanishes on the power series

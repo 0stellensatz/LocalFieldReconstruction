@@ -1,10 +1,12 @@
-import Mathlib
-import LocalFieldReconstruction.AuxFiltration
-import LocalFieldReconstruction.LiftingLaurent
-import LocalFieldReconstruction.LiftingDescent
-import LocalFieldReconstruction.QuotientCoefficients
-import LocalFieldReconstruction.MagnusEmbeddingLocalField
-import LocalFieldReconstruction.MagnusDGenerators
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.AuxFiltration
+public import LocalFieldReconstruction.LiftingLaurent
+public import LocalFieldReconstruction.LiftingDescent
+public import LocalFieldReconstruction.QuotientCoefficients
+public import LocalFieldReconstruction.MagnusEmbeddingLocalField
+public import LocalFieldReconstruction.MagnusDGenerators
 
 /-!
 # The lift to the auxiliary field
@@ -135,6 +137,8 @@ vectors of the residue field.
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 open ValuativeRel
@@ -249,7 +253,7 @@ theorem auxTwist_mem_auxSep {x : Ω} (hx : x ∈ auxSep K) : auxTwist π P x ∈
       ((minpoly K x).map (auxBaseEquiv π P : K →+* (auxEmbedding π P).fieldRange)) = 0 := by
     rw [Polynomial.aeval_def, Polynomial.eval₂_map, hcomp]
     have h := Polynomial.hom_eval₂ (minpoly K x) (algebraMap K Ω) (auxTwist π P : Ω →+* Ω) x
-    rw [RingEquiv.coe_toRingHom] at h
+    rw [RingHom.coe_coe] at h
     rw [← h, ← Polynomial.aeval_def, minpoly.aeval, map_zero]
   exact mem_separableClosure_iff.2 ((hsep.map).of_dvd (minpoly.dvd _ _ hroot))
 
@@ -267,7 +271,7 @@ theorem map_auxTwist_auxSep : (auxSep K).map (auxTwist π P : Ω →+* Ω) = aux
       ((auxBaseEquiv π P).symm : (auxEmbedding π P).fieldRange →+* K) =
       ((auxTwist π P).symm : Ω →+* Ω).comp (algebraMap (auxEmbedding π P).fieldRange Ω) :=
     RingHom.ext fun c ↦ ((auxTwist π P).symm_apply_eq.2 (by
-      rw [RingHom.comp_apply, auxTwist_algebraMap_eq, RingEquiv.coe_toRingHom,
+      rw [RingHom.comp_apply, auxTwist_algebraMap_eq, RingHom.coe_coe,
         RingEquiv.apply_symm_apply])).symm
   have hroot : Polynomial.aeval ((auxTwist π P).symm y)
       ((minpoly (auxEmbedding π P).fieldRange y).map
@@ -275,7 +279,7 @@ theorem map_auxTwist_auxSep : (auxSep K).map (auxTwist π P : Ω →+* Ω) = aux
     rw [Polynomial.aeval_def, Polynomial.eval₂_map, hcomp]
     have h := Polynomial.hom_eval₂ (minpoly (auxEmbedding π P).fieldRange y)
       (algebraMap (auxEmbedding π P).fieldRange Ω) ((auxTwist π P).symm : Ω →+* Ω) y
-    rw [RingEquiv.coe_toRingHom] at h
+    rw [RingHom.coe_coe] at h
     rw [← h, ← Polynomial.aeval_def, minpoly.aeval, map_zero]
   exact mem_separableClosure_iff.2 ((hsep.map).of_dvd (minpoly.dvd _ _ hroot))
 
@@ -554,7 +558,7 @@ theorem coeff_auxWordSeries {g : WordSeries ι (WittVector p Ω)}
     (w : FreeMonoid ι) :
     WordSeries.coeff w (auxWordSeries π P M g hg) =
       auxCoeffMk π P M (WordSeries.coeff w g) (hg w) :=
-  rfl
+  WordSeries.coeff_mk _ w
 
 /-- `auxWordSeries` depends only on the series, not on the proofs of membership. -/
 theorem auxWordSeries_congr {g g' : WordSeries ι (WittVector p Ω)} (h : g = g')
@@ -575,11 +579,13 @@ theorem auxWordSeries_mul {g h : WordSeries ι (WittVector p Ω)}
     WordSeries.mk fun w ↦ ⟨WordSeries.coeff w g, hg w⟩
   have hlift (g : WordSeries ι (WittVector p Ω)) (hg : ∀ w, WordSeries.coeff w g ∈ S) :
       WordSeries.map S.subtype (lift g hg) = g :=
-    WordSeries.ext fun _ ↦ rfl
+    WordSeries.ext fun w ↦ by rw [WordSeries.coeff_map, WordSeries.coeff_mk]; rfl
   have hmk (g : WordSeries ι (WittVector p Ω)) (hg : ∀ w, WordSeries.coeff w g ∈ S) :
       auxWordSeries π P M g hg =
         WordSeries.map (liftingQuotMk p (auxSep K) (auxUniformizer π P) (M + 1)) (lift g hg) :=
-    WordSeries.ext fun _ ↦ rfl
+    WordSeries.ext fun w ↦ by
+      rw [coeff_auxWordSeries, WordSeries.coeff_map, WordSeries.coeff_mk]
+      rfl
   have h : lift (g * h) hgh = lift g hg * lift h hh :=
     WordSeries.map_injective S.subtype Subtype.val_injective
       (by rw [map_mul, hlift, hlift, hlift])
@@ -601,7 +607,9 @@ theorem map_auxFrob_auxWordSeries {g : WordSeries ι (WittVector p Ω)}
     (hg : ∀ w, WordSeries.coeff w g ∈ lifting p (auxSep K) (auxUniformizer π P) (M + 1)) :
     WordSeries.map (auxFrob π P M) (auxWordSeries π P M g hg) =
       auxWordSeries π P M (coeffFrobenius ι Ω g) (coeff_coeffFrobenius_mem_auxLifting π P hg) :=
-  WordSeries.ext fun w ↦ auxCoeffMk_congr π P (coeff_coeffFrobenius w g).symm _ _
+  WordSeries.ext fun w ↦ by
+    rw [WordSeries.coeff_map, coeff_auxWordSeries, coeff_auxWordSeries]
+    exact auxCoeffMk_congr π P (coeff_coeffFrobenius w g).symm _ _
 
 /-- The coefficients of the image under an element of Γ₁ of a series with coefficients in the
 lifting lie in the lifting. -/
@@ -622,7 +630,9 @@ theorem map_auxAction_auxWordSeries {τ : Field.absoluteGaloisGroup K}
     WordSeries.map (auxAction π P M τ hτ) (auxWordSeries π P M g hg) =
       auxWordSeries π P M (wordSeriesAction (Field.absoluteGaloisGroup K) ι τ g)
         (coeff_wordSeriesAction_mem_auxLifting π P hτ hg) :=
-  WordSeries.ext fun w ↦ auxCoeffMk_congr π P (coeff_wordSeriesAction τ g w).symm _ _
+  WordSeries.ext fun w ↦ by
+    rw [WordSeries.coeff_map, coeff_auxWordSeries, coeff_auxWordSeries]
+    exact auxCoeffMk_congr π P (coeff_wordSeriesAction τ g w).symm _ _
 
 /-- The series over O′ of the extension of coefficients of a series `c` over `ℤ_[p]` is the image of
 `c` under the reduction `padicToO`. -/
@@ -835,7 +845,7 @@ theorem wordSeriesAction_auxTwistConj_map (τ : Field.absoluteGaloisGroup K)
         (wordSeriesAction (Field.absoluteGaloisGroup K) _ τ F) := by
   refine WordSeries.ext fun w ↦ WittVector.ext fun n ↦ ?_
   simp only [coeff_wordSeriesAction, WordSeries.coeff_map, WittVector.map_coeff,
-    MulSemiringAction.toRingHom_apply, absoluteGaloisGroup_smul_def, RingEquiv.coe_toRingHom,
+    MulSemiringAction.toRingHom_apply, absoluteGaloisGroup_smul_def, RingHom.coe_coe,
     auxTwistConj_apply_auxTwist]
 
 /-- The element `auxTwistConj π P τ` of Γ₁ acts on `auxTwistF π P M d` by multiplication on the left
@@ -1190,7 +1200,7 @@ theorem coeff_auxTwistE_mk (hd : d.π = π) (a : PrimeToPNat p) (r : Fin N0) :
   refine auxCoeffMk_congr π P ?_ _ _
   rw [coeff_iterate_coeffFrobenius, WordSeries.coeff_map, coeff_of_magnusElement,
     magnusLetterElt_mk, map_mul, map_pow, WittVector.map_teichmuller, WittVector.map_map, hC,
-    RingEquiv.coe_toRingHom, map_inv₀, hd, auxTwist_uniformizer, iterate_map_mul,
+    RingHom.coe_coe, map_inv₀, hd, auxTwist_uniformizer, iterate_map_mul,
     iterate_map_pow, WittVector.iterate_frobenius_teichmuller,
     ← Function.Semiconj.iterate_right (WittVector.map_frobenius_comm _) (M + P.Nstar)]
   congr 1

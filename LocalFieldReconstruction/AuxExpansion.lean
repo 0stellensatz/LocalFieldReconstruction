@@ -1,6 +1,8 @@
-import Mathlib
-import LocalFieldReconstruction.AuxCriterion
-import LocalFieldReconstruction.AuxParameters
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.AuxCriterion
+public import LocalFieldReconstruction.AuxParameters
 
 /-!
 # The expansion of ω in the Laurent model
@@ -72,6 +74,8 @@ to σ^M e, σ^(M+N*) e₁ and ω.
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 open ValuativeRel
@@ -120,7 +124,7 @@ end Identities
 section Letters
 
 /-- The word series with coefficient `f x` at the letter `x` and `0` at every other word. -/
-private def letterSeries {ι R : Type*} [Zero R] (f : ι → R) : WordSeries ι R :=
+def letterSeries {ι R : Type*} [Zero R] (f : ι → R) : WordSeries ι R :=
   WordSeries.mk fun w ↦
     match w.toList with
     | [x] => f x

@@ -1,6 +1,8 @@
-import Mathlib
-import TauCeti.Topology.Algebra.Module.Compact
-import LocalFieldReconstruction.WordSeriesLevel
+module
+
+public import Mathlib
+public import TauCeti.Topology.Algebra.Module.Compact
+public import LocalFieldReconstruction.WordSeriesLevel
 
 /-!
 # Word series: coefficient rings, letters, finite levels, and linear substitutions
@@ -82,6 +84,8 @@ homomorphisms out of word series.
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
 
+@[expose] public section
+
 namespace TauCeti.WordSeries
 
 variable {ι κ ν R : Type*}
@@ -107,7 +111,7 @@ noncomputable def mapEquiv (e : R ≃+* S) : WordSeries ι R ≃+* WordSeries ι
 /-- The coefficients of `mapEquiv e f` are the images under `e` of those of `f`. -/
 theorem coeff_mapEquiv (e : R ≃+* S) (w : FreeMonoid ι) (f : WordSeries ι R) :
     coeff w (mapEquiv e f) = e (coeff w f) := by
-  rw [mapEquiv_apply, coeff_map, RingEquiv.coe_toRingHom]
+  rw [mapEquiv_apply, coeff_map]; rfl
 
 /-- The inverse of `mapEquiv e` is the coefficientwise isomorphism by `e.symm`. -/
 @[simp] theorem mapEquiv_symm (e : R ≃+* S) : (mapEquiv e).symm = mapEquiv (ι := ι) e.symm :=
@@ -257,7 +261,9 @@ private theorem eq_linearSubst {α : Type*} (m : ι → κ → R) (hm : ∀ x, {
     (a : α) : Φ a = linearSubst m hm (Ψ a) := by
   ext w
   induction w using FreeMonoid.inductionOn' generalizing a with
-  | one => exact h₀ a
+  | one =>
+    rw [← constantCoeff_apply, ← constantCoeff_apply, constantCoeff_linearSubst]
+    exact h₀ a
   | of_mul x w ih =>
     rw [h₁, coeff_of_mul_linearSubst m hm x (s x) (hs x)]
     simp only [ih, hD]
@@ -278,7 +284,7 @@ variable [CommRing R]
 open Classical in
 /-- The matrix of the substitution of letters along `σ`, with entry `1` at `(k, σ k)` and `0`
 elsewhere. -/
-private noncomputable def letterMatrix (σ : κ → ι) (k : κ) (i : ι) : R :=
+noncomputable def letterMatrix (σ : κ → ι) (k : κ) (i : ι) : R :=
   if σ k = i then 1 else 0
 
 private theorem letterMatrix_of_eq {σ : κ → ι} {k : κ} {i : ι} (h : σ k = i) :
@@ -289,7 +295,7 @@ private theorem letterMatrix_of_ne {σ : κ → ι} {k : κ} {i : ι} (h : σ k 
     letterMatrix (R := R) σ k i = 0 :=
   ite_eq_right h
 
-private theorem finite_letterMatrix (σ : κ → ι) (k : κ) :
+theorem finite_letterMatrix (σ : κ → ι) (k : κ) :
     {i | letterMatrix (R := R) σ k i ≠ 0}.Finite :=
   (Set.finite_singleton (σ k)).subset fun i hi ↦ by
     by_contra h
@@ -297,7 +303,7 @@ private theorem finite_letterMatrix (σ : κ → ι) (k : κ) :
 
 /-- The substitution of letters along `σ : κ → ι`: the coefficient of the image at a word is that of
 the series at the image of the word under `σ`. -/
-private noncomputable def comapLetters (σ : κ → ι) : WordSeries ι R →+* WordSeries κ R :=
+noncomputable def comapLetters (σ : κ → ι) : WordSeries ι R →+* WordSeries κ R :=
   linearSubst (letterMatrix σ) (finite_letterMatrix σ)
 
 private theorem coeff_comapLetters (σ : κ → ι) (w : FreeMonoid κ) (f : WordSeries ι R) :
@@ -310,7 +316,9 @@ private theorem coeff_comapLetters (σ : κ → ι) (w : FreeMonoid κ) (f : Wor
     (fun k w f ↦ by
       rw [Finset.sum_singleton, letterMatrix_of_eq rfl, one_mul]
       simp only [coeff_mk, coeff_leftDeriv, map_mul, FreeMonoid.map_of]) f
-  exact (congrArg (coeff w) h).symm
+  have hw := congrArg (coeff w) h
+  rw [coeff_mk] at hw
+  exact hw.symm
 
 private theorem comapLetters_X (σ : κ → ι) (i : ι) (s : Finset κ) (hs : ∀ k ∉ s, σ k ≠ i)
     (hs' : ∀ k ∈ s, σ k = i) : comapLetters σ (X i : WordSeries ι R) = ∑ k ∈ s, X k := by
@@ -380,9 +388,9 @@ theorem leftDeriv_rename (e : ι ≃ κ) (k : κ) (f : WordSeries ι R) :
 /-- The preimage under renaming along `e` of the level ideal in the letters `e '' S` is the level
 ideal in the letters `S`. -/
 theorem comap_rename_levelIdeal (e : ι ≃ κ) (S : Set ι) (I : Ideal R) (n : ℕ) :
-    (levelIdeal (e '' S) I n).comap (rename e) = levelIdeal S I n := by
+    (levelIdeal (e '' S) I n).comap (rename e).toRingHom = levelIdeal S I n := by
   ext f
-  rw [Ideal.mem_comap]
+  rw [Ideal.mem_comap, RingEquiv.coe_toRingHom]
   constructor
   · intro h w hw hS
     have := h (FreeMonoid.map e w) (by simpa using hw) fun x hx ↦ by
@@ -401,7 +409,7 @@ theorem comap_rename_levelIdeal (e : ι ≃ κ) (S : Set ι) (I : Ideal R) (n : 
 /-- A renamed series lies in `filtration n` if and only if the series does. -/
 @[simp] theorem rename_mem_filtration_iff (e : ι ≃ κ) {f : WordSeries ι R} {n : ℕ} :
     rename e f ∈ filtration n ↔ f ∈ filtration n := by
-  rw [← levelIdeal_univ_bot, ← levelIdeal_univ_bot, ← Ideal.mem_comap,
+  rw [← levelIdeal_univ_bot, ← levelIdeal_univ_bot, ← RingEquiv.coe_toRingHom, ← Ideal.mem_comap,
     ← Set.image_univ_of_surjective e.surjective, comap_rename_levelIdeal]
 
 /-- The ring homomorphism of word series restricting the letters to a set `S`: the coefficient of
@@ -426,10 +434,10 @@ theorem restrictLetters_X_of_mem {S : Set ι} {x : ι} (hx : x ∈ S) :
 /-- Restricting the letters to `S` kills a letter outside `S`. -/
 theorem restrictLetters_X_of_notMem {S : Set ι} {x : ι} (hx : x ∉ S) :
     restrictLetters S (X x : WordSeries ι R) = 0 :=
-  (comapLetters_X _ x ∅ (fun k _ h ↦ hx (h ▸ k.2))
+  (comapLetters_X _ x ∅ (fun k _ h ↦ hx (h ▸ k.property))
     fun k hk ↦ absurd hk (Finset.notMem_empty k)).trans Finset.sum_empty
 
-private theorem finite_includeMatrix (S : Set ι) (x : ι) :
+theorem finite_includeMatrix (S : Set ι) (x : ι) :
     {s : S | letterMatrix (R := R) Subtype.val s x ≠ 0}.Finite :=
   Set.Subsingleton.finite fun _ hs _ ht ↦ Subtype.ext <|
     (of_not_not fun h ↦ hs (letterMatrix_of_ne h)).trans
@@ -458,7 +466,7 @@ theorem coeff_includeLetters (S : Set ι) (w : FreeMonoid S) (g : WordSeries S R
     rw [map_mul, FreeMonoid.map_of, includeLetters,
       coeff_of_mul_linearSubst (fun x s ↦ letterMatrix Subtype.val s x) _ (s : ι) {s}
         fun t ht ↦ letterMatrix_of_ne fun h ↦ ht (Finset.mem_singleton.2 (Subtype.ext h)),
-      Finset.sum_singleton, letterMatrix_of_eq rfl, one_mul]
+      Finset.sum_singleton, letterMatrix_of_eq rfl, one_mul, ← coeff_leftDeriv]
     exact ih (leftDeriv s g)
 
 /-- Restricting the letters to `S` after including them is the identity. -/
@@ -488,7 +496,7 @@ theorem levelIdeal_eq_comap_restrictLetters (S : Set ι) (I : Ideal R) (n : ℕ)
     refine h _ (by simpa using hw) fun x hx ↦ ?_
     rw [FreeMonoid.toList_map, List.mem_map] at hx
     obtain ⟨s, _, rfl⟩ := hx
-    exact s.2
+    exact s.property
   · intro h w hw hS
     obtain ⟨l, hl⟩ : ∃ l : List S, l.map Subtype.val = w.toList := CanLift.prf _ hS
     have := h (FreeMonoid.ofList l) (by simpa [← hl] using hw) fun _ _ ↦ Set.mem_univ _

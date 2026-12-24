@@ -1,6 +1,8 @@
-import Mathlib
-import LocalFieldReconstruction.ArtinSchreier
-import LocalFieldReconstruction.ArtinSchreierIndex
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.ArtinSchreier
+public import LocalFieldReconstruction.ArtinSchreierIndex
 
 /-!
 # The Artin–Schreier normal form of Laurent series
@@ -77,6 +79,8 @@ coefficients `z.coeff (-((a * p ^ s : ℕ) : ℤ))` ([Abrashkin 2010, §2.3][Abr
   Grundlehren der Mathematischen Wissenschaften **323**, Springer, Berlin (2008).
 -/
 
+@[expose] public section
+
 noncomputable section
 
 open HahnSeries LaurentSeries
@@ -133,7 +137,7 @@ theorem map_artinSchreierRange (f : F ≃+* F') :
   exact ⟨f.symm y ^ p - f.symm y, pow_sub_self_mem_artinSchreierRange _, by simp⟩
 
 omit [Fact p.Prime] in
-private theorem nsmul_char_mem (A : AddSubgroup F) (x : F) : p • x ∈ A := by
+theorem nsmul_char_mem (A : AddSubgroup F) (x : F) : p • x ∈ A := by
   rw [nsmul_eq_mul, CharP.cast_eq_zero, zero_mul]
   exact A.zero_mem
 
@@ -500,7 +504,7 @@ theorem single_sub_single_mem (a : ℤ) (s : ℕ) (c : k) :
     rwa [sub_add_sub_cancel, ← Function.iterate_succ_apply] at this
 
 /-- The sum over `s < N` defining the coordinate of index `a`. -/
-private def coordSum (a : PrimeToPNat p) (N : ℕ) (z : k⸨X⸩) : k :=
+def coordSum (a : PrimeToPNat p) (N : ℕ) (z : k⸨X⸩) : k :=
   ∑ s ∈ Finset.range N, (frobeniusEquiv k p).symm^[s] (z.coeff (-((a * p ^ s : ℕ) : ℤ)))
 
 private theorem coordSum_eq_of_le {a : PrimeToPNat p} {z : k⸨X⸩} {M N : ℕ} (hMN : M ≤ N)
@@ -706,7 +710,6 @@ theorem coordFinsupp_single_mul_pow (a : PrimeToPNat p) (s : ℕ) (c : k) :
       Finsupp.single a ((frobeniusEquiv k p).symm^[s] c) := by
   ext b
   rw [coordFinsupp_apply, artinSchreierCoord_single_mul_pow, Finsupp.single_apply]
-  exact if_congr eq_comm rfl rfl
 
 /-- The coordinates of the polar part with coordinates `g` are `g`. -/
 @[simp]

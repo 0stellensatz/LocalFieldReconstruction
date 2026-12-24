@@ -1,5 +1,7 @@
-import Mathlib
-import LocalFieldReconstruction.MagnusDGenerators
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.MagnusDGenerators
 
 /-!
 # Abrashkin's elements $F_\gamma$
@@ -82,6 +84,8 @@ given `v`, the values of the terms of level `(C, M)` stay below `v - δ` for som
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -800,7 +804,8 @@ theorem C_p_pow_mul_mul_mem_levelIdeal {ι : Type*} (S : Set ι) (n : ℕ) {M s 
 `C`: its letters are not of that level. -/
 theorem D_mem_levelIdeal {C : ℕ} {a : PrimeToPNat p} (ha : C < (a : ℕ)) (m : ZMod N0)
     (I : Ideal (𝕎 k)) (n : ℕ) : D hN a m ∈ levelIdeal (levelLetters C) I n := by
-  rw [← dEquiv_X_mk, ← Ideal.mem_comap, comap_dEquiv_levelIdeal, mem_levelIdeal]
+  rw [← dEquiv_X_mk, ← RingEquiv.coe_toRingHom, ← Ideal.mem_comap, comap_dEquiv_levelIdeal,
+    mem_levelIdeal]
   intro w _ hw
   rw [coeff_X]
   split_ifs with h

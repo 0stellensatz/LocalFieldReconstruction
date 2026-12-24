@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # The index set Z(p) and the letters of Abrashkin's algebra
@@ -33,6 +35,8 @@ type. The index `r : Fin N0` runs from `0` to `N0 - 1`, where the paper's runs f
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
 
+@[expose] public section
+
 namespace LocalFieldReconstruction
 
 /-- The set Z(p) of positive integers prime to `p` ([Abrashkin 2010, §1.2][Abrashkin2010]), which
@@ -54,10 +58,10 @@ instance : CoeOut (PrimeToPNat p) ℕ := ⟨Subtype.val⟩
 instance : Countable (PrimeToPNat p) := inferInstanceAs (Countable {a : ℕ // 0 < a ∧ ¬p ∣ a})
 
 /-- The elements of Z(p) are positive. -/
-theorem coe_pos (a : PrimeToPNat p) : 0 < (a : ℕ) := a.2.1
+theorem coe_pos (a : PrimeToPNat p) : 0 < (a : ℕ) := a.property.1
 
 /-- `p` divides no element of Z(p). -/
-theorem not_dvd (a : PrimeToPNat p) : ¬p ∣ (a : ℕ) := a.2.2
+theorem not_dvd (a : PrimeToPNat p) : ¬p ∣ (a : ℕ) := a.property.2
 
 /-- An element of Z(p) is determined by its value in `ℕ`. -/
 theorem coe_injective : Function.Injective ((↑) : PrimeToPNat p → ℕ) := Subtype.val_injective

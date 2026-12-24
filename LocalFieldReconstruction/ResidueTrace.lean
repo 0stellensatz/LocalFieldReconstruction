@@ -1,7 +1,10 @@
-import Mathlib
-import TauCeti.RingTheory.Derivation.Determinant
-import LocalFieldReconstruction.CartierIdentity
-import LocalFieldReconstruction.SubstChartBasis
+module
+
+public import Mathlib
+public import TauCeti.RingTheory.Derivation.Determinant
+public import TauCeti.RingTheory.LaurentSeries.LogDeriv
+public import LocalFieldReconstruction.CartierIdentity
+public import LocalFieldReconstruction.SubstChartBasis
 
 /-!
 # The residue of a trace in a substitution chart
@@ -79,6 +82,8 @@ no continuity. We know of no published source for this proof.
   Funktionenkörpern mit endlichem Konstantenkörper*, Math. Z. **40** (1936), 94–109.
 -/
 
+@[expose] public section
+
 open HahnSeries PowerSeries TauCeti.LaurentSeries
 open scoped LaurentSeries PowerSeries
 
@@ -91,7 +96,7 @@ variable {κ : Type*} [Field κ] (g : κ⟦X⟧) [Fact (PowerSeries.constantCoef
 /-! ## The two residues -/
 
 /-- The residue of Tr(h) dt, as a `κ`-linear form in `h`. -/
-private noncomputable def traceResidue : SubstChart κ g →ₗ[κ] κ where
+noncomputable def traceResidue : SubstChart κ g →ₗ[κ] κ where
   toFun h := (Algebra.trace κ⸨X⸩ (SubstChart κ g) h).coeff (-1)
   map_add' x y := by rw [map_add, coeff_add]
   map_smul' c x := by
@@ -102,7 +107,7 @@ private theorem traceResidue_apply (h : SubstChart κ g) :
     traceResidue g h = (Algebra.trace κ⸨X⸩ (SubstChart κ g) h).coeff (-1) := rfl
 
 /-- The residue of the form h dt, which is h g' du, as a `κ`-linear form in `h`. -/
-private noncomputable def chartResidue : SubstChart κ g →ₗ[κ] κ where
+noncomputable def chartResidue : SubstChart κ g →ₗ[κ] κ where
   toFun h := (h.toLaurentSeries * ((d⁄dX g : κ⟦X⟧) : κ⸨X⸩)).coeff (-1)
   map_add' x y := by rw [toLaurentSeries_add, add_mul, coeff_add]
   map_smul' c x := by
@@ -149,7 +154,7 @@ private theorem chartResidue_coe (q : κ⟦X⟧) : chartResidue g (.ofLaurentSer
 /-! ## The logarithmic form du / u -/
 
 /-- The logarithmic derivative w of the chart variable u, so that du / u is w dt. -/
-private noncomputable def dlogParameter : SubstChart κ g :=
+noncomputable def dlogParameter : SubstChart κ g :=
   (parameter g)⁻¹ * derivation g (parameter g)
 
 /-- The logarithmic derivative w of u is the inverse of u g'. -/

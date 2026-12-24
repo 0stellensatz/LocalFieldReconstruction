@@ -1,5 +1,7 @@
-import Mathlib
-import LocalFieldReconstruction.Lifting
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.Lifting
 
 /-!
 # Flatness of the liftings of a field of characteristic `p`
@@ -94,6 +96,8 @@ limit of the liftings modulo `p ^ M`.
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -337,7 +341,8 @@ congruent modulo `wittKer p Ω M` to an element of `absLifting p L t`
 theorem mem_lifting_iff_exists_mem_absLifting (hL : IsPBasis p L t) :
     x ∈ lifting p L t M ↔ ∃ y ∈ absLifting p L t, x - y ∈ wittKer p Ω M := by
   refine ⟨fun hx ↦ ?_, fun ⟨y, hy, hxy⟩ ↦ mem_lifting_of_sub_mem (absLifting_le_lifting M hy) hxy⟩
-  choose g hg hgx using fun (K : ℕ) (w : lifting p L t K) ↦ (mem_lifting_iff_exists_succ hL).1 w.2
+  choose g hg hgx using fun (K : ℕ) (w : lifting p L t K) ↦
+    (mem_lifting_iff_exists_succ hL).1 w.property
   -- lift `x` step by step to elements `F N` of `lifting p L t (M + N)`
   let F : (N : ℕ) → lifting p L t (M + N) := fun N ↦
     Nat.rec (motive := fun N ↦ lifting p L t (M + N)) ⟨x, hx⟩ (fun N w ↦ ⟨g (M + N) w, hg _ w⟩) N
@@ -346,7 +351,7 @@ theorem mem_lifting_iff_exists_mem_absLifting (hL : IsPBasis p L t) :
     exact neg_mem (hgx (M + N) (F N))
   refine ⟨y, mem_absLifting_iff.2 fun N ↦ ?_, ?_⟩
   · exact lifting_antitone L t (by omega : N + 1 ≤ M + (N + 1))
-      (mem_lifting_of_sub_mem (F (N + 1)).2 (hy (N + 1)))
+      (mem_lifting_of_sub_mem (F (N + 1)).property (hy (N + 1)))
   · rw [← neg_sub]
     exact neg_mem (hy 0)
 

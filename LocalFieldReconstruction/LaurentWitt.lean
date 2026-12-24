@@ -1,8 +1,10 @@
-import Mathlib
-import TauCeti.RingTheory.HahnSeries.Map
-import TauCeti.RingTheory.LaurentSeries.Ramified
-import TauCeti.RingTheory.WittVector.Frobenius
-import LocalFieldReconstruction.WittCharP
+module
+
+public import Mathlib
+public import TauCeti.RingTheory.HahnSeries.Map
+public import TauCeti.RingTheory.LaurentSeries.Ramified
+public import TauCeti.RingTheory.WittVector.Frobenius.Basic
+public import LocalFieldReconstruction.WittCharP
 
 /-!
 # Laurent series over the Witt vectors
@@ -119,6 +121,8 @@ coordinate raised to the same power.
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -299,7 +303,7 @@ theorem polynomialWittLift_sub_mem_coeffIdeal {Q Q' : (𝕎 k)[X]} {m : ℕ}
 
 /-- The Witt vector whose `n`-th coordinate has, as coefficient of `X ^ j`, the coefficient of
 `X ^ j` in the `n`-th coordinate of `polynomialWittLift p k (PowerSeries.trunc (j + 1) f)`. -/
-private def powerSeriesWittLiftAux (f : (𝕎 k)⟦X⟧) : 𝕎 (k⟦X⟧) :=
+def powerSeriesWittLiftAux (f : (𝕎 k)⟦X⟧) : 𝕎 (k⟦X⟧) :=
   WittVector.mk p fun n ↦ PowerSeries.mk fun j ↦
     PowerSeries.coeff j ((polynomialWittLift p k (PowerSeries.trunc (j + 1) f)).coeff n)
 
@@ -403,7 +407,7 @@ theorem frobenius_powerSeriesWittLift [CharP k p] (f : (𝕎 k)⟦X⟧) :
     (Ψ₂ := (powerSeriesWittLift p k).comp (PowerSeries.expandMap p WittVector.frobenius))
     (RingHom.ext fun w ↦ ?_) ?_ fun m ↦ ?_
   · exact congr($h f)
-  · simp [map_frobenius_comm]
+  · simp
   · simp
   · rw [RingHom.comp_apply, powerSeriesWittLift_X, frobenius_teichmuller, ← _root_.map_pow,
       ← _root_.map_pow, ← pow_mul]
@@ -619,8 +623,9 @@ section Frobenius
 
 /-- A coefficientwise map sends `HahnSeries.single n r` to `HahnSeries.single n (g r)`. -/
 private theorem mapRingHom_single {R S : Type*} [CommRing R] [CommRing S] (g : R →+* S) (n : ℤ)
-    (r : R) : HahnSeries.mapRingHom g (HahnSeries.single n r) = HahnSeries.single n (g r) :=
-  HahnSeries.map_single (g : ZeroHom R S)
+    (r : R) : HahnSeries.mapRingHom g (HahnSeries.single n r) = HahnSeries.single n (g r) := by
+  ext m
+  simp [HahnSeries.coeff_single]
 
 /-- A coefficientwise map commutes with the expansion `LaurentSeries.expand`. -/
 private theorem mapRingHom_expand {R S : Type*} [CommRing R] [CommRing S] (g : R →+* S)

@@ -1,5 +1,7 @@
-import Mathlib
-import TauCeti.NumberTheory.LocalField.Herbrand.AbsoluteFiltration
+module
+
+public import Mathlib
+public import TauCeti.NumberTheory.LocalField.Herbrand.AbsoluteFiltration
 
 /-!
 # Quotients of the absolute Galois group of a local field, and their isomorphisms
@@ -106,6 +108,8 @@ isomorphism; and the maximal pro-`p` quotient `ProPQuotient K p`, with its filtr
 * [Serre1979] J.-P. Serre, *Local Fields*, translated by M. J. Greenberg, Graduate Texts in
   Mathematics **67**, Springer, New York (1979).
 -/
+
+@[expose] public section
 
 namespace LocalFieldReconstruction
 

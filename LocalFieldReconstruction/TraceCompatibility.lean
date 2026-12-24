@@ -1,6 +1,8 @@
-import Mathlib
-import LocalFieldReconstruction.AnalyticPart
-import LocalFieldReconstruction.ResidueTraceIntegral
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.AnalyticPart
+public import LocalFieldReconstruction.ResidueTraceIntegral
 
 /-!
 # The trace of differential forms and comparable special admissible maps
@@ -64,6 +66,8 @@ fields that `ψL` defines restricts to the isomorphism of the smaller fields tha
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 open HahnSeries PowerSeries
 open scoped LaurentSeries PowerSeries

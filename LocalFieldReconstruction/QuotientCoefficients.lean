@@ -1,7 +1,9 @@
-import Mathlib
-import TauCeti.Algebra.Module.ZMod.Dual
-import LocalFieldReconstruction.WordSeriesLevel
-import LocalFieldReconstruction.MagnusDescent
+module
+
+public import Mathlib
+public import TauCeti.Algebra.Module.ZMod.Dual
+public import LocalFieldReconstruction.WordSeriesLevel
+public import LocalFieldReconstruction.MagnusDescent
 
 /-!
 # Word series modulo an ideal, with coefficients of characteristic `p ^ (M + 1)`
@@ -89,6 +91,8 @@ a coboundary, here abstractly as `stabilizer_eq_of_sub_sub_eq`; and the separati
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -287,8 +291,9 @@ theorem levelExtend_monomial (hS : S.Finite)
 theorem levelExtend_C (hS : S.Finite)
     (h𝔦 : levelIdeal S (Ideal.span {(p : ℤ_[p]) ^ (M + 1)}) 3 ≤ 𝔦) (c : O) :
     levelExtend hS h𝔦 (C c : WordSeries ι O) = 1 ⊗ₜ[ℤ] c := by
-  rw [show (C c : WordSeries ι O) = monomial 1 c from rfl, levelExtend_monomial,
-    show (monomial 1 1 : WordSeries ι ℤ_[p]) = 1 from rfl, map_one]
+  rw [show (C c : WordSeries ι O) = monomial 1 c from ext fun w ↦ by rw [coeff_C, coeff_monomial],
+    levelExtend_monomial, show (monomial 1 1 : WordSeries ι ℤ_[p]) = 1 from
+      ext fun w ↦ by rw [coeff_monomial, coeff_one], map_one]
 
 /-- Multiplying by a constant series `C c` multiplies the reduction by `1 ⊗ₜ c`. -/
 theorem levelExtend_C_mul (hS : S.Finite)
@@ -702,7 +707,7 @@ theorem pow_three_mem_levelKer (hS : S.Finite)
     TensorProduct.tmul_zero]
 
 /-- The composite of the inclusion of `𝔦'` and the projection onto `A ⧸ 𝔦`, as a `ℤ`-linear map. -/
-private def idealToQuotient (𝔦 𝔦' : Ideal (WordSeries ι ℤ_[p])) [𝔦.IsTwoSided] :
+def idealToQuotient (𝔦 𝔦' : Ideal (WordSeries ι ℤ_[p])) [𝔦.IsTwoSided] :
     Submodule.restrictScalars ℤ 𝔦' →ₗ[ℤ] WordSeries ι ℤ_[p] ⧸ 𝔦 :=
   (Ideal.Quotient.mk 𝔦).toIntAlgHom.toLinearMap ∘ₗ Submodule.subtype _
 
@@ -748,8 +753,8 @@ private theorem rTensor_mul_rTensor_eq_zero {𝔦₂ 𝔧 : Ideal (WordSeries ι
     induction t₂ using TensorProduct.inductionOn with
     | tmul b d =>
       rw [LinearMap.rTensor_tmul, LinearMap.rTensor_tmul, Algebra.TensorProduct.tmul_mul_tmul]
-      change (Ideal.Quotient.mk 𝔦 a.1 * Ideal.Quotient.mk 𝔦 b.1) ⊗ₜ[ℤ] (c * d) = 0
-      rw [← map_mul, Ideal.Quotient.eq_zero_iff_mem.2 (hprod a.1 a.2 b.1 b.2),
+      change (Ideal.Quotient.mk 𝔦 a.val * Ideal.Quotient.mk 𝔦 b.val) ⊗ₜ[ℤ] (c * d) = 0
+      rw [← map_mul, Ideal.Quotient.eq_zero_iff_mem.2 (hprod a.val a.property b.val b.property),
         TensorProduct.zero_tmul]
     | add u v hu hv => rw [map_add, mul_add, hu, hv, add_zero]
   | add u v hu hv => rw [map_add, add_mul, hu, hv, add_zero]

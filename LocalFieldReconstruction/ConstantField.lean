@@ -1,8 +1,10 @@
-import Mathlib
-import TauCeti.NumberTheory.LocalField.Unramified.Existence
-import TauCeti.RingTheory.HahnSeries.Map
-import LocalFieldReconstruction.CohenStructure
-import LocalFieldReconstruction.MaximalPExtension
+module
+
+public import Mathlib
+public import TauCeti.NumberTheory.LocalField.Unramified.Existence
+public import TauCeti.RingTheory.HahnSeries.Map
+public import LocalFieldReconstruction.CohenStructure
+public import LocalFieldReconstruction.MaximalPExtension
 
 /-!
 # The field of constants
@@ -84,6 +86,8 @@ Laurent series under a change of coefficients, `laurentSeriesCongr`.
   Mathematics 67, Springer, New York (1979).
 -/
 
+@[expose] public section
+
 open ValuativeRel IsLocalRing Polynomial
 
 namespace LocalFieldReconstruction
@@ -140,7 +144,7 @@ the `p`-th power of `x ^ p ^ (n - 1)`. -/
 theorem perfectRing_of_le_constantSubfield (S : Subfield F) (hS : S ≤ constantSubfield F p) :
     PerfectRing S p :=
   PerfectRing.ofSurjective S p fun x ↦ by
-    obtain ⟨n, hn, hx⟩ := hS x.2
+    obtain ⟨n, hn, hx⟩ := hS x.property
     refine ⟨x ^ p ^ (n - 1), Subtype.ext ?_⟩
     rw [frobenius_def, ← pow_mul, ← pow_succ, Nat.sub_add_cancel hn, SubmonoidClass.coe_pow, hx]
 
@@ -290,7 +294,7 @@ noncomputable def constantSubfieldEquiv : 𝓀[L] ≃+* constantSubfield L p :=
       rw [← TauCeti.residue_teichmullerLift L a, ← TauCeti.residue_teichmullerLift L b,
         Subtype.val_injective h'],
     fun x ↦ by
-      obtain ⟨a, ha⟩ := exists_teichmullerLift_eq_of_mem_constantSubfield x.2
+      obtain ⟨a, ha⟩ := exists_teichmullerLift_eq_of_mem_constantSubfield x.property
       exact ⟨a, Subtype.ext ha⟩⟩
 
 /-- `constantSubfieldEquiv L p` sends `a` to its Teichmüller lift. -/
@@ -302,7 +306,7 @@ theorem coe_constantSubfieldEquiv_apply (a : 𝓀[L]) :
 variable {L p} in
 /-- The inverse of `constantSubfieldEquiv L p` is reduction modulo the maximal ideal. -/
 theorem residue_constantSubfieldEquiv_symm (x : constantSubfield L p) :
-    residue 𝒪[L] ⟨x, valuation_le_one_of_mem_constantSubfield x.2⟩ =
+    residue 𝒪[L] ⟨x, valuation_le_one_of_mem_constantSubfield x.property⟩ =
       (constantSubfieldEquiv L p).symm x := by
   obtain ⟨a, rfl⟩ := (constantSubfieldEquiv L p).surjective x
   rw [RingEquiv.symm_apply_apply]
@@ -371,7 +375,7 @@ theorem mem_map_constantSubfield_iff {M : Type*} [Field M] [ValuativeRel M] [Top
   have hsub : T ⊆ {y : Ω | y ^ Nat.card 𝓀[M] = y} := by
     rintro _ ⟨c, rfl⟩
     exact (map_pow ι _ _).symm.trans
-      (congrArg ι ((mem_constantSubfield_iff_pow_natCard p).mp c.2))
+      (congrArg ι ((mem_constantSubfield_iff_pow_natCard p).mp c.property))
   have hle : {y : Ω | y ^ Nat.card 𝓀[M] = y}.ncard ≤ T.ncard := by
     rw [hT]
     exact ncard_setOf_pow_eq_self_le hq
@@ -381,7 +385,7 @@ theorem mem_map_constantSubfield_iff {M : Type*} [Field M] [ValuativeRel M] [Top
     rw [heq]
     exact hx
   obtain ⟨c, rfl⟩ := hxT
-  exact Subfield.mem_map.mpr ⟨c, c.2, rfl⟩
+  exact Subfield.mem_map.mpr ⟨c, c.property, rfl⟩
 
 /-- `LocalFieldReconstruction.mem_map_constantSubfield_iff`, with the image of the constants written
 as the constants of `Ω` lying in the image of `ι`. -/
@@ -398,7 +402,7 @@ theorem mem_inf_constantSubfield_iff {F : Type*} [Field F] [Algebra F Ω]
     x ∈ M.toSubfield ⊓ constantSubfield Ω p ↔ x ^ Nat.card 𝓀[M] = x := by
   have h : (M.val : M →+* Ω).fieldRange = M.toSubfield := by
     ext y
-    exact ⟨fun ⟨z, hz⟩ ↦ hz ▸ z.2, fun hy ↦ ⟨⟨y, hy⟩, rfl⟩⟩
+    exact ⟨fun ⟨z, hz⟩ ↦ hz ▸ z.property, fun hy ↦ ⟨⟨y, hy⟩, rfl⟩⟩
   rw [← h, mem_map_constantSubfield_iff' p (M.val : M →+* Ω)]
 
 variable {p}
@@ -635,8 +639,10 @@ theorem toRingHom_laurentSeriesCongr (e : k ≃+* k') :
 `e`. -/
 theorem laurentSeriesCongr_ofPowerSeries (e : k ≃+* k') (g : PowerSeries k) :
     laurentSeriesCongr e (g : LaurentSeries k) =
-      (PowerSeries.map e.toRingHom g : LaurentSeries k') :=
-  HahnSeries.map_ofPowerSeries e.toRingHom g
+      (PowerSeries.map e.toRingHom g : LaurentSeries k') := by
+  ext n
+  simp only [coeff_laurentSeriesCongr, PowerSeries.coeff_coe, PowerSeries.coeff_map]
+  split_ifs <;> simp
 
 end LaurentSeries
 

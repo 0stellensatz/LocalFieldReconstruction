@@ -1,6 +1,8 @@
-import Mathlib
-import LocalFieldReconstruction.ArtinSchreierPoleFiltration
-import LocalFieldReconstruction.RestrictionCoeff
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.ArtinSchreierPoleFiltration
+public import LocalFieldReconstruction.RestrictionCoeff
 
 /-!
 # Twists and restrictions of the additive maps on the classes of Laurent series
@@ -82,6 +84,8 @@ with the twists, up to the action of the automorphism on the coefficients of `θ
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -303,7 +307,7 @@ theorem exists_eq_frobeniusZPow_of_frobeniusTwist_eq [Infinite κ] {D E : Specia
   refine ha (eq_zero_of_forall_sigmaPoly_comp_eq p (fun n hn ↦ hτ ⟨n, hn⟩) (c := E a) (e := D a)
     fun y ↦ ?_).2
   have hy := DFunLike.congr_fun h (polarQuotientMonomial p a (τ y))
-  rw [frobeniusTwist_apply, polarQuotientMap_polarQuotientMonomial, RingEquiv.coe_toRingHom,
+  rw [frobeniusTwist_apply, polarQuotientMap_polarQuotientMonomial, RingHom.coe_coe,
     RingEquiv.symm_apply_apply, evalPolar_monomial, evalPolar_monomial] at hy
   exact hy.symm
 
@@ -363,8 +367,8 @@ theorem restrictionDual_frobeniusTwist (γ : κ ≃+* κ) {θ : κ⟦X⟧}
     restrictionDual p hθ₂ hθ₂₀ (frobeniusTwist p γ Φ) =
       frobeniusTwist p γ (restrictionDual p hθ hθ₀ Φ) := by
   have h' : PowerSeries.map (γ.symm : κ →+* κ) θ₂ = θ := PowerSeries.ext fun n ↦ by
-    rw [← h, PowerSeries.coeff_map, PowerSeries.coeff_map, RingEquiv.coe_toRingHom,
-      RingEquiv.coe_toRingHom, RingEquiv.symm_apply_apply]
+    rw [← h, PowerSeries.coeff_map, PowerSeries.coeff_map, RingHom.coe_coe,
+      RingHom.coe_coe, RingEquiv.symm_apply_apply]
   exact AddMonoidHom.ext fun v ↦
     congrArg Φ (polarQuotientMap_polarSubst p (γ.symm : κ →+* κ) hθ₂ hθ₂₀ hθ hθ₀ h' v)
 

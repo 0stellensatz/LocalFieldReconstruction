@@ -1,4 +1,6 @@
-import LocalFieldReconstruction.CohenStructure
+module
+
+public import LocalFieldReconstruction.CohenStructure
 
 /-!
 # Residue fields of local fields of characteristic 2 with a cube root of unity
@@ -17,6 +19,8 @@ groups to their maximal pro-`2` quotients.
   characteristic `2` containing a root of `X ^ 2 + X + 1` has a residue field with more than two
   elements.
 -/
+
+@[expose] public section
 
 open ValuativeRel IsLocalRing
 

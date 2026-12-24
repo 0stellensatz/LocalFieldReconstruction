@@ -1,5 +1,7 @@
-import Mathlib
-import LocalFieldReconstruction.AnalyticSystems
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.AnalyticSystems
 
 /-!
 # Locally analytic compatible systems
@@ -82,6 +84,8 @@ growing powers of `X`, by the local rigidity again, and their limit is the forma
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 noncomputable section
 

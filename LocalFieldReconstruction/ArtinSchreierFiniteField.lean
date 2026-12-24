@@ -1,5 +1,7 @@
-import Mathlib
-import LocalFieldReconstruction.ArtinSchreierNormalForm
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.ArtinSchreierNormalForm
 
 /-!
 # Artin–Schreier theory over a finite field
@@ -91,6 +93,8 @@ coefficients `frobeniusCoeff p N0 hN φ n` in `F` ([Abrashkin 2010, §2.3][Abras
   Grundlehren der Mathematischen Wissenschaften **323**, Springer, Berlin (2008).
 -/
 
+@[expose] public section
+
 noncomputable section
 
 open HahnSeries LaurentSeries
@@ -179,7 +183,7 @@ theorem exists_trace_eq_one : ∃ α₀ : k, Algebra.trace (ZMod p) k α₀ = 1 
   Algebra.trace_surjective (ZMod p) k 1
 
 /-- The trace, on `ArtinSchreierQuotient k p`. -/
-private def traceHom : ArtinSchreierQuotient k p →+ ZMod p :=
+def traceHom : ArtinSchreierQuotient k p →+ ZMod p :=
   ArtinSchreierQuotient.lift p (Algebra.trace (ZMod p) k).toAddMonoidHom fun y ↦ by
     rw [LinearMap.toAddMonoidHom_coe, map_sub, trace_pow_char_eq_trace, sub_self]
 
@@ -246,7 +250,7 @@ theorem coordFinsupp_C (c : k) : coordFinsupp p (C c : k⸨X⸩) = 0 := by
   rw [← HahnSeries.ofPowerSeries_C, coordFinsupp_ofPowerSeries]
 
 omit [Algebra (ZMod p) k] in
-private theorem coordFinsupp_pow_sub_self (y : k⸨X⸩) : coordFinsupp p (y ^ p - y) = 0 := by
+theorem coordFinsupp_pow_sub_self (y : k⸨X⸩) : coordFinsupp p (y ^ p - y) = 0 := by
   ext a
   exact artinSchreierCoord_pow_sub_self p a y
 
@@ -269,11 +273,11 @@ theorem mem_artinSchreierRange_iff_coords {z : k⸨X⸩} :
     ((mem_artinSchreierRange_iff_trace_eq_zero p).2 h0))
 
 /-- The coordinates and the trace of the constant coefficient, on `ArtinSchreierQuotient k⸨X⸩ p`. -/
-private def laurentCoords : ArtinSchreierQuotient k⸨X⸩ p →+ (PrimeToPNat p →₀ k) × ZMod p :=
+def laurentCoords : ArtinSchreierQuotient k⸨X⸩ p →+ (PrimeToPNat p →₀ k) × ZMod p :=
   ArtinSchreierQuotient.lift p ((coordFinsupp p).prod (constantCoord p)) fun y ↦
     Prod.ext (coordFinsupp_pow_sub_self p y) (constantCoord_pow_sub_self p y)
 
-private theorem bijective_laurentCoords : Function.Bijective (laurentCoords (k := k) p) := by
+theorem bijective_laurentCoords : Function.Bijective (laurentCoords (k := k) p) := by
   refine ⟨(injective_iff_map_eq_zero _).2 fun q hq ↦ ?_, fun ⟨g, c⟩ ↦ ?_⟩
   · obtain ⟨z, rfl⟩ := ArtinSchreierQuotient.mk_surjective p q
     have h : coordFinsupp p z = 0 ∧ constantCoord p z = 0 := Prod.mk_eq_zero.1 hq

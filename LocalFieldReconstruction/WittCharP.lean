@@ -1,6 +1,8 @@
-import Mathlib
-import TauCeti.RingTheory.WittVector.Frobenius
-import TauCeti.RingTheory.WittVector.Units
+module
+
+public import Mathlib
+public import TauCeti.RingTheory.WittVector.Frobenius.Basic
+public import TauCeti.RingTheory.WittVector.Units
 
 /-!
 # Witt vectors over a ring of characteristic `p`
@@ -101,6 +103,8 @@ liftings fixed by the Frobenius are the Witt vectors over the prime field
 * [Serre1979] J.-P. Serre, *Local Fields*, translated by M. J. Greenberg, Graduate Texts in
   Mathematics **67**, Springer, New York (1979).
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -492,14 +496,14 @@ theorem mem_wittSubring_iff {E : A} {x : 𝕎 R} : x ∈ wittSubring p E ↔ ∀
   constructor
   · rintro ⟨y, rfl⟩ i
     rw [map_coeff]
-    exact (y.coeff i).2
+    exact (y.coeff i).property
   · intro h
     exact ⟨mk p fun i ↦ ⟨x.coeff i, h i⟩, WittVector.ext fun _ ↦ rfl⟩
 
 /-- `wittSubring p E` grows with `E`. -/
-theorem wittSubring_mono [LE A] [IsConcreteLE A R] {E E' : A} (h : E ≤ E') :
+theorem wittSubring_mono [LE A] [IsMemLE A R] {E E' : A} (h : E ≤ E') :
     wittSubring p E ≤ wittSubring p E' :=
-  fun _ hx ↦ mem_wittSubring_iff.2 fun i ↦ IsConcreteLE.le_iff.1 h (mem_wittSubring_iff.1 hx i)
+  fun _ hx ↦ mem_wittSubring_iff.2 fun i ↦ le_iff_mem_imp_mem.1 h (mem_wittSubring_iff.1 hx i)
 
 /-- The Teichmüller representative of an element of `E` lies in `wittSubring p E`. -/
 theorem teichmuller_mem_wittSubring {E : A} {a : R} (ha : a ∈ E) :

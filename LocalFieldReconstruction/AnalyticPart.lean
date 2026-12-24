@@ -1,6 +1,8 @@
-import Mathlib
-import LocalFieldReconstruction.RestrictionCoeff
-import LocalFieldReconstruction.AnalyticRigidity
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.RestrictionCoeff
+public import LocalFieldReconstruction.AnalyticRigidity
 
 /-!
 # The analytic part of a special admissible map
@@ -60,6 +62,8 @@ of second index other than `0` vanish.
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 noncomputable section
 

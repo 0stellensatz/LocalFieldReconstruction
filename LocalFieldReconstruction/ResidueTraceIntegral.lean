@@ -1,5 +1,7 @@
-import Mathlib
-import LocalFieldReconstruction.ResidueTrace
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.ResidueTrace
 
 /-!
 # Integral and exact forms under the trace of a substitution chart
@@ -77,6 +79,8 @@ for this last statement.
 * [Serre1979] J.-P. Serre, *Local Fields*, translated by M. J. Greenberg, Graduate Texts in
   Mathematics **67**, Springer, New York (1979).
 -/
+
+@[expose] public section
 
 open HahnSeries PowerSeries TauCeti.LaurentSeries
 open scoped LaurentSeries PowerSeries

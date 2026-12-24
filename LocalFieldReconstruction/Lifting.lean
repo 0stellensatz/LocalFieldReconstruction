@@ -1,6 +1,8 @@
-import Mathlib
-import LocalFieldReconstruction.PBasis
-import LocalFieldReconstruction.WittCharP
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.PBasis
+public import LocalFieldReconstruction.WittCharP
 
 /-!
 # Liftings of subfields of a field of characteristic `p`
@@ -107,6 +109,8 @@ field.
 * [Matsumura1987] H. Matsumura, *Commutative Ring Theory*, translated by M. Reid, Cambridge Studies
   in Advanced Mathematics **8**, Cambridge University Press, Cambridge (1987).
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -226,9 +230,9 @@ theorem mk' (mem : t ∈ L)
     (not_pow : ∀ s ∈ L, s ^ p ≠ t) : IsPBasis p L t where
   mem := mem
   span x := by
-    obtain ⟨b, hb, hx⟩ := span x x.2
+    obtain ⟨b, hb, hx⟩ := span x x.property
     exact ⟨fun i ↦ ⟨b i, hb i⟩, Subtype.ext (by simpa using hx)⟩
-  not_pow s hs := not_pow s s.2 (by simpa using congrArg Subtype.val hs)
+  not_pow s hs := not_pow s s.property (by simpa using congrArg Subtype.val hs)
 
 omit [CharP Ω p] in
 /-- A `p`-basis is nonzero. -/
@@ -241,7 +245,7 @@ theorem ne_zero (h : IsPBasis p L t) : t ≠ 0 := by
 theorem exists_eq_sum (h : IsPBasis p L t) (m : ℕ) {x : Ω} (hx : x ∈ L) :
     ∃ a : Fin (p ^ m) → Ω, (∀ i, a i ∈ L) ∧ x = ∑ i, a i ^ p ^ m * t ^ (i : ℕ) := by
   obtain ⟨a, ha⟩ := exists_eq_sum_pow_mul_pow_of_forall h.span m ⟨x, hx⟩
-  exact ⟨fun i ↦ a i, fun i ↦ (a i).2, by simpa using congrArg Subtype.val ha⟩
+  exact ⟨fun i ↦ a i, fun i ↦ (a i).property, by simpa using congrArg Subtype.val ha⟩
 
 /-- If `t` is a `p`-basis of `L`, the sum `∑ i : Fin (p ^ m), a i ^ p ^ m * t ^ (i : ℕ)` with all
 `a i` in `L` vanishes only if every `a i` does. -/
@@ -263,7 +267,7 @@ theorem of_isSeparable {K : Type*} [Field K] [Algebra K Ω] (L : IntermediateFie
   have : CharP K p := (Algebra.charP_iff K Ω p).2 inferInstance
   refine mk' (L.algebraMap_mem t) (fun x hx ↦ ?_) fun s hs hst ↦ ?_
   · obtain ⟨a, ha⟩ := exists_eq_sum_pow_mul_algebraMap_pow (L := L) h ⟨x, hx⟩
-    exact ⟨fun i ↦ a i, fun i ↦ (a i).2, by simpa using congrArg Subtype.val ha⟩
+    exact ⟨fun i ↦ a i, fun i ↦ (a i).property, by simpa using congrArg Subtype.val ha⟩
   · exact pow_ne_algebraMap (L := L) ht ⟨s, hs⟩ (Subtype.ext (by simpa using hst))
 
 /-- If `t` is a `p`-basis of `L`, it is a `p`-basis of every intermediate field `L'` of `Ω` over `L`
@@ -278,7 +282,7 @@ theorem powLevel (h : IsPBasis p L t) (j : ℕ) : IsPBasis p (powLevel p L j) (t
   refine mk' (pow_mem_powLevel h.mem j) (fun x hx ↦ ?_) fun s hs hst ↦ ?_
   · obtain ⟨y, hy, rfl⟩ := mem_powLevel_iff.1 hx
     obtain ⟨b, hb⟩ := h.span ⟨y, hy⟩
-    refine ⟨fun i ↦ (b i : Ω) ^ p ^ j, fun i ↦ pow_mem_powLevel (b i).2 j, ?_⟩
+    refine ⟨fun i ↦ (b i : Ω) ^ p ^ j, fun i ↦ pow_mem_powLevel (b i).property j, ?_⟩
     have hy' : y = ∑ i, (b i : Ω) ^ p * t ^ (i : ℕ) := by simpa using congrArg Subtype.val hb
     rw [hy', sum_pow_char_pow]
     exact Finset.sum_congr rfl fun i _ ↦ by ring
@@ -409,7 +413,7 @@ variable (p) in
 /-- The Witt vectors congruent modulo `wittKer p Ω M` to a sum
 `∑ i : Fin (p ^ (M - 1)), w i * teichmuller p t ^ (i : ℕ)` with every `w i` in
 `wittSubring p (powLevel p L (M - 1))`. -/
-private def spanSet (L : Subfield Ω) (t : Ω) (M : ℕ) : Set (𝕎 Ω) :=
+def spanSet (L : Subfield Ω) (t : Ω) (M : ℕ) : Set (𝕎 Ω) :=
   {x | ∃ w : Fin (p ^ (M - 1)) → 𝕎 Ω, (∀ i, w i ∈ wittSubring p (powLevel p L (M - 1))) ∧
     x - ∑ i, w i * teichmuller p t ^ (i : ℕ) ∈ wittKer p Ω M}
 

@@ -1,6 +1,8 @@
-import Mathlib
-import LocalFieldReconstruction.ExplicitGenerators
-import LocalFieldReconstruction.AuxSeries
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.ExplicitGenerators
+public import LocalFieldReconstruction.AuxSeries
 
 /-!
 # Admissible parameters of Abrashkin's auxiliary field
@@ -67,6 +69,8 @@ For a value `v0` of a term of Abrashkin's elements, the integer `P.breakIndex v0
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 namespace LocalFieldReconstruction
 

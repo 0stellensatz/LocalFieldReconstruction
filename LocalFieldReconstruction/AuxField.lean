@@ -1,11 +1,13 @@
-import Mathlib
-import TauCeti.RingTheory.LaurentSeries.LocalField
-import TauCeti.RingTheory.LaurentSeries.Substitution.Basic
-import TauCeti.NumberTheory.LocalField.InertiaDegree
-import TauCeti.NumberTheory.LocalField.IntegerRing.Basic
-import LocalFieldReconstruction.AuxSeries
-import LocalFieldReconstruction.CohenStructure
-import LocalFieldReconstruction.PBasis
+module
+
+public import Mathlib
+public import TauCeti.RingTheory.LaurentSeries.LocalField
+public import TauCeti.RingTheory.LaurentSeries.Substitution.Basic
+public import TauCeti.NumberTheory.LocalField.InertiaDegree
+public import TauCeti.NumberTheory.LocalField.IntegerRing.Basic
+public import LocalFieldReconstruction.AuxSeries
+public import LocalFieldReconstruction.CohenStructure
+public import LocalFieldReconstruction.PBasis
 
 /-!
 # Abrashkin's auxiliary field
@@ -96,6 +98,8 @@ constant c respects the valuations, and T is a uniformizer and a `p`-basis of K�
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 open ValuativeRel Polynomial
 open scoped IntermediateField WithZero
@@ -349,8 +353,8 @@ theorem laurentSeriesEquiv_vle_iff (f g : LaurentSeries 𝓀[K]) :
     rw [LaurentSeries.val_le_one_iff_eq_coe, Valuation.comap_apply, ← Valuation.mem_integer_iff]
     constructor
     · rintro ⟨F, rfl⟩
-      rw [RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, laurentSeriesEquiv_coe]
-      exact (powerSeriesEquiv p hπ F).2
+      rw [RingEquiv.coe_toRingHom, laurentSeriesEquiv_coe]
+      exact (powerSeriesEquiv p hπ F).property
     · intro hx
       obtain ⟨F, hF⟩ := (powerSeriesEquiv p hπ).surjective ⟨laurentSeriesEquiv p hπ x, hx⟩
       refine ⟨F, (laurentSeriesEquiv p hπ).injective ?_⟩

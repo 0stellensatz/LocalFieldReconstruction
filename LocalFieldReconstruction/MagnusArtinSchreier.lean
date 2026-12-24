@@ -1,8 +1,10 @@
-import Mathlib
-import LocalFieldReconstruction.MagnusDual
-import LocalFieldReconstruction.ArtinSchreierDuality
-import LocalFieldReconstruction.MagnusEmbeddingLocalField
-import LocalFieldReconstruction.ArtinSchreierFiltration
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.MagnusDual
+public import LocalFieldReconstruction.ArtinSchreierDuality
+public import LocalFieldReconstruction.MagnusEmbeddingLocalField
+public import LocalFieldReconstruction.ArtinSchreierFiltration
 
 /-!
 # The Magnus embedding modulo `p` and the Artin–Schreier dual
@@ -88,6 +90,8 @@ automorphism of the Galois group preserves the upper ramification filtration, th
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -229,7 +233,7 @@ theorem linearModP_ramificationAlgEquiv (g : ProPQuotient K p ≃ₜ* ProPQuotie
     linearModP (ramificationAlgEquiv d d' g u) =
       magnusDual d'.hπ (WittVector.basisResidue d'.α)
         (WittVector.trace_coeff_zero_eq_one d'.hN d'.hα₀) (ZMod p)
-        ((artinSchreierTranspose p (g : ProPQuotient K p →ₜ* ProPQuotient K' p)).dualMap
+        ((artinSchreierTranspose p g.toContinuousMonoidHom).dualMap
           ((magnusDual d.hπ (WittVector.basisResidue d.α)
             (WittVector.trace_coeff_zero_eq_one d.hN d.hα₀) (ZMod p)).symm (linearModP u))) := by
   refine linearModP_map_eq_of_forall (proPMagnusEmbedding d)
@@ -238,17 +242,17 @@ theorem linearModP_ramificationAlgEquiv (g : ProPQuotient K p ≃ₜ* ProPQuotie
     (fun w hw ↦ (map_filtration_ramificationAlgEquiv d d' g 2).le (Ideal.mem_map_of_mem _ hw))
     ((magnusDual d'.hπ (WittVector.basisResidue d'.α)
         (WittVector.trace_coeff_zero_eq_one d'.hN d'.hα₀) (ZMod p)).toLinearMap ∘ₗ
-      (artinSchreierTranspose p (g : ProPQuotient K p →ₜ* ProPQuotient K' p)).dualMap ∘ₗ
+      (artinSchreierTranspose p g.toContinuousMonoidHom).dualMap ∘ₗ
       (magnusDual d.hπ (WittVector.basisResidue d.α)
         (WittVector.trace_coeff_zero_eq_one d.hN d.hα₀) (ZMod p)).symm.toLinearMap).toAddMonoidHom
     (fun γ ↦ ?_) u hu
   simp only [AlgEquiv.toLinearMap_apply, LinearMap.toAddMonoidHom_coe, LinearMap.comp_apply,
-    LinearEquiv.coe_coe]
+    LinearEquiv.coe_toLinearMap]
   rw [map_sub, map_one, ramificationAlgEquiv_apply_proPMagnusEmbedding, map_sub, linearModP_one,
     sub_zero, linearModP_proPMagnusEmbedding, linearModP_proPMagnusEmbedding, map_neg,
     LinearEquiv.symm_apply_apply, map_neg, map_neg]
   exact congrArg _ (congrArg _ (toAdd_artinSchreierProPChar_eq_dualMap p
-    (g : ProPQuotient K p →ₜ* ProPQuotient K' p) γ))
+    g.toContinuousMonoidHom γ))
 
 /-- The matrix of `ramificationAlgEquiv d d' g` on the letters, modulo `p` and the square of the
 augmentation ideal: the coefficient modulo `p` at the letter `y` of the image of `X x` is the
@@ -259,7 +263,7 @@ theorem linearModP_ramificationAlgEquiv_X (g : ProPQuotient K p ≃ₜ* ProPQuot
     linearModP (ramificationAlgEquiv d d' g (X x)) y =
       (asBasis d.hπ (WittVector.basisResidue d.α)
         (WittVector.trace_coeff_zero_eq_one d.hN d.hα₀)).repr
-        (artinSchreierTranspose p (g : ProPQuotient K p →ₜ* ProPQuotient K' p)
+        (artinSchreierTranspose p g.toContinuousMonoidHom
           (asBasis d'.hπ (WittVector.basisResidue d'.α)
             (WittVector.trace_coeff_zero_eq_one d'.hN d'.hα₀) y)) x := by
   rw [linearModP_ramificationAlgEquiv d d' g
@@ -288,7 +292,7 @@ theorem linearModP_ramificationAlgEquiv_of_conjugate {f : K ≃+* K'}
           ((magnusDual d.hπ (WittVector.basisResidue d.α)
             (WittVector.trace_coeff_zero_eq_one d.hN d.hα₀) (ZMod p)).symm (linearModP u))) := by
   rw [linearModP_ramificationAlgEquiv d d' g hu,
-    artinSchreierTranspose_of_mk_conjugate p hθ (g : ProPQuotient K p →ₜ* ProPQuotient K' p) hg]
+    artinSchreierTranspose_of_mk_conjugate p hθ g.toContinuousMonoidHom hg]
 
 end TwoFields
 
@@ -311,7 +315,7 @@ theorem residueLinearCoeff_baseChange_ramificationAlgEquiv_D (hα : ⇑d.α = tr
       magnusDual d.hπ (WittVector.basisResidue d.α)
         (WittVector.trace_coeff_zero_eq_one d.hN d.hα₀) 𝓀[K]
         (artinSchreierQuotientCoord d.hπ a ∘ₗ
-          artinSchreierTranspose p (g : ProPQuotient K p →ₜ* ProPQuotient K p)) := by
+          artinSchreierTranspose p g.toContinuousMonoidHom) := by
   funext y
   rw [residueLinearCoeff_baseChange_D, Finset.sum_apply, magnusDual_apply, LinearMap.comp_apply,
     ← asBasis_apply d.hπ (WittVector.basisResidue d.α)
@@ -339,7 +343,7 @@ theorem coeff_zero_dCoeff_baseChange_ramificationAlgEquiv (hα : ⇑d.α = trace
       dCoord d.hN (magnusDual d.hπ (WittVector.basisResidue d.α)
         (WittVector.trace_coeff_zero_eq_one d.hN d.hα₀) 𝓀[K]
         (artinSchreierQuotientCoord d.hπ a ∘ₗ
-          artinSchreierTranspose p (g : ProPQuotient K p →ₜ* ProPQuotient K p))) b' m := by
+          artinSchreierTranspose p g.toContinuousMonoidHom)) b' m := by
   rw [coeff_zero_dCoeff_of_mk, residueLinearCoeff_baseChange_ramificationAlgEquiv_D d hα]
 
 /-- For `N0 ≠ 0`, an automorphism `g` of `ProPQuotient K p` and Magnus data `d` whose basis is the
@@ -357,7 +361,7 @@ theorem sum_coeff_zero_dCoeff_baseChange_ramificationAlgEquiv_mul_pow [NeZero N0
         (baseChange d.hN (ramificationAlgEquiv d d g).toAlgHom (D d.hN a 0))).coeff 0 *
           x ^ p ^ m.val =
       artinSchreierQuotientCoord d.hπ a
-        (artinSchreierTranspose p (g : ProPQuotient K p →ₜ* ProPQuotient K p)
+        (artinSchreierTranspose p g.toContinuousMonoidHom
           (ArtinSchreierQuotient.mk p
             ((teichmullerRingHom K p x : K) * (d.π : K)⁻¹ ^ (b' : ℕ)))) := by
   simp only [coeff_zero_dCoeff_baseChange_ramificationAlgEquiv d hα]
@@ -375,7 +379,7 @@ theorem frobeniusCoeff_eq_coeff_zero_dCoeff_baseChange_ramificationAlgEquiv
     (hα : ⇑d.α = traceBasis d.hN) (g : ProPQuotient K p ≃ₜ* ProPQuotient K p)
     (a b' : PrimeToPNat p) (n : Fin N0) :
     frobeniusCoeff p N0 d.hN (artinSchreierQuotientCoord d.hπ a ∘ₗ
-        artinSchreierTranspose p (g : ProPQuotient K p →ₜ* ProPQuotient K p) ∘ₗ
+        artinSchreierTranspose p g.toContinuousMonoidHom ∘ₗ
         artinSchreierQuotientMonomial d.π b') n =
       (dCoeff d.hN (FreeMonoid.of (DLetter.mk b' ((n : ℕ) : ZMod N0)))
         (baseChange d.hN (ramificationAlgEquiv d d g).toAlgHom (D d.hN a 0))).coeff 0 := by
@@ -407,7 +411,7 @@ theorem coeff_zero_dCoeff_baseChange_ramificationAlgEquiv_of_conjugate
         (artinSchreierQuotientCoord d.hπ a ∘ₗ ArtinSchreierQuotient.map p f.symm.toRingHom))
         b' m := by
   rw [coeff_zero_dCoeff_baseChange_ramificationAlgEquiv d hα,
-    artinSchreierTranspose_of_mk_conjugate p hθ (g : ProPQuotient K p →ₜ* ProPQuotient K p) hg]
+    artinSchreierTranspose_of_mk_conjugate p hθ g.toContinuousMonoidHom hg]
 
 /-- For an automorphism `g` of `ProPQuotient K p` that maps the upper ramification filtration onto
 itself in positive indices (`hg`), and Magnus data `d` whose basis is the trace basis
@@ -432,9 +436,9 @@ theorem coeff_zero_dCoeff_of_zero_baseChange_ramificationAlgEquiv (hα : ⇑d.α
   have ht : (teichmullerRingHom K p (d.α₀.coeff 0) : K) ∈
       artinSchreierRange K p ⊔ poleLE d.π (poleBound v) := by
     rw [hv0, poleLE_zero]
-    exact AddSubgroup.mem_sup_right (teichmullerRingHom K p (d.α₀.coeff 0)).2
+    exact AddSubgroup.mem_sup_right (teichmullerRingHom K p (d.α₀.coeff 0)).property
   obtain ⟨y, hy⟩ := ArtinSchreierQuotient.mk_surjective p
-    (artinSchreierTranspose p (g : ProPQuotient K p →ₜ* ProPQuotient K p)
+    (artinSchreierTranspose p g.toContinuousMonoidHom
       (ArtinSchreierQuotient.mk p (teichmullerRingHom K p (d.α₀.coeff 0) : K)))
   have hy' : y ∈ artinSchreierRange K p ⊔ poleLE d.π (poleBound v) := by
     refine (forall_mem_proPFiltration_iff p d.hπ (v := v) zero_le_one y).1 fun τ hτ ↦ ?_

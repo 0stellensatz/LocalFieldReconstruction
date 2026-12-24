@@ -1,5 +1,7 @@
-import Mathlib
-import LocalFieldReconstruction.ProPFiltration
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.ProPFiltration
 
 /-!
 # Restricting an isomorphism of maximal pro-`p` quotients to a finite Galois subextension
@@ -115,6 +117,8 @@ ramification filtrations, and the two fields have the same ramification index an
   Mathematics **67**, Springer, New York (1979).
 -/
 
+@[expose] public section
+
 open TauCeti TauCeti.LocalFieldsRamification IntermediateField
 open scoped ValuativeRel
 
@@ -223,16 +227,17 @@ theorem proPCorrespondingField_symm_proPCorrespondingField (hK : K ≤ maximalPE
 image. -/
 noncomputable def proPFixingSubgroupMapEquiv :
     proPFixingSubgroup K p ≃ₜ* proPFixingSubgroup (proPCorrespondingField g K) p where
-  toFun x := ⟨g x.1, (apply_mem_proPFixingSubgroup_proPCorrespondingField_iff g K x.1).2 x.2⟩
-  invFun y := ⟨g.symm y.1,
-    (apply_mem_proPFixingSubgroup_proPCorrespondingField_iff g K (g.symm y.1)).1
+  toFun x := ⟨g x.val,
+    (apply_mem_proPFixingSubgroup_proPCorrespondingField_iff g K x.val).2 x.property⟩
+  invFun y := ⟨g.symm y.val,
+    (apply_mem_proPFixingSubgroup_proPCorrespondingField_iff g K (g.symm y.val)).1
       ((congrArg (· ∈ proPFixingSubgroup (proPCorrespondingField g K) p)
-        (g.apply_symm_apply y.1)).mpr y.2)⟩
-  left_inv x := Subtype.ext (g.symm_apply_apply x.1)
-  right_inv y := Subtype.ext (g.apply_symm_apply y.1)
-  map_mul' x y := Subtype.ext (map_mul g x.1 y.1)
-  continuous_toFun := (g.continuous.comp continuous_subtype_val).subtype_mk _
-  continuous_invFun := (g.symm.continuous.comp continuous_subtype_val).subtype_mk _
+        (g.apply_symm_apply y.val)).mpr y.property)⟩
+  left_inv x := Subtype.ext (g.symm_apply_apply x.val)
+  right_inv y := Subtype.ext (g.apply_symm_apply y.val)
+  map_mul' x y := Subtype.ext (map_mul g x.val y.val)
+  continuous_toFun := (g.continuous.comp continuous_subtypeVal).subtype_mk _
+  continuous_invFun := (g.symm.continuous.comp continuous_subtypeVal).subtype_mk _
 
 end Correspondence
 
@@ -246,7 +251,7 @@ variable {E₀ E₁ : Type*} [Field E₀] [Field E₁] {p : ℕ}
 
 /-- The restrictions to `K` and to `proPCorrespondingField g K` have kernels the subgroups the two
 fields cut out, which `g` matches. -/
-private theorem map_ker_proPRestrictNormalHom (hK : K ≤ maximalPExtension E₀ p) :
+theorem map_ker_proPRestrictNormalHom (hK : K ≤ maximalPExtension E₀ p) :
     (proPRestrictNormalHom hK).ker.map ((g : ProPQuotient E₀ p ≃* ProPQuotient E₁ p) :
         ProPQuotient E₀ p →* ProPQuotient E₁ p) =
       (proPRestrictNormalHom (proPCorrespondingField_le_maximalPExtension g K)).ker := by
@@ -310,7 +315,7 @@ noncomputable def proPInclEquiv (hK : K ≤ maximalPExtension E₀ p) :
     ((proPIncl K p).codRestrict (proPFixingSubgroup K p)
       fun x ↦ (range_proPIncl K p).le ⟨x, rfl⟩)
     ⟨fun x y h ↦ injective_proPIncl hK (congrArg Subtype.val h), fun y ↦ by
-      obtain ⟨x, hx⟩ := (range_proPIncl K p).ge y.2
+      obtain ⟨x, hx⟩ := (range_proPIncl K p).ge y.property
       exact ⟨x, Subtype.ext hx⟩⟩
   have hf : Continuous f := (continuous_proPIncl K p).subtype_mk _
   { f with

@@ -1,8 +1,10 @@
-import Mathlib
-import LocalFieldReconstruction.AnalyticNormalization
-import LocalFieldReconstruction.AnalyticRigidity
-import LocalFieldReconstruction.AdmissibleArray
-import LocalFieldReconstruction.ArtinSchreierAutomorphism
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.AnalyticNormalization
+public import LocalFieldReconstruction.AnalyticRigidity
+public import LocalFieldReconstruction.AdmissibleArray
+public import LocalFieldReconstruction.ArtinSchreierAutomorphism
 
 /-!
 # Substitutions act by admissible automorphisms
@@ -80,6 +82,8 @@ coefficients, since the coefficients of index `0` of `substDual p ψ` are analyt
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 open scoped LaurentSeries
 

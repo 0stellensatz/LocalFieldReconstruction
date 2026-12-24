@@ -1,6 +1,8 @@
-import Mathlib
-import TauCeti.RingTheory.WordSeries.Basic
-import TauCeti.RingTheory.WordSeries.Filtration
+module
+
+public import Mathlib
+public import TauCeti.RingTheory.WordSeries.Basic
+public import TauCeti.RingTheory.WordSeries.Filtration
 
 /-!
 # Word series: coefficient maps, the coefficientwise topology, and units
@@ -31,6 +33,9 @@ Ceti's API for word series the first facts the paper uses of them.
 ## Main definitions
 
 * `TauCeti.WordSeries.map φ`: the ring homomorphism of word series applying `φ` to coefficients.
+* `TauCeti.WordSeries.WithPiTopology.coeffEquiv`,
+  `TauCeti.WordSeries.WithPiTopology.coeffHomeomorph`: a word series as the family of its
+  coefficients.
 * `TauCeti.WordSeries.WithPiTopology.instTopologicalSpace`: the product topology, scoped.
 * `TauCeti.WordSeries.geomSeries g`: the geometric series in `g`, by its coefficients.
 * `TauCeti.WordSeries.oneAddFiltration n`: the subgroup of the units congruent to `1` modulo
@@ -65,6 +70,10 @@ Ceti's API for word series the first facts the paper uses of them.
 * The topology is a scoped instance, enabled by `open scoped TauCeti.WordSeries.WithPiTopology`, so
   that no topology is imposed on word series globally, where another one, such as an adic topology,
   may be wanted.
+* The topology is carried over from `FreeMonoid ι → R` along `coeffEquiv`, not taken to be that of
+  the underlying function type: Tau Ceti does not expose the body of `TauCeti.WordSeries.coeff`, so
+  a module importing it cannot see that `coeff w f` is `f w`, and every statement about the
+  topology goes through `coeffHomeomorph`.
 * What the paper writes as the `n`-th power of its augmentation ideal J is to be read as
   `filtration n`, the closure of the ideal power `RingHom.ker constantCoeff ^ n`
   (`closure_pow_ker_constantCoeff`). With infinitely many letters the ideal power is in general
@@ -84,6 +93,8 @@ Ceti's API for word series the first facts the paper uses of them.
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
 
+@[expose] public section
+
 namespace TauCeti.WordSeries
 
 open Filter Topology
@@ -97,8 +108,8 @@ theorem coeff_sum [AddCommMonoid R] {α : Type*} (s : Finset α) (f : α → Wor
 
 /-- The coefficient of a difference of word series is the difference of their coefficients. -/
 @[simp] theorem coeff_sub [AddCommGroup R] (w : FreeMonoid ι) (f g : WordSeries ι R) :
-    coeff w (f - g) = coeff w f - coeff w g :=
-  rfl
+    coeff w (f - g) = coeff w f - coeff w g := by
+  rw [sub_eq_add_neg, coeff_add, coeff_neg, ← sub_eq_add_neg]
 
 /-! ## Coefficientwise maps -/
 
@@ -128,12 +139,12 @@ def map (φ : R →+* S) : WordSeries ι R →+* WordSeries ι S where
 /-- The coefficients of `map φ f` are the images under `φ` of those of `f`. -/
 @[simp] theorem coeff_map (φ : R →+* S) (w : FreeMonoid ι) (f : WordSeries ι R) :
     coeff w (map φ f) = φ (coeff w f) :=
-  rfl
+  coeff_mk _ w
 
 /-- The constant coefficient of `map φ f` is the image under `φ` of that of `f`. -/
 @[simp] theorem constantCoeff_map (φ : R →+* S) (f : WordSeries ι R) :
-    constantCoeff (map φ f) = φ (constantCoeff f) :=
-  rfl
+    constantCoeff (map φ f) = φ (constantCoeff f) := by
+  rw [constantCoeff_apply, constantCoeff_apply, coeff_map]
 
 /-- The coefficientwise map by the identity is the identity. -/
 @[simp] theorem map_id : map (RingHom.id R) = RingHom.id (WordSeries ι R) := by
@@ -155,12 +166,16 @@ coefficient. -/
   by_cases hv : v = w <;> simp [hv]
 
 /-- A coefficientwise map sends the constant series `C r` to `C (φ r)`. -/
-@[simp] theorem map_C (φ : R →+* S) (r : R) : map φ (C r : WordSeries ι R) = C (φ r) :=
-  map_monomial φ 1 r
+@[simp] theorem map_C (φ : R →+* S) (r : R) : map φ (C r : WordSeries ι R) = C (φ r) := by
+  classical
+  ext w
+  by_cases hw : w = 1 <;> simp [hw]
 
 /-- A coefficientwise map sends each letter to itself. -/
 @[simp] theorem map_X (φ : R →+* S) (i : ι) : map φ (X i : WordSeries ι R) = X i := by
-  rw [X, X, map_monomial, map_one]
+  classical
+  ext w
+  by_cases hw : w = FreeMonoid.of i <;> simp [hw]
 
 /-- Coefficientwise maps keep the filtration ideals. -/
 theorem map_mem_filtration (φ : R →+* S) {f : WordSeries ι R} {n : ℕ}
@@ -209,8 +224,13 @@ theorem monomial_mem_filtration {n : ℕ} (w : FreeMonoid ι) (r : R) (h : n ≤
   omega
 
 /-- Each letter lies in the augmentation ideal `filtration 1`. -/
-theorem X_mem_filtration_one (i : ι) : (X i : WordSeries ι R) ∈ filtration 1 :=
-  monomial_mem_filtration (FreeMonoid.of i) 1 (by simp)
+theorem X_mem_filtration_one (i : ι) : (X i : WordSeries ι R) ∈ filtration 1 := by
+  classical
+  rw [mem_filtration]
+  intro v hv
+  rw [coeff_X, ite_eq_right_iff]
+  rintro rfl
+  simp at hv
 
 /-- A monomial is its coefficient times the product of the letters of its word, in order. -/
 theorem monomial_eq_C_mul_prod_X (w : FreeMonoid ι) (r : R) :
@@ -266,54 +286,68 @@ section Topology
 
 variable [TopologicalSpace R]
 
+variable (ι R) in
+/-- A word series is the family of its coefficients: the bijection from `WordSeries ι R` onto
+`FreeMonoid ι → R`, with inverse `TauCeti.WordSeries.mk`. -/
+def coeffEquiv : WordSeries ι R ≃ (FreeMonoid ι → R) where
+  toFun f w := coeff w f
+  invFun := mk
+  left_inv := mk_coeff
+  right_inv f := funext (coeff_mk f)
+
 /-- The topology of coefficientwise convergence on word series, the product topology on
-`FreeMonoid ι → R`. -/
+`FreeMonoid ι → R` carried over by `TauCeti.WordSeries.WithPiTopology.coeffEquiv`. -/
 scoped instance instTopologicalSpace : TopologicalSpace (WordSeries ι R) :=
-  inferInstanceAs (TopologicalSpace (FreeMonoid ι → R))
+  .induced (coeffEquiv ι R) inferInstance
+
+variable (ι R) in
+/-- `TauCeti.WordSeries.WithPiTopology.coeffEquiv` as a homeomorphism. -/
+def coeffHomeomorph : WordSeries ι R ≃ₜ (FreeMonoid ι → R) :=
+  (coeffEquiv ι R).toHomeomorphOfIsInducing ⟨rfl⟩
 
 /-- Word series with coefficients in a `T0Space` form a `T0Space`. -/
 @[scoped instance]
 theorem instT0Space [T0Space R] : T0Space (WordSeries ι R) :=
-  Pi.instT0Space
+  (coeffHomeomorph ι R).isEmbedding.t0Space
 
 /-- Word series with coefficients in a `T2Space` form a `T2Space`. -/
 @[scoped instance]
 theorem instT2Space [T2Space R] : T2Space (WordSeries ι R) :=
-  Pi.t2Space
+  (coeffHomeomorph ι R).isEmbedding.t2Space
 
 /-- Word series with compact coefficients form a compact space, by Tychonoff's theorem. -/
 @[scoped instance]
 theorem instCompactSpace [CompactSpace R] : CompactSpace (WordSeries ι R) :=
-  Function.compactSpace
+  (coeffHomeomorph ι R).symm.compactSpace
 
 /-- Word series with totally disconnected coefficients form a totally disconnected space. -/
 @[scoped instance]
 theorem instTotallyDisconnectedSpace [TotallyDisconnectedSpace R] :
     TotallyDisconnectedSpace (WordSeries ι R) :=
-  Pi.totallyDisconnectedSpace
+  (coeffHomeomorph ι R).symm.totallyDisconnectedSpace
 
 variable (R) in
 /-- Each coefficient `TauCeti.WordSeries.coeff w` is continuous. -/
 @[fun_prop]
 theorem continuous_coeff (w : FreeMonoid ι) : Continuous (coeff (R := R) w) :=
-  continuous_pi_iff.mp continuous_id w
+  (continuous_apply w).comp (coeffHomeomorph ι R).continuous
 
 variable (R) in
 /-- The constant coefficient `TauCeti.WordSeries.constantCoeff` is continuous. -/
 theorem continuous_constantCoeff [Semiring R] :
     Continuous (constantCoeff (ι := ι) (R := R)) :=
-  continuous_coeff R 1
+  (continuous_coeff R 1).congr fun f ↦ (constantCoeff_apply f).symm
 
 /-- A family of word series converges if and only if each coefficient does. -/
 theorem tendsto_iff_coeff_tendsto {α : Type*} (f : α → WordSeries ι R) (u : Filter α)
     (g : WordSeries ι R) :
     Tendsto f u (𝓝 g) ↔ ∀ w, Tendsto (fun a ↦ coeff w (f a)) u (𝓝 (coeff w g)) :=
-  tendsto_pi_nhds
+  (coeffHomeomorph ι R).isInducing.tendsto_nhds_iff.trans tendsto_pi_nhds
 
 /-- A map into word series is continuous if and only if each coefficient of it is. -/
 theorem continuous_iff_continuous_coeff {Y : Type*} [TopologicalSpace Y]
     {g : Y → WordSeries ι R} : Continuous g ↔ ∀ w, Continuous fun x ↦ coeff w (g x) :=
-  continuous_pi_iff
+  (coeffHomeomorph ι R).isInducing.continuous_iff.trans continuous_pi_iff
 
 variable (ι R) in
 /-- Word series over a topological semiring form a topological semiring: each coefficient of a
@@ -336,8 +370,9 @@ variable (ι R) in
 theorem instIsTopologicalRing [Ring R] [IsTopologicalRing R] :
     IsTopologicalRing (WordSeries ι R) :=
   { instIsTopologicalSemiring ι R with
-    continuous_neg := continuous_iff_continuous_coeff.2 fun w ↦
-      (continuous_coeff R w).neg }
+    continuous_neg := continuous_iff_continuous_coeff.2 fun w ↦ by
+      simp only [coeff_neg]
+      exact (continuous_coeff R w).neg }
 
 /-- The embedding `TauCeti.WordSeries.C` of the coefficients as constant series is continuous. -/
 @[fun_prop]
@@ -352,7 +387,9 @@ theorem continuous_C [Semiring R] : Continuous (C (ι := ι) (R := R)) := by
 /-- A coefficientwise map by a continuous ring homomorphism is continuous. -/
 theorem continuous_map {S : Type*} [Semiring R] [Semiring S] [TopologicalSpace S]
     {φ : R →+* S} (hφ : Continuous φ) : Continuous (map (ι := ι) φ) :=
-  continuous_iff_continuous_coeff.2 fun w ↦ hφ.comp (continuous_coeff R w)
+  continuous_iff_continuous_coeff.2 fun w ↦ by
+    simp only [coeff_map]
+    exact hφ.comp (continuous_coeff R w)
 
 /-- The filtration ideals are closed, as the vanishing loci of coefficients. -/
 theorem isClosed_filtration [Semiring R] [T1Space R] (n : ℕ) :
@@ -485,7 +522,7 @@ noncomputable def geomSeries [Semiring R] (g : WordSeries ι R) : WordSeries ι 
 exponent at most the length of `w`. -/
 theorem coeff_geomSeries [Semiring R] (g : WordSeries ι R) (w : FreeMonoid ι) :
     coeff w (geomSeries g) = ∑ k ∈ Finset.range (w.toList.length + 1), coeff w (g ^ k) :=
-  rfl
+  coeff_mk _ w
 
 /-- Below degree `N`, the geometric series in a series without constant term agrees with its partial
 sum up to `g ^ (N - 1)`. -/

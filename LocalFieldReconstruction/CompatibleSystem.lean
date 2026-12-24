@@ -1,7 +1,9 @@
-import Mathlib
-import LocalFieldReconstruction.UnramifiedTowerDual
-import LocalFieldReconstruction.SpecialCoeff
-import LocalFieldReconstruction.AdmissibleArray
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.UnramifiedTowerDual
+public import LocalFieldReconstruction.SpecialCoeff
+public import LocalFieldReconstruction.AdmissibleArray
 
 /-!
 # Compatible systems of endomorphisms of the levels of the unramified tower
@@ -99,6 +101,8 @@ in the direction that constructs the limit ([Abrashkin 2010, Prop. 3.3][Abrashki
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 open Filter
@@ -195,7 +199,7 @@ def coeff (φ : CompatibleSystem Ω p N0) (s : ℕ) (a b : PrimeToPNat p) (n : Z
 algebraically closed field `Ω` and `N0 ≠ 0`. -/
 theorem coeff_mem (φ : CompatibleSystem Ω p N0) (s : ℕ) (a b : PrimeToPNat p)
     (n : ZMod (N0 * p ^ s)) : φ.coeff s a b n ∈ powFixedSubfield Ω p (N0 * p ^ s) :=
-  (levelCoeff p N0 (φ.toLinearMap s) a b n).2
+  (levelCoeff p N0 (φ.toLinearMap s) a b n).property
 
 /-- The arrays of two levels of a compatible system are compatible: for an algebraically closed
 field `Ω`, `N0 ≠ 0` and `s ≤ s'`, the coefficient of index `n` of level `s` is the sum of the

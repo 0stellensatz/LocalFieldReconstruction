@@ -1,5 +1,7 @@
-import Mathlib
-import LocalFieldReconstruction.ExplicitIdeal
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.ExplicitIdeal
 
 /-!
 # Automorphisms of Abrashkin's algebra preserving the explicit ideals
@@ -80,6 +82,8 @@ least `t` with `w ≤ p ^ t * b`. For `0 < w` it contains the extension of scala
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -200,7 +204,8 @@ theorem dCoeff_mem_wittKer_of_mem_levelIdeal {c₀ M n : ℕ}
     {w : FreeMonoid (DLetter p N0)} (hw : w.toList.length < n)
     (hS : ∀ x ∈ w.toList, x ∈ dLevel c₀) : dCoeff hN w g ∈ WittVector.wittKer p k M := by
   have h : (dEquiv hN).symm g ∈ levelIdeal (dLevel c₀) (WittVector.wittKer p k M) n := by
-    rwa [← comap_dEquiv_levelIdeal hN, Ideal.mem_comap, RingEquiv.apply_symm_apply]
+    rwa [← comap_dEquiv_levelIdeal hN, Ideal.mem_comap, RingEquiv.coe_toRingHom,
+      RingEquiv.apply_symm_apply]
   exact h w hw hS
 
 /-! ## Ideals cut out by conditions on the coefficients -/
@@ -261,7 +266,7 @@ theorem filtration_le_dCoeffIdeal {n : ℕ} (h : ∀ w, n ≤ w.toList.length �
   have hg' : (dEquiv hN).symm g ∈ filtration n :=
     (dEquiv_mem_filtration_iff hN).1 (by rwa [RingEquiv.apply_symm_apply])
   by_cases hw : w.toList.length < n
-  · rw [dCoeff, hg' w hw]; exact zero_mem _
+  · rw [dCoeff, (WordSeries.mem_filtration _ _).1 hg' w hw]; exact zero_mem _
   · exact mem_wittKer_of_natCast_le_zero (h w (not_lt.1 hw) ▸ hm) _
 
 /-- A series lying in `dCoeffIdeal hN e hsuf ⊔ L` for every level ideal `L` of level `3`, in the
@@ -350,7 +355,7 @@ theorem powIndex_eq_zero_iff {x : ℚ} {b : PrimeToPNat p} :
 /-- The exponents defining `linearIdeal hN w`: `⊤` at the empty word and at the letter
 `DLetter.zero`, `powIndex w b` at the letter `DLetter.mk b n`, and `0` at the words of length at
 least `2`. -/
-private def linearExponent (w : ℕ) (u : FreeMonoid (DLetter p N0)) : ℕ∞ :=
+def linearExponent (w : ℕ) (u : FreeMonoid (DLetter p N0)) : ℕ∞ :=
   match u.toList with
   | [] => ⊤
   | [Sum.inl (b, _)] => (powIndex (w : ℚ) b : ℕ)
@@ -364,7 +369,7 @@ private theorem linearExponent_eq_zero_of_two_le {w : ℕ} {u : FreeMonoid (DLet
   split <;> simp_all
 
 /-- `linearExponent w` at a product is at most its values at the two factors. -/
-private theorem linearExponent_mul_le (w : ℕ) (u u' : FreeMonoid (DLetter p N0)) :
+theorem linearExponent_mul_le (w : ℕ) (u u' : FreeMonoid (DLetter p N0)) :
     linearExponent w (u * u') ≤ linearExponent w u ∧
       linearExponent w (u * u') ≤ linearExponent w u' := by
   cases u with
@@ -523,7 +528,7 @@ def residueMatrix : ℕ → ℕ → k := fun a b ↦
 /-- At indices in Z(p), `residueMatrix hN f` is `residueArray hN f` at `m = 0`. -/
 theorem residueMatrix_coe (a b : PrimeToPNat p) :
     residueMatrix hN f a b = residueArray hN f a b 0 := by
-  rw [residueMatrix, dite_eq_left ⟨a.2, b.2⟩]
+  rw [residueMatrix, dite_eq_left ⟨a.property, b.property⟩]
   rfl
 
 /-- The entry of `residueMatrix hN f` at `1`, `1` is `residueArray hN f` at the element `1` of Z(p)
@@ -609,7 +614,8 @@ coefficient `0`. -/
 theorem dCoeff_one_baseChange_D (hf : PreservesExplicitIdeals hN f) (a : PrimeToPNat p)
     (n : ZMod N0) : dCoeff hN 1 (baseChange hN f.toAlgHom (D hN a n)) = 0 := by
   rw [dCoeff_one, constantCoeff_apply]
-  exact hf.baseChange_mem_filtration (D_mem_filtration_one hN a n) 1 Nat.one_pos
+  exact (WordSeries.mem_filtration _ _).1
+    (hf.baseChange_mem_filtration (D_mem_filtration_one hN a n)) 1 Nat.one_pos
 
 /-- If `f` preserves the explicit ideals, the image of the generator `D hN a n` lies in
 `linearIdeal hN a`: the generator lies in the extension of scalars of

@@ -1,7 +1,9 @@
-import Mathlib
-import LocalFieldReconstruction.AnalyticNormalization
-import LocalFieldReconstruction.MagnusArrayProduct
-import LocalFieldReconstruction.MagnusNormalizationStep
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.AnalyticNormalization
+public import LocalFieldReconstruction.MagnusArrayProduct
+public import LocalFieldReconstruction.MagnusNormalizationStep
 
 /-!
 # The residue matrix of an automorphism of Abrashkin's algebra is analytic near the diagonal
@@ -92,6 +94,8 @@ at the entries `c ≤ b` with `b < p ^ (N0 - 2)`.
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 open PowerSeries
 

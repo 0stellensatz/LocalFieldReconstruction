@@ -1,5 +1,7 @@
-import Mathlib
-import LocalFieldReconstruction.ArtinSchreierArray
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.ArtinSchreierArray
 
 /-!
 # The module of special coefficients
@@ -74,6 +76,8 @@ index `n` translate.
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -235,7 +239,7 @@ theorem specialGen_apply (a b : PrimeToPNat p) (n m : ℤ) :
     (specialGen p a n : SpecialCoeff p κ) b m = if b = a ∧ n = m then 1 else 0 := by
   by_cases h : b = a
   · subst h
-    simp [specialGen, Finsupp.single_apply]
+    simp [specialGen, Finsupp.single_apply, eq_comm]
   · simp [specialGen, h]
 
 variable (κ) in
@@ -244,9 +248,9 @@ For `ρ = 0`, it is the submodule that the generators $D^\infty_{an}$ with `n < 
 ([Abrashkin 2010, Prop. 3.2][Abrashkin2010]). -/
 def depthLT (ρ : ℤ) : Submodule κ (SpecialCoeff p κ) where
   carrier := {D | ∀ a n, ρ ≤ n → D a n = 0}
-  add_mem' hD hE a n hn := by rw [Pi.add_apply, Finsupp.add_apply, hD a n hn, hE a n hn, add_zero]
+  add_mem' hD hE a n hn := by rw [Pi.add_apply, add_apply, hD a n hn, hE a n hn, add_zero]
   zero_mem' _ _ _ := rfl
-  smul_mem' c D hD a n hn := by rw [Pi.smul_apply, Finsupp.smul_apply, hD a n hn, smul_zero]
+  smul_mem' c D hD a n hn := by rw [Pi.smul_apply, smul_apply, hD a n hn, smul_zero]
 
 variable {p} in
 /-- `D` lies in `depthLT p κ ρ` if and only if its coefficients of index `(a, n)` with `ρ ≤ n`
@@ -500,7 +504,7 @@ theorem arrayMap_apply_self {A : ColArray p κ}
       simp
     · simp [h]
   conv_lhs => rw [← hD, map_add]
-  rw [Pi.add_apply, Finsupp.add_apply]
+  rw [Pi.add_apply, add_apply]
   congr 1
   rw [arrayMap_apply, colMap_apply, Finsupp.sum, Finset.sum_eq_single (b, 0)]
   · simp
@@ -530,7 +534,7 @@ private theorem IsSpecialArray.apply_eq_zero (hA : IsSpecialArray p A) {D : Spec
     have hle : (am.1 : ℕ) ≤ b := (Nat.le_mul_of_pos_right _ (pow_pos hp.out.pos _)).trans
       (hA.1 b am.1 am.2 (Finsupp.mem_support_iff.1 ham))
     by_cases hab : am.1 = b
-    · rw [hab, Function.update_self, Finsupp.zero_apply, mul_zero]
+    · rw [hab, Function.update_self, zero_apply, mul_zero]
     · rw [Function.update_of_ne hab, ih am.1 (lt_of_le_of_ne hle fun h' ↦ hab (PrimeToPNat.ext h'))
         (le_trans hle hb) (n + am.2) (by omega), mul_zero]
   rw [h b hb n hn, h0, add_zero] at key
@@ -567,7 +571,7 @@ theorem IsSpecialArray.arrayMap_surjective (hA : IsSpecialArray p A) :
     · rw [dite_eq_left h, Function.update_of_ne (ne_of_lt (show a < b from h))]
   refine ⟨wf.fix G, funext fun b ↦ Finsupp.ext fun n ↦ ?_⟩
   rw [arrayMap_apply_self p hA.1, hE b, shiftTwist_apply, map_inv₀, Nat.cast_zero, add_zero,
-    mul_inv_cancel_left₀ ((frobeniusZPow κ p n).map_ne_zero_iff.2 (hA.2 b)), Finsupp.sub_apply,
+    mul_inv_cancel_left₀ ((frobeniusZPow κ p n).map_ne_zero_iff.2 (hA.2 b)), sub_apply,
     sub_add_cancel]
 
 /-- A special admissible endomorphism of the module of special coefficients is bijective. -/

@@ -1,7 +1,9 @@
-import Mathlib
-import TauCeti.Topology.Algebra.Nonarchimedean.LinearTopology
-import TauCeti.Topology.Algebra.Module.Compact
-import LocalFieldReconstruction.WordSeriesLevel
+module
+
+public import Mathlib
+public import TauCeti.Topology.Algebra.Nonarchimedean.LinearTopology
+public import TauCeti.Topology.Algebra.Module.Compact
+public import LocalFieldReconstruction.WordSeriesLevel
 
 /-!
 # Word series: evaluation in complete linearly topologized rings
@@ -85,6 +87,8 @@ Prop. 1.2 ([Abrashkin 2010, §1.3][Abrashkin2010]).
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
 
+@[expose] public section
+
 namespace TauCeti.WordSeries
 
 open Filter Topology
@@ -165,7 +169,7 @@ section Eval
 variable [CommRing R] [Ring S] [Algebra R S] [UniformSpace S] {y : ι → S}
 
 /-- The sum of the series defining the evaluation of a constant. -/
-private theorem tsum_coeff_algebraMap_smul_lift (r : R) :
+theorem tsum_coeff_algebraMap_smul_lift (r : R) :
     ∑' w, coeff w (algebraMap R (WordSeries ι R) r) • FreeMonoid.lift y w = algebraMap R S r := by
   rw [tsum_eq_single 1 fun w hw ↦ by simp [coeff_algebraMap, hw]]
   simp [Algebra.algebraMap_eq_smul_one]
@@ -185,7 +189,7 @@ variable [T2Space S]
 
 /-- The series defining the evaluation is multiplicative: the Cauchy product of the series of `f`
 and `g`, regrouped along the factorizations of each word, is the series of `f * g`. -/
-private theorem tsum_coeff_mul_smul_lift (hy : HasEval y) (f g : WordSeries ι R) :
+theorem tsum_coeff_mul_smul_lift (hy : HasEval y) (f g : WordSeries ι R) :
     ∑' w, coeff w (f * g) • FreeMonoid.lift y w =
       (∑' w, coeff w f • FreeMonoid.lift y w) * ∑' w, coeff w g • FreeMonoid.lift y w := by
   have := IsLinearTopology.nonarchimedeanRing S
@@ -200,7 +204,7 @@ private theorem tsum_coeff_mul_smul_lift (hy : HasEval y) (f g : WordSeries ι R
       ← Finset.sum_coe_sort (Finset.HasMulAntidiagonal.mulAntidiagonal w)]
     refine Finset.sum_congr rfl fun c _ ↦ ?_
     rw [Function.comp_apply, Finset.HasMulAntidiagonal.sigmaMulAntidiagonalEquivProd_apply,
-      smul_mul_smul_comm, ← map_mul, Finset.HasMulAntidiagonal.mem_mulAntidiagonal.mp c.2]
+      smul_mul_smul_comm, ← map_mul, Finset.HasMulAntidiagonal.mem_mulAntidiagonal.mp c.property]
   exact key.tsum_eq
 
 /-- The evaluation of word series at a family `y` satisfying `HasEval`: the homomorphism of
@@ -242,7 +246,9 @@ theorem hasSum_aeval (hy : HasEval y) (f : WordSeries ι R) :
 
 /-- The evaluation sends the letter `X x` to `y x`. -/
 @[simp] theorem aeval_X (hy : HasEval y) (x : ι) : aeval (R := R) hy (X x) = y x := by
-  rw [X, aeval_monomial, one_smul, FreeMonoid.lift_eval_of]
+  rw [show (X x : WordSeries ι R) = monomial (.of x) 1 from
+      ext fun w ↦ by rw [coeff_X, coeff_monomial],
+    aeval_monomial, one_smul, FreeMonoid.lift_eval_of]
 
 /-- The evaluation is natural in the target: composed with a continuous homomorphism of `R`-algebras
 `ψ`, the evaluation at `y` is the evaluation at the family of the images `ψ (y x)`. -/

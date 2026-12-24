@@ -86,18 +86,24 @@ When the answer turns out to be the other one, the target is restated as what wa
 
 ## File layout
 
-Every `.lean` file starts with `import Mathlib`, then its Tau Ceti imports, then the repo-local imports (each on its own line; never in the Challenge), then the module docstring:
+Every `.lean` file is a module of the module system, as Mathlib's and Tau Ceti's are: it starts with `module`, then `public import Mathlib`, then its Tau Ceti imports, then the repo-local imports (each on its own line; never in the Challenge), then the module docstring, then `@[expose] public section`, which makes every declaration of the file public and the bodies of its definitions visible to the files importing it:
 
 ```lean
-import Mathlib
-import TauCeti.NumberTheory.LocalField.Herbrand.AbsoluteFiltration
-import LocalFieldReconstruction.Basic
+module
+
+public import Mathlib
+public import TauCeti.NumberTheory.LocalField.Herbrand.AbsoluteFiltration
+public import LocalFieldReconstruction.Basic
 
 /-!
 # <title>
 ...
 -/
+
+@[expose] public section
 ```
+
+The Challenge, which carries no docstring, opens the section right after its imports.
 
 ## Building
 

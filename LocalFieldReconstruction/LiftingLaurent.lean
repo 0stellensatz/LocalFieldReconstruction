@@ -1,6 +1,8 @@
-import Mathlib
-import LocalFieldReconstruction.LaurentWitt
-import LocalFieldReconstruction.WittArtinSchreier
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.LaurentWitt
+public import LocalFieldReconstruction.WittArtinSchreier
 
 /-!
 # The Laurent series over the Witt vectors in the liftings
@@ -99,6 +101,8 @@ powers of `laurentSeriesLift p φ f` and of the Teichmüller representative of i
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 open Function
@@ -147,7 +151,7 @@ private theorem exists_eq_C_mul_of_forall_dvd {R : Type*} [CommRing R] {a : R} {
     exact hx ⟨h i, hne⟩
 
 /-- Truncating the coefficients of Laurent series over the Witt vectors is onto. -/
-private theorem mapRingHom_truncate_surjective (M : ℕ) :
+theorem mapRingHom_truncate_surjective (M : ℕ) :
     Surjective (HahnSeries.mapRingHom (Γ := ℤ) (WittVector.truncate (p := p) (R := k) M)) :=
   fun x ↦ RingHom.mem_rangeS.1 (HahnSeries.mem_map_rangeS.2 fun g ↦
     RingHom.mem_rangeS.2 (WittVector.truncate_surjective p M k (x.coeff g)))
@@ -292,7 +296,7 @@ theorem liftingQuotRingHom_id_laurentSeriesLiftQuot {L : Subfield Ω} {t : Ω}
 /-! ## The constants -/
 
 /-- The constants lying in `wittKer p k M` go to `0` in the lifting modulo `p ^ M`. -/
-private theorem ker_truncate_le (M : ℕ) :
+theorem ker_truncate_le (M : ℕ) :
     RingHom.ker (WittVector.truncate (p := p) (R := k) M) ≤
       RingHom.ker ((laurentSeriesLiftQuot p φ M).comp HahnSeries.C) := fun w hw ↦ by
   rw [RingHom.mem_ker, RingHom.comp_apply, laurentSeriesLiftQuot_apply, liftingQuotMk_eq_zero_iff]
@@ -355,7 +359,7 @@ theorem laurentSeriesLift_mem_wittKer_iff {f : (𝕎 k)⸨X⸩} {M : ℕ} :
 
 /-- The Laurent series whose coefficients have vanishing truncations go to `0` in the lifting modulo
 `p ^ M`. -/
-private theorem ker_mapRingHom_truncate_le (M : ℕ) :
+theorem ker_mapRingHom_truncate_le (M : ℕ) :
     RingHom.ker (HahnSeries.mapRingHom (Γ := ℤ) (WittVector.truncate (p := p) (R := k) M)) ≤
       RingHom.ker (laurentSeriesLiftQuot p φ M) := fun f hf ↦ by
   rw [RingHom.mem_ker, laurentSeriesLiftQuot_apply, liftingQuotMk_eq_zero_iff]

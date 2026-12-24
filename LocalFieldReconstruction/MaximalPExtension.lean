@@ -1,7 +1,9 @@
-import Mathlib
-import TauCeti.Topology.Algebra.Group.Profinite.MaximalProP
-import LocalFieldReconstruction.Compatibility
-import LocalFieldReconstruction.Subextension
+module
+
+public import Mathlib
+public import TauCeti.Topology.Algebra.Group.Profinite.MaximalProP
+public import LocalFieldReconstruction.Compatibility
+public import LocalFieldReconstruction.Subextension
 
 /-!
 # The maximal `p`-extension of a field
@@ -68,6 +70,8 @@ fixing subgroup is `proPKernel K p`, which is closed; it is Galois over `K`, wit
 * [NeukirchEtAl2008] J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
   Grundlehren der Mathematischen Wissenschaften **323**, Springer, Berlin (2008).
 -/
+
+@[expose] public section
 
 namespace LocalFieldReconstruction
 

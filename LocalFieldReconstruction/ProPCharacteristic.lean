@@ -1,8 +1,10 @@
-import Mathlib
-import TauCeti.NumberTheory.LocalField.ProP.Rank
-import LocalFieldReconstruction.Reduction
-import LocalFieldReconstruction.ArtinSchreierRank
-import LocalFieldReconstruction.ProPAutomorphism
+module
+
+public import Mathlib
+public import TauCeti.NumberTheory.LocalField.ProP.Rank
+public import LocalFieldReconstruction.Reduction
+public import LocalFieldReconstruction.ArtinSchreierRank
+public import LocalFieldReconstruction.ProPAutomorphism
 
 /-!
 # The characteristic of a local field from its maximal pro-`p` quotient
@@ -69,6 +71,8 @@ follows from its case for the filtration-preserving automorphisms of `ProPQuotie
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
 
+@[expose] public section
+
 open ValuativeRel
 
 namespace LocalFieldReconstruction
@@ -105,7 +109,7 @@ variable (K : Type*) [Field K] (p : ℕ)
 Ceti to `ProPQuotient K p` that the identity of `Field.absoluteGaloisGroup K` induces: the two
 groups are the quotients of `Field.absoluteGaloisGroup K` by two subgroups that
 `LocalFieldReconstruction.proPKernel_eq_tauCeti` proves equal. -/
-private noncomputable def proPQuotientOfTauCeti :
+noncomputable def proPQuotientOfTauCeti :
     TauCeti.absoluteGaloisGroupProP p K →* ProPQuotient K p :=
   QuotientGroup.map _ _ (MonoidHom.id _)
     (le_of_eq (by rw [Subgroup.comap_id, proPKernel_eq_tauCeti]))

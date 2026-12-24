@@ -1,8 +1,10 @@
-import Mathlib
-import TauCeti.Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.Module
-import TauCeti.Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.Map
-import LocalFieldReconstruction.CompletedGroupAlgebraEval
-import LocalFieldReconstruction.MagnusGenerators
+module
+
+public import Mathlib
+public import TauCeti.Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.Module
+public import TauCeti.Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.Map
+public import LocalFieldReconstruction.CompletedGroupAlgebraEval
+public import LocalFieldReconstruction.MagnusGenerators
 
 /-!
 # The completed group algebra of a pro-`p` group with a Magnus embedding
@@ -82,6 +84,8 @@ onto the word series, and derives parts (a) and (d) of [Abrashkin 2010, Prop. 1.
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
 
+@[expose] public section
+
 namespace LocalFieldReconstruction
 
 open Filter Topology
@@ -126,13 +130,13 @@ variable {Γ : Type*} [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup Γ] [
   (ρ : Γ →* (WordSeries ι ℤ_[p])ˣ)
 
 /-- The action of `Γ` on word series by left multiplication by the `ρ γ`. It is not an instance. -/
-private noncomputable abbrev magnusAction : DistribMulAction Γ (WordSeries ι ℤ_[p]) :=
+noncomputable abbrev magnusAction : DistribMulAction Γ (WordSeries ι ℤ_[p]) :=
   DistribMulAction.compHom _ ρ
 
 /-- The action of `completedGroupAlgebra ℤ_[p] Γ` on word series extending the left multiplication
 by the `ρ γ`, for `ρ` continuous: Tau Ceti's `TauCeti.IsCompactModule.completedSMul` for the compact
 module of word series. -/
-private noncomputable def magnusSMul (hρ : Continuous fun γ ↦ (ρ γ : WordSeries ι ℤ_[p]))
+noncomputable def magnusSMul (hρ : Continuous fun γ ↦ (ρ γ : WordSeries ι ℤ_[p]))
     (x : completedGroupAlgebra ℤ_[p] Γ) (a : WordSeries ι ℤ_[p]) : WordSeries ι ℤ_[p] :=
   letI := magnusAction ρ
   haveI : SMulCommClass Γ ℤ_[p] (WordSeries ι ℤ_[p]) :=
@@ -150,7 +154,7 @@ private theorem magnusSMul_of (γ : Γ) (a : WordSeries ι ℤ_[p]) :
   haveI : ContinuousSMul Γ (WordSeries ι ℤ_[p]) := ⟨(hρ.comp continuous_fst).mul continuous_snd⟩
   (TauCeti.WordSeries.WithPiTopology.isCompactModule (ι := ι) (R := ℤ_[p])).completedSMul_of γ a
 
-private theorem magnusSMul_one (a : WordSeries ι ℤ_[p]) : magnusSMul ρ hρ 1 a = a :=
+theorem magnusSMul_one (a : WordSeries ι ℤ_[p]) : magnusSMul ρ hρ 1 a = a :=
   letI := magnusAction ρ
   haveI : SMulCommClass Γ ℤ_[p] (WordSeries ι ℤ_[p]) :=
     ⟨fun γ r a ↦ mul_smul_comm r (ρ γ : WordSeries ι ℤ_[p]) a⟩
@@ -165,7 +169,7 @@ private theorem magnusSMul_mul (x y : completedGroupAlgebra ℤ_[p] Γ) (a : Wor
   haveI : ContinuousSMul Γ (WordSeries ι ℤ_[p]) := ⟨(hρ.comp continuous_fst).mul continuous_snd⟩
   (TauCeti.WordSeries.WithPiTopology.isCompactModule (ι := ι) (R := ℤ_[p])).mul_completedSMul x y a
 
-private theorem magnusSMul_add (x y : completedGroupAlgebra ℤ_[p] Γ) (a : WordSeries ι ℤ_[p]) :
+theorem magnusSMul_add (x y : completedGroupAlgebra ℤ_[p] Γ) (a : WordSeries ι ℤ_[p]) :
     magnusSMul ρ hρ (x + y) a = magnusSMul ρ hρ x a + magnusSMul ρ hρ y a :=
   letI := magnusAction ρ
   haveI : SMulCommClass Γ ℤ_[p] (WordSeries ι ℤ_[p]) :=
@@ -173,7 +177,7 @@ private theorem magnusSMul_add (x y : completedGroupAlgebra ℤ_[p] Γ) (a : Wor
   haveI : ContinuousSMul Γ (WordSeries ι ℤ_[p]) := ⟨(hρ.comp continuous_fst).mul continuous_snd⟩
   (TauCeti.WordSeries.WithPiTopology.isCompactModule (ι := ι) (R := ℤ_[p])).add_completedSMul x y a
 
-private theorem magnusSMul_smul (r : ℤ_[p]) (x : completedGroupAlgebra ℤ_[p] Γ)
+theorem magnusSMul_smul (r : ℤ_[p]) (x : completedGroupAlgebra ℤ_[p] Γ)
     (a : WordSeries ι ℤ_[p]) : magnusSMul ρ hρ (r • x) a = r • magnusSMul ρ hρ x a :=
   letI := magnusAction ρ
   haveI : SMulCommClass Γ ℤ_[p] (WordSeries ι ℤ_[p]) :=
@@ -201,7 +205,7 @@ private theorem continuous_magnusSMul (a : WordSeries ι ℤ_[p]) :
 
 /-- The action of `completedGroupAlgebra ℤ_[p] Γ` on a fixed word series, as a `ℤ_[p]`-linear
 map. -/
-private noncomputable def magnusSMulLinear (a : WordSeries ι ℤ_[p]) :
+noncomputable def magnusSMulLinear (a : WordSeries ι ℤ_[p]) :
     completedGroupAlgebra ℤ_[p] Γ →ₗ[ℤ_[p]] WordSeries ι ℤ_[p] where
   toFun x := magnusSMul ρ hρ x a
   map_add' x y := magnusSMul_add hρ x y a
@@ -587,16 +591,19 @@ theorem map_magnusIdeal_magnusAlgEquiv
     (hρ : IsMagnusEmbedding ρ) (hρ' : IsMagnusEmbedding ρ')
     (hΓ : IsProP p Γ) (hΓ' : IsProP p Γ')
     (g : Γ ≃ₜ* Γ') (H : Subgroup Γ) :
-    (magnusIdeal ρ H).map (magnusAlgEquiv hρ hρ' hΓ hΓ' g) =
+    (magnusIdeal ρ H).map
+      (magnusAlgEquiv hρ hρ' hΓ hΓ' g : WordSeries ι ℤ_[p] →+* WordSeries ι ℤ_[p]) =
       magnusIdeal ρ' (H.map (g : Γ →* Γ')) := by
   refine le_antisymm (Ideal.map_le_iff_le_comap.2 ((magnusIdeal_le_iff ρ
-    (𝔍 := (magnusIdeal ρ' (H.map (g : Γ →* Γ'))).comap (magnusAlgEquiv hρ hρ' hΓ hΓ' g))
+    (𝔍 := (magnusIdeal ρ' (H.map (g : Γ →* Γ'))).comap
+      (magnusAlgEquiv hρ hρ' hΓ hΓ' g : WordSeries ι ℤ_[p] →+* WordSeries ι ℤ_[p]))
     ((isClosed_magnusIdeal ρ' _).preimage (continuous_magnusAlgEquiv hρ hρ' hΓ hΓ' g))).2
     fun γ hγ ↦ ?_)) fun y hy ↦ ?_
-  · rw [Ideal.mem_comap, map_sub, map_one, magnusAlgEquiv_apply_magnusEmbedding]
+  · rw [Ideal.mem_comap, RingHom.coe_coe, map_sub, map_one, magnusAlgEquiv_apply_magnusEmbedding]
     exact sub_one_mem_magnusIdeal ρ' (Subgroup.mem_map_of_mem _ hγ)
   have h : magnusIdeal ρ' (H.map (g : Γ →* Γ')) ≤
-      (magnusIdeal ρ H).comap (magnusAlgEquiv hρ hρ' hΓ hΓ' g).symm := by
+      (magnusIdeal ρ H).comap
+        ((magnusAlgEquiv hρ hρ' hΓ hΓ' g).symm : WordSeries ι ℤ_[p] →+* WordSeries ι ℤ_[p]) := by
     refine (magnusIdeal_le_iff ρ' ((isClosed_magnusIdeal ρ H).preimage
       (continuous_magnusAlgEquiv_symm hρ hρ' hΓ hΓ' g))).2 fun γ' hγ' ↦ ?_
     obtain ⟨γ, hγ, rfl⟩ := Subgroup.mem_map.1 hγ'
@@ -617,8 +624,11 @@ theorem map_filtration_magnusAlgEquiv
     (hρ : IsMagnusEmbedding ρ) (hρ' : IsMagnusEmbedding ρ')
     (hΓ : IsProP p Γ) (hΓ' : IsProP p Γ')
     (g : Γ ≃ₜ* Γ') (n : ℕ) :
-    (filtration n).map (magnusAlgEquiv hρ hρ' hΓ hΓ' g) = filtration n := by
-  have h₁ : (filtration 1).map (magnusAlgEquiv hρ hρ' hΓ hΓ' g) =
+    (filtration n).map
+      (magnusAlgEquiv hρ hρ' hΓ hΓ' g : WordSeries ι ℤ_[p] →+* WordSeries ι ℤ_[p]) =
+      filtration n := by
+  have h₁ : (filtration 1).map
+      (magnusAlgEquiv hρ hρ' hΓ hΓ' g : WordSeries ι ℤ_[p] →+* WordSeries ι ℤ_[p]) =
       filtration (ι := ι) (R := ℤ_[p]) 1 := by
     have h := map_magnusIdeal_magnusAlgEquiv hρ hρ' hΓ hΓ' g ⊤
     rwa [magnusIdeal_top hρ hΓ, Subgroup.map_top_of_surjective _ g.surjective,
@@ -627,11 +637,13 @@ theorem map_filtration_magnusAlgEquiv
     rw [← h₁]
     exact Ideal.mem_map_of_mem _ (TauCeti.WordSeries.X_mem_filtration_one x)
   have hX' : ∀ x, (magnusAlgEquiv hρ hρ' hΓ hΓ' g).symm (X x) ∈ filtration 1 := fun x ↦ by
-    have hx : X x ∈ (filtration 1).map (magnusAlgEquiv hρ hρ' hΓ hΓ' g) := by
+    have hx : X x ∈ (filtration 1).map
+      (magnusAlgEquiv hρ hρ' hΓ hΓ' g : WordSeries ι ℤ_[p] →+* WordSeries ι ℤ_[p]) := by
       rw [h₁]
       exact TauCeti.WordSeries.X_mem_filtration_one x
-    obtain ⟨z, hz, hzx⟩ := (Ideal.mem_map_of_equiv _ _).1 hx
-    rw [← hzx, AlgEquiv.symm_apply_apply]
+    obtain ⟨z, hz, hzx⟩ :=
+      (Ideal.mem_map_of_equiv (magnusAlgEquiv hρ hρ' hΓ hΓ' g).toRingEquiv _).1 hx
+    rw [← hzx, AlgEquiv.coe_toRingEquiv, AlgEquiv.symm_apply_apply]
     exact hz
   refine le_antisymm (Ideal.map_le_iff_le_comap.2 fun f hf ↦
     TauCeti.WordSeries.WithPiTopology.apply_mem_filtration_of_continuous

@@ -1,9 +1,11 @@
-import Mathlib
-import TauCeti.NumberTheory.LocalField.Unramified.Existence
-import TauCeti.NumberTheory.LocalField.Eisenstein.TotallyRamified
-import TauCeti.NumberTheory.LocalField.FiniteExtension.IntermediateField
-import LocalFieldReconstruction.AuxField
-import LocalFieldReconstruction.AdditiveArtinSchreier
+module
+
+public import Mathlib
+public import TauCeti.NumberTheory.LocalField.Unramified.Existence
+public import TauCeti.NumberTheory.LocalField.Eisenstein.TotallyRamified
+public import TauCeti.NumberTheory.LocalField.FiniteExtension.IntermediateField
+public import LocalFieldReconstruction.AuxField
+public import LocalFieldReconstruction.AdditiveArtinSchreier
 
 /-!
 # The Galois tower of the auxiliary field
@@ -127,6 +129,8 @@ over K₁ from the two explicit layers K″ / K′ (Kummer) and M′ / K″ (add
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
 
+@[expose] public section
+
 open ValuativeRel Polynomial TauCeti IntermediateField
 open scoped IntermediateField
 
@@ -229,7 +233,7 @@ theorem additivePolynomial_auxV :
     refine Finset.prod_dvd_of_coprime
       ((pairwise_coprime_X_sub_C Subtype.val_injective).set_pairwise _) fun v _ ↦ ?_
     rw [dvd_iff_isRoot, IsRoot.def]
-    simpa using (mem_auxV.1 v.2)
+    simpa using (mem_auxV.1 v.property)
   · rw [AddSubgroup.natDegree_additivePolynomial, card_auxV, natDegree_auxVPoly]
 
 variable {K P}
@@ -421,7 +425,7 @@ theorem mem_auxK''_of_mem_auxV {v : Ω} (hv : v ∈ auxV K P) : v ∈ auxK'' π 
 
 omit [TopologicalSpace K] [IsNonarchimedeanLocalField K] in
 /-- The polynomial X ^ `P.q` - `P.mstar` X - `auxU0 π P ^ (-(P.m : ℤ))` over `Ω` is not constant. -/
-private theorem degree_auxUPoly_ne_zero :
+theorem degree_auxUPoly_ne_zero :
     (X ^ P.q + C (-(P.mstar : Ω)) * X - C (auxU0 π P ^ (-(P.m : ℤ)))).degree ≠ 0 := by
   have hm : (X ^ P.q + C (-(P.mstar : Ω)) * X - C (auxU0 π P ^ (-(P.m : ℤ)))).natDegree = P.q := by
     rw [natDegree_sub_C, natDegree_auxVPoly]
@@ -482,7 +486,7 @@ noncomputable def auxVK'' : AddSubgroup (auxK'' π P) :=
 
 /-- The space `auxVK'' π P` is finite, as `auxV K P` is. -/
 instance : Finite (auxVK'' π P) :=
-  Finite.of_injective (fun x : auxVK'' π P ↦ (⟨(x : auxK'' π P), x.2⟩ : auxV K P))
+  Finite.of_injective (fun x : auxVK'' π P ↦ (⟨(x : auxK'' π P), x.property⟩ : auxV K P))
     fun _ _ h ↦ Subtype.ext (Subtype.ext (congrArg (fun v : auxV K P ↦ (v : Ω)) h))
 
 /-- The `Fintype` structure on `auxVK'' π P` that the additive Artin–Schreier lemmas use. -/
@@ -516,7 +520,7 @@ theorem aeval_auxU_additivePolynomial :
   exact auxU_spec π P
 
 /-- The equation of `auxU π P`, inside M′ over K″. -/
-private theorem aeval_auxU_extendScalars :
+theorem aeval_auxU_extendScalars :
     aeval (⟨auxU π P, auxU_mem_auxM' π P⟩ : extendScalars (auxK''_le_auxM' π P))
         (auxVK'' π P).additivePolynomial =
       algebraMap (auxK'' π P) (extendScalars (auxK''_le_auxM' π P))
@@ -527,7 +531,7 @@ private theorem aeval_auxU_extendScalars :
     ⟨auxU0 π P, auxU0_mem_auxK'' π P⟩ _).symm
 
 /-- The element `auxU π P` generates M′ over K″. -/
-private theorem adjoin_auxU_extendScalars :
+theorem adjoin_auxU_extendScalars :
     (auxK'' π P)⟮(⟨auxU π P, auxU_mem_auxM' π P⟩ : extendScalars (auxK''_le_auxM' π P))⟯ = ⊤ := by
   apply map_injective (extendScalars (auxK''_le_auxM' π P)).val
   rw [adjoin_map, Set.image_singleton, ← AlgHom.fieldRange_eq_map, fieldRange_val]
@@ -685,7 +689,7 @@ private theorem kummer_auxK'' :
     rw [AlgHom.mem_fieldRange]
     change x ∈ (adjoin (auxK' K P) {auxU0 π P}).restrictScalars K ↔ _
     rw [restrictScalars_adjoin_eq_sup]
-    exact ⟨fun h ↦ ⟨⟨x, h⟩, rfl⟩, fun ⟨y, hy⟩ ↦ hy ▸ y.2⟩
+    exact ⟨fun h ↦ ⟨⟨x, h⟩, rfl⟩, fun ⟨y, hy⟩ ↦ hy ▸ y.property⟩
   refine ⟨irreducible_of_pow_eq_algebraMap hπ P.n_pos hu hgen, ?_⟩
   rw [← Module.finrank_mul_finrank K (auxK' K P) (auxK'' π P), finrank_auxK',
     finrank_eq_of_pow_eq_algebraMap hπ P.n_pos hu hgen]
@@ -1006,15 +1010,15 @@ theorem finrank_auxM'_fieldRange_auxEmbedding :
 
 /-- For intermediate fields `E ≤ N` and `F ≤ N` of `Ω`, the field `N` as an extension of `E` and
 the field `N` as an extension of `F` are isomorphic over `K`. -/
-private def extendScalarsAlgEquiv {E F N : IntermediateField K Ω} (hE : E ≤ N) (hF : F ≤ N) :
+def extendScalarsAlgEquiv {E F N : IntermediateField K Ω} (hE : E ≤ N) (hF : F ≤ N) :
     extendScalars hE ≃ₐ[K] extendScalars hF where
-  toFun x := ⟨x, x.2⟩
-  invFun x := ⟨x, x.2⟩
+  toFun x := ⟨x, x.property⟩
+  invFun x := ⟨x, x.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   map_mul' _ _ := rfl
   map_add' _ _ := rfl
-  commutes' _ := rfl
+  map_smul' _ _ := rfl
 
 /-! ### The ramification of M′ over E₁ -/
 

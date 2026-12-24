@@ -1,7 +1,9 @@
-import Mathlib
-import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Map
-import TauCeti.NumberTheory.LocalField.Herbrand.AbsoluteFiltration
-import TauCeti.NumberTheory.LocalField.Herbrand.UpperQuotient
+module
+
+public import Mathlib
+public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Map
+public import TauCeti.NumberTheory.LocalField.Herbrand.AbsoluteFiltration
+public import TauCeti.NumberTheory.LocalField.Herbrand.UpperQuotient
 
 /-!
 # The upper ramification groups of a finite Galois extension in the absolute Galois group
@@ -72,6 +74,8 @@ isomorphism over `K`, along which upper ramification groups transport
 * [Serre1979] J.-P. Serre, *Local Fields*, translated by M. J. Greenberg, Graduate Texts in
   Mathematics **67**, Springer, New York (1979).
 -/
+
+@[expose] public section
 
 open IntermediateField TauCeti TauCeti.LocalFieldsRamification
 
@@ -177,13 +181,13 @@ private theorem exists_finiteGaloisIntermediateField_forall_mem_iff
       ∀ x, x ∈ N.toIntermediateField ↔ x ∈ M.toIntermediateField := by
   let N : IntermediateField L Ω := M.toIntermediateField.toSubfield.toIntermediateField hM
   let φ : N ≃ₐ[K] M :=
-    { toFun := fun x ↦ ⟨x, x.2⟩
-      invFun := fun x ↦ ⟨x, x.2⟩
+    { toFun := fun x ↦ ⟨x, x.property⟩
+      invFun := fun x ↦ ⟨x, x.property⟩
       left_inv := fun _ ↦ rfl
       right_inv := fun _ ↦ rfl
       map_mul' := fun _ _ ↦ rfl
       map_add' := fun _ _ ↦ rfl
-      commutes' := fun _ ↦ rfl }
+      map_smul' := fun _ _ ↦ rfl }
   have : Module.Finite K N := Module.Finite.equiv φ.symm.toLinearEquiv
   have : Module.Finite L N := Module.Finite.of_restrictScalars_finite K L N
   have : IsGalois K N := φ.transfer_galois.2 inferInstance
@@ -208,13 +212,13 @@ theorem restrictNormal_restrictScalars_mem_finiteGaloisUpperRamificationGroup_if
       AlgEquiv.restrictNormal g N ∈
         finiteGaloisUpperRamificationGroup L Ω N (inverseHerbrand K L v) := by
   let φ : N ≃ₐ[K] M :=
-    { toFun := fun x ↦ ⟨x, (hNM x).1 x.2⟩
-      invFun := fun x ↦ ⟨x, (hNM x).2 x.2⟩
+    { toFun := fun x ↦ ⟨x, (hNM x).1 x.property⟩
+      invFun := fun x ↦ ⟨x, (hNM x).2 x.property⟩
       left_inv := fun _ ↦ rfl
       right_inv := fun _ ↦ rfl
       map_mul' := fun _ _ ↦ rfl
       map_add' := fun _ _ ↦ rfl
-      commutes' := fun _ ↦ rfl }
+      map_smul' := fun _ _ ↦ rfl }
   have : Module.Finite K N := Module.Finite.trans L N
   have : IsGalois K N := φ.transfer_galois.2 inferInstance
   -- the local-field structure on `M` induced from `K`
@@ -237,7 +241,7 @@ theorem restrictNormal_restrictScalars_mem_finiteGaloisUpperRamificationGroup_if
   refine AlgEquiv.ext fun y ↦ Subtype.ext ?_
   rw [AlgEquiv.autCongr_apply, AlgEquiv.trans_apply, AlgEquiv.trans_apply,
     AlgEquiv.restrictNormal_apply]
-  exact AlgEquiv.restrictNormal_apply N.toIntermediateField g ⟨y, (hNM y).2 y.2⟩
+  exact AlgEquiv.restrictNormal_apply N.toIntermediateField g ⟨y, (hNM y).2 y.property⟩
 
 /-- The upper filtration of `Gal(Ω/L)` is the trace of that of `Gal(Ω/K)`: for a normal extension
 `Ω` of `K` containing `L`, an automorphism `g` of `Ω` over `L` restricts, on every finite Galois

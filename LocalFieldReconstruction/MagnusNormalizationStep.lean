@@ -1,5 +1,7 @@
-import Mathlib
-import LocalFieldReconstruction.MagnusAdmissible
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.MagnusAdmissible
 
 /-!
 # The vanishing of the next diagonal of the residue matrix of an automorphism
@@ -68,6 +70,8 @@ entries is obtained there by composing `f` with an automorphism of the field.
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 namespace LocalFieldReconstruction
 

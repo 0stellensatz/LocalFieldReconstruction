@@ -1,8 +1,10 @@
-import Mathlib
-import TauCeti.RingTheory.LaurentSeries.Primitive
-import TauCeti.RingTheory.LaurentSeries.Cartier
-import TauCeti.RingTheory.LaurentSeries.Derivative
-import LocalFieldReconstruction.ArtinSchreier
+module
+
+public import Mathlib
+public import TauCeti.RingTheory.LaurentSeries.Primitive
+public import TauCeti.RingTheory.LaurentSeries.Cartier
+public import TauCeti.RingTheory.LaurentSeries.Derivative
+public import LocalFieldReconstruction.ArtinSchreier
 
 /-!
 # Cartier's identity for Laurent series
@@ -66,6 +68,8 @@ field extension commutes with the `p`-th power map.
   Translations of Mathematical Monographs **121**, American Mathematical Society (2002).
 -/
 
+@[expose] public section
+
 open HahnSeries
 open scoped LaurentSeries PowerSeries
 
@@ -86,10 +90,14 @@ theorem exists_derivative_eq_iff (ψ : κ⸨X⸩) :
     rw [LaurentSeries.coeff_derivative_sub_one, zsmul_eq_mul, Int.cast_mul, Int.cast_natCast,
       CharP.cast_eq_zero, zero_mul, zero_mul]
   · intro h
-    refine ⟨TauCeti.laurentSeriesPrimitive κ ψ, ?_⟩
+    -- termwise integration, dividing in `κ`: zero where `p ∣ n`, which `h` makes harmless
+    have hb : BddBelow (Function.support fun n : ℤ ↦ ψ.coeff (n - 1) / n) :=
+      ⟨ψ.order + 1, fun n hn ↦ by
+        contrapose! hn
+        simp [Function.mem_support, coeff_eq_zero_of_lt_order (by omega : n - 1 < ψ.order)]⟩
+    refine ⟨ofSuppBddBelow _ hb, ?_⟩
     ext n
-    rw [LaurentSeries.coeff_derivative, TauCeti.coeff_laurentSeriesPrimitive,
-      add_sub_cancel_right, zsmul_eq_mul]
+    rw [LaurentSeries.coeff_derivative, coeff_ofSuppBddBelow, add_sub_cancel_right, zsmul_eq_mul]
     by_cases hn : ((n + 1 : ℤ) : κ) = 0
     · obtain ⟨m, hm⟩ := (CharP.intCast_eq_zero_iff κ p _).mp hn
       rw [hn, zero_mul, eq_sub_of_add_eq hm, h]

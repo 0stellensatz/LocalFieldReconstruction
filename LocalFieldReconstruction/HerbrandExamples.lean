@@ -1,6 +1,8 @@
-import Mathlib
-import LocalFieldReconstruction.ArtinSchreierBreak
-import LocalFieldReconstruction.Restriction
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.ArtinSchreierBreak
+public import LocalFieldReconstruction.Restriction
 
 /-!
 # Herbrand functions of extensions with few ramification breaks
@@ -91,6 +93,8 @@ of index `w` is trivial, the upper ramification group of `K` of index `w` fixes 
 * [Serre1979] J.-P. Serre, *Local Fields*, translated by M. J. Greenberg, Graduate Texts in
   Mathematics **67**, Springer, New York (1979).
 -/
+
+@[expose] public section
 
 open ValuativeRel TauCeti TauCeti.LocalFieldsRamification
 

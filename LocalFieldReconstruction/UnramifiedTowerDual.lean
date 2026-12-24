@@ -1,7 +1,9 @@
-import Mathlib
-import LocalFieldReconstruction.ArtinSchreierPoleFiltration
-import LocalFieldReconstruction.ConstantField
-import LocalFieldReconstruction.ArtinSchreierArray
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.ArtinSchreierPoleFiltration
+public import LocalFieldReconstruction.ConstantField
+public import LocalFieldReconstruction.ArtinSchreierArray
 
 /-!
 # The unramified tower of a Laurent series field, on the Artin–Schreier side
@@ -88,6 +90,8 @@ quotient of level `s` has an array of coefficients `levelCoeff p N0 φ a b n`, w
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 open scoped LaurentSeries
@@ -134,7 +138,7 @@ theorem powFixedSubfield_mul_pow_le {s s' : ℕ} (h : s ≤ s') :
 `x ^ p ^ i` depends only on the class of `i` modulo `N0 * p ^ s`. -/
 theorem pow_pow_eq_of_val_eq {s : ℕ} (x : powFixedSubfield F p (N0 * p ^ s)) {i j : ℕ}
     (h : (i : ZMod (N0 * p ^ s)) = j) : x ^ p ^ i = x ^ p ^ j := by
-  have hx : x ^ p ^ (N0 * p ^ s) = x := Subtype.ext (mem_powFixedSubfield_iff.1 x.2)
+  have hx : x ^ p ^ (N0 * p ^ s) = x := Subtype.ext (mem_powFixedSubfield_iff.1 x.property)
   have key (i : ℕ) : x ^ p ^ i = x ^ p ^ (i % (N0 * p ^ s)) := by
     conv_lhs =>
       rw [← Nat.div_add_mod i (N0 * p ^ s), pow_add, pow_mul, pow_pow_mul_eq_self hx]

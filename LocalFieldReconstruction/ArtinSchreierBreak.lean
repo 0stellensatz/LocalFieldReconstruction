@@ -1,8 +1,10 @@
-import Mathlib
-import TauCeti.FieldTheory.ArtinSchreier.Basic
-import TauCeti.RingTheory.Valuation.PowSubPow
-import TauCeti.NumberTheory.LocalField.Monogenic
-import LocalFieldReconstruction.Rigidity
+module
+
+public import Mathlib
+public import TauCeti.FieldTheory.ArtinSchreier.Basic
+public import TauCeti.RingTheory.Valuation.PowSubPow
+public import TauCeti.NumberTheory.LocalField.Monogenic
+public import LocalFieldReconstruction.Rigidity
 
 /-!
 # The ramification break of an Artin–Schreier extension of degree `p`
@@ -79,6 +81,8 @@ Bezout's identity, and the displacement of that uniformizer by an automorphism.
 * [Serre1979] J.-P. Serre, *Local Fields*, translated by M. J. Greenberg, Graduate Texts in
   Mathematics **67**, Springer, New York (1979).
 -/
+
+@[expose] public section
 
 open ValuativeRel TauCeti TauCeti.LocalFieldsRamification
 open scoped IntermediateField
@@ -308,7 +312,7 @@ theorem exists_irreducible_zpow_mul_algebraMap_zpow {ϖ : 𝒪[K]} (hϖ : Irredu
     linear_combination hab
   refine ⟨-a, b, ?_, by linear_combination hab, irreducible_of_valuation_eq hϖL hval⟩
   rw [Valuation.mem_integer_iff, hval]
-  exact ϖL.2
+  exact ϖL.property
 
 /-- If a prime `p` divides `q` and `q * β - m * α = 1`, then `p` does not divide `α`. -/
 theorem not_dvd_of_mul_sub_mul_eq_one {p q m : ℕ} [hp : Fact p.Prime] {α β : ℤ} (hq : p ∣ q)
@@ -597,7 +601,7 @@ theorem exists_mem_localAbsoluteUpperRamificationGroup_apply_ne {ϖ : 𝒪[K]}
     ∃ σ ∈ localAbsoluteUpperRamificationGroup K v, galoisAut σ y ≠ y := by
   have h := (localAbsoluteUpperRamificationGroup_le_galoisStabilizer_iff p hϖ hpb hc hy v).not.2
     (not_lt.2 hv)
-  obtain ⟨σ, hσ, hσy⟩ := IsConcreteLE.not_le_iff_exists.1 h
+  obtain ⟨σ, hσ, hσy⟩ := not_le_iff_exists_mem_notMem.1 h
   exact ⟨σ, hσ, fun h ↦ hσy (mem_galoisStabilizer.2 h)⟩
 
 end Absolute

@@ -1,5 +1,7 @@
-import Mathlib
-import LocalFieldReconstruction.WordSeriesTopology
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.WordSeriesTopology
 
 /-!
 # Word series: level ideals, linear substitutions, and the automorphism criterion
@@ -88,6 +90,8 @@ automorphism.
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
 
+@[expose] public section
+
 namespace TauCeti.WordSeries
 
 open Filter Topology
@@ -132,8 +136,12 @@ it is the kernel of the projection onto the noncommutative power series in the l
 def levelIdeal (S : Set ι) (I : Ideal R) (n : ℕ) : Ideal (WordSeries ι R) where
   carrier := {f | ∀ w : FreeMonoid ι, w.toList.length < n → (∀ x ∈ w.toList, x ∈ S) →
     coeff w f ∈ I}
-  zero_mem' _ _ _ := I.zero_mem
-  add_mem' hf hg w hn hS := I.add_mem (hf w hn hS) (hg w hn hS)
+  zero_mem' w _ _ := by
+    rw [coeff_zero]
+    exact I.zero_mem
+  add_mem' hf hg w hn hS := by
+    rw [coeff_add]
+    exact I.add_mem (hf w hn hS) (hg w hn hS)
   smul_mem' a f hf w hn hS := by
     rw [smul_eq_mul, coeff_mul]
     refine sum_mem fun p hp ↦ I.mul_mem_left _ (hf _ ?_ fun x hx ↦ hS x ?_)
@@ -209,7 +217,7 @@ theorem finite_quotient_levelIdeal {S : Set ι} {I : Ideal R} [Finite (R ⧸ I)]
     (n : ℕ) : Finite (WordSeries ι R ⧸ levelIdeal S I n) := by
   have := (finite_levelWords hS n).to_subtype
   let Φ : WordSeries ι R →+ (levelWords S n → R ⧸ I) :=
-    { toFun f w := Ideal.Quotient.mk I (coeff w.1 f)
+    { toFun f w := Ideal.Quotient.mk I (coeff w.val f)
       map_zero' := by
         ext
         simp
@@ -220,7 +228,7 @@ theorem finite_quotient_levelIdeal {S : Set ι} {I : Ideal R} [Finite (R ⧸ I)]
     ext f
     simp only [AddMonoidHom.mem_ker, Submodule.mem_toAddSubgroup, mem_levelIdeal, funext_iff]
     refine ⟨fun h w hn hS ↦ Ideal.Quotient.eq_zero_iff_mem.1 (h ⟨w, hn, hS⟩),
-      fun h w ↦ Ideal.Quotient.eq_zero_iff_mem.2 (h w.1 w.2.1 w.2.2)⟩
+      fun h w ↦ Ideal.Quotient.eq_zero_iff_mem.2 (h w.val w.property.1 w.property.2)⟩
   have := Finite.of_injective _ (QuotientAddGroup.kerLift_injective Φ)
   rw [hker] at this
   exact this
@@ -307,14 +315,15 @@ def leftDeriv (y : κ) (f : WordSeries κ R) : WordSeries κ R :=
 /-- The coefficient of `leftDeriv y f` at `v` is that of `f` at `y` followed by `v`. -/
 @[simp] theorem coeff_leftDeriv (y : κ) (f : WordSeries κ R) (v : FreeMonoid κ) :
     coeff v (leftDeriv y f) = coeff (FreeMonoid.of y * v) f :=
-  rfl
+  coeff_mk _ v
 
 variable [CommRing R]
 
 /-- The left derivative is additive. -/
 @[simp] theorem leftDeriv_add (y : κ) (f g : WordSeries κ R) :
-    leftDeriv y (f + g) = leftDeriv y f + leftDeriv y g :=
-  rfl
+    leftDeriv y (f + g) = leftDeriv y f + leftDeriv y g := by
+  ext v
+  simp
 
 /-- The left derivative commutes with multiplication by a constant on the left. -/
 @[simp] theorem leftDeriv_C_mul (y : κ) (r : R) (f : WordSeries κ R) :
@@ -345,12 +354,13 @@ theorem leftDeriv_mul (y : κ) (f g : WordSeries κ R) :
   rw [coeff_add, coeff_C_mul, coeff_leftDeriv, coeff_mul, coeff_mul,
     FreeMonoid.sum_mulAntidiagonal, FreeMonoid.sum_mulAntidiagonal, FreeMonoid.toList_mul,
     FreeMonoid.toList_of, List.singleton_append, List.length_cons, Finset.sum_range_succ']
+  simp only [coeff_leftDeriv, constantCoeff_apply]
   rfl
 
 /-- The coefficient at the word with letters `u` of the linear substitution by `m`, by recursion on
 `u`: at the empty word it is the constant coefficient, and at `x :: u` the sum, over the letters `y`
 with `m x y ≠ 0`, of `m x y` times the coefficient at `u` of the left derivative by `y`. -/
-private noncomputable def substCoeff (m : ι → κ → R) (hm : ∀ x, {y | m x y ≠ 0}.Finite) :
+noncomputable def substCoeff (m : ι → κ → R) (hm : ∀ x, {y | m x y ≠ 0}.Finite) :
     List ι → WordSeries κ R → R
   | [], f => constantCoeff f
   | x :: u, f => ∑ y ∈ (hm x).toFinset, m x y * substCoeff m hm u (leftDeriv y f)
@@ -417,9 +427,11 @@ noncomputable def linearSubst : WordSeries κ R →+* WordSeries ι R where
   toFun f := mk fun u ↦ substCoeff m hm u.toList f
   map_zero' := by
     ext u
+    rw [coeff_mk, coeff_zero]
     exact substCoeff_zero m hm _
   map_add' f g := by
     ext u
+    rw [coeff_mk, coeff_add, coeff_mk, coeff_mk]
     exact substCoeff_add m hm _ f g
   map_one' := by
     ext u
@@ -431,12 +443,13 @@ noncomputable def linearSubst : WordSeries κ R →+* WordSeries ι R where
 
 private theorem coeff_linearSubst (f : WordSeries κ R) (u : FreeMonoid ι) :
     coeff u (linearSubst m hm f) = substCoeff m hm u.toList f :=
-  rfl
+  coeff_mk _ u
 
 /-- A linear substitution keeps the constant coefficient. -/
 @[simp] theorem constantCoeff_linearSubst (f : WordSeries κ R) :
-    constantCoeff (linearSubst m hm f) = constantCoeff f :=
-  rfl
+    constantCoeff (linearSubst m hm f) = constantCoeff f := by
+  rw [constantCoeff_apply, constantCoeff_apply, coeff_linearSubst]
+  exact constantCoeff_apply f
 
 /-- The left derivative by a letter `x` of a linear substitution is the sum, over the letters `y`
 with `m x y ≠ 0`, of `C (m x y)` times the substitution of the left derivative by `y`: the recursion
@@ -508,10 +521,12 @@ theorem linearSubst_comp (m' : κ → ν → R) (hm' : ∀ y, {z | m' y z ≠ 0}
   classical
   suffices h : ∀ (u : List ι) (f : WordSeries ν R), substCoeff m hm u (linearSubst m' hm' f) =
       substCoeff (fun x z ↦ ∑ᶠ y, m x y * m' y z) hmm' u f from
-    RingHom.ext fun f ↦ ext fun u ↦ h u.toList f
+    RingHom.ext fun f ↦ ext fun u ↦ by
+      rw [RingHom.comp_apply, coeff_linearSubst, coeff_linearSubst]
+      exact h u.toList f
   intro u
   induction u with
-  | nil => exact fun f ↦ rfl
+  | nil => exact fun f ↦ constantCoeff_linearSubst m' hm' f
   | cons x u ih =>
     intro f
     simp only [substCoeff, leftDeriv_linearSubst, substCoeff_sum, substCoeff_C_mul, ih]
@@ -535,16 +550,18 @@ theorem linearSubst_id [DecidableEq ι]
     linearSubst (fun x y : ι ↦ if x = y then (1 : R) else 0) h = RingHom.id _ := by
   suffices H : ∀ (u : List ι) (f : WordSeries ι R),
       substCoeff _ h u f = coeff (FreeMonoid.ofList u) f from
-    RingHom.ext fun f ↦ ext fun u ↦ H u.toList f
+    RingHom.ext fun f ↦ ext fun u ↦ by
+      rw [coeff_linearSubst, RingHom.id_apply]
+      exact H u.toList f
   intro u
   induction u with
-  | nil => exact fun f ↦ rfl
+  | nil => exact fun f ↦ constantCoeff_apply f
   | cons x u ih =>
     intro f
     simp only [substCoeff, ih]
     rw [Finset.sum_eq_single x (fun y _ hy ↦ by rw [ite_eq_right (Ne.symm hy), zero_mul])
       fun hx ↦ ?_]
-    · rw [ite_eq_left rfl, one_mul]
+    · rw [ite_eq_left rfl, one_mul, coeff_leftDeriv]
       rfl
     · have h1 : (1 : R) = 0 := by simpa using hx
       rw [ite_eq_left rfl, h1, zero_mul]
@@ -572,8 +589,11 @@ theorem hasBasis_nhds_zero_levelIdeal {κ : Type*} {q : κ → Prop} {I : κ →
     (hR : (𝓝 (0 : R)).HasBasis q fun k ↦ (I k : Set R)) :
     (𝓝 (0 : WordSeries ι R)).HasBasis (fun t : Set ι × κ × ℕ ↦ t.1.Finite ∧ q t.2.1)
       fun t ↦ (levelIdeal t.1 (I t.2.1) t.2.2 : Set (WordSeries ι R)) := by
-  have hpi : 𝓝 (0 : WordSeries ι R) = Filter.pi fun _ : FreeMonoid ι ↦ 𝓝 (0 : R) := nhds_pi
-  have h := hpi ▸ hR.pi_self (ι := FreeMonoid ι)
+  have hpi : 𝓝 (0 : WordSeries ι R) =
+      (Filter.pi fun _ : FreeMonoid ι ↦ 𝓝 (0 : R)).comap (coeffEquiv ι R) := by
+    rw [(coeffHomeomorph ι R).isInducing.nhds_eq_comap, nhds_pi]
+    exact congrArg (Filter.comap _) (congrArg Filter.pi (funext fun w ↦ congrArg 𝓝 (coeff_zero w)))
+  have h := hpi ▸ (hR.pi_self (ι := FreeMonoid ι)).comap (coeffEquiv ι R)
   refine h.to_hasBasis (fun ⟨F, k⟩ ⟨hF, hk⟩ ↦ ?_) fun ⟨S, k, n⟩ ⟨hS, hk⟩ ↦ ?_
   · obtain ⟨N, hN⟩ := (hF.image fun w ↦ w.toList.length).bddAbove
     refine ⟨(⋃ w ∈ F, {x | x ∈ w.toList}, k, N + 1),
@@ -785,7 +805,9 @@ variable {κ : Type*} [TopologicalSpace R]
 
 /-- Each left derivative is continuous. -/
 theorem continuous_leftDeriv (y : κ) : Continuous (leftDeriv (R := R) y) :=
-  continuous_iff_continuous_coeff.2 fun v ↦ continuous_coeff R (FreeMonoid.of y * v)
+  continuous_iff_continuous_coeff.2 fun v ↦ by
+    simp only [coeff_leftDeriv]
+    exact continuous_coeff R (FreeMonoid.of y * v)
 
 variable [CommRing R]
 
@@ -794,7 +816,9 @@ coefficients. -/
 theorem continuous_linearSubst [IsTopologicalRing R] (m : ι → κ → R)
     (hm : ∀ x, {y | m x y ≠ 0}.Finite) : Continuous (linearSubst m hm) := by
   suffices h : ∀ u : List ι, Continuous (substCoeff m hm u) from
-    continuous_iff_continuous_coeff.2 fun u ↦ h u.toList
+    continuous_iff_continuous_coeff.2 fun u ↦ by
+      simp only [coeff_linearSubst]
+      exact h u.toList
   intro u
   induction u with
   | nil => exact continuous_constantCoeff R

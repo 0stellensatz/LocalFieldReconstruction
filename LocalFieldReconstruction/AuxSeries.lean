@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # The parameters and the auxiliary series of Abrashkin's auxiliary field
@@ -96,6 +98,8 @@ by `X ^ p ^ (M - s)`, and every coefficient of `P.auxEs a s` lies in the ideal
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 open PowerSeries
 

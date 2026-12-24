@@ -1,6 +1,8 @@
-import Mathlib
-import LocalFieldReconstruction.AuxLifting
-import LocalFieldReconstruction.MagnusContinuity
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.AuxLifting
+public import LocalFieldReconstruction.MagnusContinuity
 
 /-!
 # The criterion for the ramification ideals through the auxiliary field
@@ -98,6 +100,8 @@ largest upper ramification number less than ψ*(v0) over K₁
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 noncomputable section
 

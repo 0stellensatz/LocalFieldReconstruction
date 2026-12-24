@@ -1,6 +1,8 @@
-import Mathlib
-import LocalFieldReconstruction.WittVectorFiniteField
-import LocalFieldReconstruction.MagnusAlgebra
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.WittVectorFiniteField
+public import LocalFieldReconstruction.MagnusAlgebra
 
 /-!
 # Descent of word series along the Witt vectors of a finite field
@@ -110,6 +112,8 @@ scalars.
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 namespace LocalFieldReconstruction
@@ -162,7 +166,7 @@ theorem neZero_N0 (hN : Nat.card k = p ^ N0) : NeZero N0 := ⟨by
 
 omit hp in
 /-- The number of elements of `k` is a power of `p`. -/
-private theorem exists_natCard_eq_pow : ∃ N : ℕ, Nat.card k = p ^ N := by
+theorem exists_natCard_eq_pow : ∃ N : ℕ, Nat.card k = p ^ N := by
   have := Fintype.ofFinite k
   obtain ⟨n, -, hn⟩ := FiniteField.card k p
   exact ⟨n, by rw [Nat.card_eq_fintype_card, hn]⟩
@@ -580,7 +584,7 @@ variable {k : Type*} [Field k] [Finite k] [CharP k p] {N0 : ℕ} (hN : Nat.card 
   {ι κ : Type*} (φ : WordSeries ι ℤ_[p] →ₐ[ℤ_[p]] WordSeries κ ℤ_[p])
 
 /-- The additive map underlying `baseChange hN φ`. -/
-private def baseChangeAddHom : WordSeries ι (𝕎 k) →+ WordSeries κ (𝕎 k) where
+def baseChangeAddHom : WordSeries ι (𝕎 k) →+ WordSeries κ (𝕎 k) where
   toFun g := ∑ r, C (traceBasis hN r) * extendCoeff κ (𝕎 k) (φ (component hN r g))
   map_zero' := by simp only [map_zero, mul_zero, Finset.sum_const_zero]
   map_add' g h := by simp only [map_add, mul_add, Finset.sum_add_distrib]

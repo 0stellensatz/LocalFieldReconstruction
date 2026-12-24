@@ -1,5 +1,7 @@
-import Mathlib
-import LocalFieldReconstruction.MuRestriction
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.MuRestriction
 
 /-!
 # The automorphism of the maximal `p`-extension through which `g` acts
@@ -71,6 +73,8 @@ any such `σ'`: `g` is induced by `muMax E p g hg` ([Abrashkin 2010, Prop. 6.2][
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 open ValuativeRel
@@ -106,7 +110,7 @@ private theorem exists_mem_finiteGalois_of_mem (x : maximalPExtension E p) :
   obtain ⟨K, h₁, h₂, hK, hx⟩ :=
     exists_mem_finiteGalois {(x : AlgebraicClosure E)} fun y hy ↦ by
       rw [Finset.mem_singleton.mp hy]
-      exact x.2
+      exact x.property
   exact ⟨K, h₁, h₂, hK, hx _ (Finset.mem_singleton_self _)⟩
 
 end Directed
@@ -170,7 +174,7 @@ theorem exists_pow_sub_vle_one (ρ : Field.absoluteGaloisGroup E)
     ∀ x : K, ∃ y : K, (galoisAut ρ).restrictNormal K x - x - (y ^ p - y) ≤ᵥ 1 := by
   intro x
   local_field_structures E K
-  obtain ⟨z, hz, hzx⟩ := exists_pow_sub_self_eq_of_mem_maximalPExtension (hK x.2)
+  obtain ⟨z, hz, hzx⟩ := exists_pow_sub_self_eq_of_mem_maximalPExtension (hK x.property)
   set a : K := (galoisAut ρ).restrictNormal K x - x with ha_def
   have ha : (a : AlgebraicClosure E) = galoisAut ρ x - x :=
     congrArg (· - (x : AlgebraicClosure E)) (AlgEquiv.restrictNormal_commutes _ K x)
@@ -237,7 +241,7 @@ variable (E : Type*) [Field E] (p : ℕ)
 
 /- The restriction to `maximalPExtension E p` of the action of the absolute Galois group, as a
 homomorphism to the ring automorphisms of `maximalPExtension E p`. -/
-private def restrictMax : Field.absoluteGaloisGroup E →* RingAut (maximalPExtension E p) where
+def restrictMax : Field.absoluteGaloisGroup E →* RingAut (maximalPExtension E p) where
   toFun σ := ((galoisAut σ).restrictNormal (maximalPExtension E p)).toRingEquiv
   map_one' := RingEquiv.ext fun x ↦ Subtype.ext (AlgEquiv.restrictNormal_commutes _ _ x)
   map_mul' σ τ := RingEquiv.ext fun x ↦ Subtype.ext <|
@@ -246,7 +250,7 @@ private def restrictMax : Field.absoluteGaloisGroup E →* RingAut (maximalPExte
         (AlgEquiv.restrictNormal_commutes (galoisAut σ) _ _).symm
 
 private theorem restrictMax_apply (σ : Field.absoluteGaloisGroup E) (x : maximalPExtension E p) :
-    restrictMax E p σ x = ⟨galoisAut σ x, galoisAut_mem_maximalPExtension σ x.2⟩ :=
+    restrictMax E p σ x = ⟨galoisAut σ x, galoisAut_mem_maximalPExtension σ x.property⟩ :=
   Subtype.ext (AlgEquiv.restrictNormal_commutes _ _ x)
 
 end Restriction
@@ -329,7 +333,7 @@ built from ([Abrashkin 2010, Prop. 6.1][Abrashkin2010]). -/
 theorem coe_muOf_restrict {K L : IntermediateField E (AlgebraicClosure E)} [FiniteDimensional E K]
     [IsGalois E K] [FiniteDimensional E L] [IsGalois E L] (hK : K ≤ maximalPExtension E p)
     (hL : L ≤ maximalPExtension E p) (hKL : K ≤ L) (x : K) :
-    ((muOf E p g hg L hL ⟨x, hKL x.2⟩ : proPCorrespondingField g L) : AlgebraicClosure E) =
+    ((muOf E p g hg L hL ⟨x, hKL x.property⟩ : proPCorrespondingField g L) : AlgebraicClosure E) =
       ((muOf E p g hg K hK x : proPCorrespondingField g K) : AlgebraicClosure E) := by
   local_field_structures E K
   local_field_structures E (proPCorrespondingField g K)
@@ -347,7 +351,7 @@ theorem coe_muOf_restrict {K L : IntermediateField E (AlgebraicClosure E)} [Fini
     (IsDiscreteValuationRing.exists_irreducible 𝒪[proPCorrespondingField g L]).choose_spec x
 
 /- The isomorphisms of the finite Galois extensions containing `x` agree at `x`. -/
-private theorem exists_muOf_apply_eq (x : maximalPExtension E p) :
+theorem exists_muOf_apply_eq (x : maximalPExtension E p) :
     ∃ y : AlgebraicClosure E, ∀ (K : IntermediateField E (AlgebraicClosure E))
       [FiniteDimensional E K] [IsGalois E K] (hK : K ≤ maximalPExtension E p)
         (hx : (x : AlgebraicClosure E) ∈ K),
@@ -359,24 +363,24 @@ private theorem exists_muOf_apply_eq (x : maximalPExtension E p) :
     ← coe_muOf_restrict E p g hg hK₁ hM le_sup_right ⟨x, hx₁⟩]
 
 /- The value at `x` of the glued isomorphism. -/
-private def muAux (x : maximalPExtension E p) : AlgebraicClosure E :=
+def muAux (x : maximalPExtension E p) : AlgebraicClosure E :=
   (exists_muOf_apply_eq E p g hg x).choose
 
-private theorem muAux_eq (K : IntermediateField E (AlgebraicClosure E)) [FiniteDimensional E K]
+theorem muAux_eq (K : IntermediateField E (AlgebraicClosure E)) [FiniteDimensional E K]
     [IsGalois E K] (hK : K ≤ maximalPExtension E p) (x : maximalPExtension E p)
     (hx : (x : AlgebraicClosure E) ∈ K) :
     muAux E p g hg x =
       ((muOf E p g hg K hK ⟨x, hx⟩ : proPCorrespondingField g K) : AlgebraicClosure E) :=
   ((exists_muOf_apply_eq E p g hg x).choose_spec K hK hx).symm
 
-private theorem muAux_mem (x : maximalPExtension E p) :
+theorem muAux_mem (x : maximalPExtension E p) :
     muAux E p g hg x ∈ maximalPExtension E p := by
   obtain ⟨K, _, _, hK, hx⟩ := exists_mem_finiteGalois_of_mem x
   rw [muAux_eq E p g hg K hK x hx]
-  exact proPCorrespondingField_le_maximalPExtension g K (muOf E p g hg K hK ⟨x, hx⟩).2
+  exact proPCorrespondingField_le_maximalPExtension g K (muOf E p g hg K hK ⟨x, hx⟩).property
 
 /- The glued map, as a ring homomorphism. -/
-private def muMaxHom : maximalPExtension E p →+* maximalPExtension E p where
+def muMaxHom : maximalPExtension E p →+* maximalPExtension E p where
   toFun x := ⟨muAux E p g hg x, muAux_mem E p g hg x⟩
   map_one' := by
     refine Subtype.ext ?_
@@ -411,7 +415,7 @@ private def muMaxHom : maximalPExtension E p →+* maximalPExtension E p where
     rw [muAux_eq E p g hg K hK _ (add_mem hx hy), muAux_eq E p g hg K hK x hx,
       muAux_eq E p g hg K hK y hy, e, map_add, AddMemClass.coe_add]
 
-private theorem surjective_muMaxHom : Function.Surjective (muMaxHom E p g hg) := by
+theorem surjective_muMaxHom : Function.Surjective (muMaxHom E p g hg) := by
   intro y
   obtain ⟨M, _, _, hM, hy⟩ := exists_mem_finiteGalois_of_mem y
   have hK := proPCorrespondingField_le_maximalPExtension g.symm M
@@ -422,8 +426,8 @@ private theorem surjective_muMaxHom : Function.Surjective (muMaxHom E p g hg) :=
     rw [he]
     exact hy
   obtain ⟨z, hz⟩ := (muOf E p g hg _ hK).surjective ⟨y, hy'⟩
-  refine ⟨⟨z, hK z.2⟩, Subtype.ext ?_⟩
-  exact (muAux_eq E p g hg _ hK ⟨z, hK z.2⟩ z.2).trans (congrArg Subtype.val hz)
+  refine ⟨⟨z, hK z.property⟩, Subtype.ext ?_⟩
+  exact (muAux_eq E p g hg _ hK ⟨z, hK z.property⟩ z.property).trans (congrArg Subtype.val hz)
 
 /-- Let `g` respect the filtrations at the positive indices (`hg`). The ring automorphism of
 `maximalPExtension E p` that restricts on each finite Galois extension of `E` inside it to the field
@@ -455,12 +459,13 @@ theorem muMax_mem_iff_of_mem_finiteGalois (K : IntermediateField E (AlgebraicClo
       (x : AlgebraicClosure E) ∈ K := by
   refine ⟨fun h ↦ ?_, fun hx ↦ ?_⟩
   · obtain ⟨z, hz⟩ := (muOf E p g hg K hK).surjective ⟨_, h⟩
-    have hzx : muMax E p g hg ⟨z, hK z.2⟩ = muMax E p g hg x := Subtype.ext
-      ((coe_muMax_of_mem E p g hg K hK ⟨z, hK z.2⟩ z.2).trans (congrArg Subtype.val hz))
+    have hzx : muMax E p g hg ⟨z, hK z.property⟩ = muMax E p g hg x := Subtype.ext
+      ((coe_muMax_of_mem E p g hg K hK ⟨z, hK z.property⟩ z.property).trans
+        (congrArg Subtype.val hz))
     rw [← (muMax E p g hg).injective hzx]
-    exact z.2
+    exact z.property
   · rw [coe_muMax_of_mem E p g hg K hK x hx]
-    exact (muOf E p g hg K hK ⟨x, hx⟩).2
+    exact (muOf E p g hg K hK ⟨x, hx⟩).property
 
 /-- Let `σ` lie in the inertia subgroup of the absolute Galois group of `E` (`hσ`), and let the
 class of `σ'` be the image under `g` of that of `σ` (`h`). Then `muMax E p g hg` intertwines `σ`
@@ -470,13 +475,13 @@ with `σ'` on `maximalPExtension E p`: on a finite Galois extension of `E` insid
 theorem muMax_galoisAut_of_mem_inertia (σ σ' : Field.absoluteGaloisGroup E)
     (hσ : σ ∈ TauCeti.inertiaSubgroup E) (h : g (QuotientGroup.mk σ) = QuotientGroup.mk σ')
     (x : maximalPExtension E p) :
-    (muMax E p g hg ⟨galoisAut σ x, galoisAut_mem_maximalPExtension σ x.2⟩ :
+    (muMax E p g hg ⟨galoisAut σ x, galoisAut_mem_maximalPExtension σ x.property⟩ :
         AlgebraicClosure E) =
       galoisAut σ' (muMax E p g hg x : AlgebraicClosure E) := by
   obtain ⟨L, _, _, hL, hx⟩ := exists_mem_finiteGalois_of_mem x
   have hσx : galoisAut σ x ∈ L := (congrArg (· ∈ L)
     (AlgEquiv.restrictNormal_commutes (galoisAut σ) L ⟨x, hx⟩)).mp
-      ((galoisAut σ).restrictNormal L ⟨x, hx⟩).2
+      ((galoisAut σ).restrictNormal L ⟨x, hx⟩).property
   rw [coe_muMax_of_mem E p g hg L hL _ hσx, coe_muMax_of_mem E p g hg L hL x hx]
   local_field_structures E L
   local_field_structures E (proPCorrespondingField g L)
@@ -491,7 +496,7 @@ theorem muMax_galoisAut_of_mem_inertia (σ σ' : Field.absoluteGaloisGroup E)
 
 /- The conjugate of the action of `σ` by `muMax E p g hg` fixes `E`, which `muMax E p g hg` maps
 onto itself. -/
-private theorem muMax_conj_algebraMap (σ : Field.absoluteGaloisGroup E) (a : E) :
+theorem muMax_conj_algebraMap (σ : Field.absoluteGaloisGroup E) (a : E) :
     (muMax E p g hg).symm.trans (restrictMax E p σ |>.trans (muMax E p g hg))
         (algebraMap E (maximalPExtension E p) a) =
       algebraMap E (maximalPExtension E p) a := by
@@ -515,13 +520,13 @@ fixes `E`, and is extended to `AlgebraicClosure E` by `AlgEquiv.liftNormal`. In 
 notation, it is a lift of the image of the class of `σ` under the map induced by μ
 ([Abrashkin 2010, Prop. 6.2][Abrashkin2010]). -/
 def muConj (σ : Field.absoluteGaloisGroup E) : Field.absoluteGaloisGroup E :=
-  (AlgEquiv.ofRingEquiv (muMax_conj_algebraMap E p g hg σ)).liftNormal (AlgebraicClosure E)
+  (AlgEquiv.ofCommutes _ (muMax_conj_algebraMap E p g hg σ)).liftNormal (AlgebraicClosure E)
 
 /-- `muConj E p g hg σ` acts on the image under `muMax E p g hg` of an element `x` of
 `maximalPExtension E p` as `σ` acts on `x` ([Abrashkin 2010, Prop. 6.2][Abrashkin2010]). -/
 theorem galoisAut_muConj (σ : Field.absoluteGaloisGroup E) (x : maximalPExtension E p) :
     galoisAut (muConj E p g hg σ) (muMax E p g hg x : AlgebraicClosure E) =
-      muMax E p g hg ⟨galoisAut σ x, galoisAut_mem_maximalPExtension σ x.2⟩ := by
+      muMax E p g hg ⟨galoisAut σ x, galoisAut_mem_maximalPExtension σ x.property⟩ := by
   refine (AlgEquiv.liftNormal_commutes _ (AlgebraicClosure E) (muMax E p g hg x)).trans ?_
   change ((muMax E p g hg (restrictMax E p σ ((muMax E p g hg).symm (muMax E p g hg x))) :
     AlgebraicClosure E)) = _
@@ -582,10 +587,10 @@ acts there as `muConj E p g hg σ` ([Abrashkin 2010, Prop. 6.2][Abrashkin2010]).
 theorem galoisAut_eq_of_mk_eq (σ σ' : Field.absoluteGaloisGroup E)
     (h : g (QuotientGroup.mk σ) = QuotientGroup.mk σ') (x : maximalPExtension E p) :
     galoisAut σ' (muMax E p g hg x : AlgebraicClosure E) =
-      muMax E p g hg ⟨galoisAut σ x, galoisAut_mem_maximalPExtension σ x.2⟩ := by
+      muMax E p g hg ⟨galoisAut σ x, galoisAut_mem_maximalPExtension σ x.property⟩ := by
   have hfix := galoisAut_eq_self_of_forall_commute p ((muConj E p g hg σ)⁻¹ * σ')
     (fun ι hι _ hy ↦ commute_of_mem_proPInertiaSubgroup E p g hg σ σ' h ι hι hy)
-    (muMax E p g hg x).2
+    (muMax E p g hg x).property
   change (galoisAut (muConj E p g hg σ)).symm (galoisAut σ' _) = _ at hfix
   exact ((galoisAut (muConj E p g hg σ)).symm_apply_eq.mp hfix).trans
     (galoisAut_muConj E p g hg σ x)
@@ -600,7 +605,7 @@ theorem muMax_spec : ∀ (σ τ : Field.absoluteGaloisGroup E),
       galoisAut σ (x : AlgebraicClosure E) = y →
         galoisAut τ (muMax E p g hg x : AlgebraicClosure E) = muMax E p g hg y := by
   intro σ τ h x y hxy
-  have hy : (⟨galoisAut σ x, galoisAut_mem_maximalPExtension σ x.2⟩ :
+  have hy : (⟨galoisAut σ x, galoisAut_mem_maximalPExtension σ x.property⟩ :
       maximalPExtension E p) = y := Subtype.ext hxy
   rw [galoisAut_eq_of_mk_eq E p g hg σ τ h x, hy]
 

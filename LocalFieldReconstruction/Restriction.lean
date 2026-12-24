@@ -1,11 +1,13 @@
-import Mathlib
-import TauCeti.Topology.Algebra.Group.ClosedSubgroup
-import TauCeti.Topology.Algebra.Group.Profinite.MaximalProP
-import LocalFieldReconstruction.AbsoluteSubgroup
-import LocalFieldReconstruction.Basic
-import LocalFieldReconstruction.HerbrandUpper
-import LocalFieldReconstruction.Inertia
-import LocalFieldReconstruction.Subextension
+module
+
+public import Mathlib
+public import TauCeti.Topology.Algebra.Group.ClosedSubgroup
+public import TauCeti.Topology.Algebra.Group.Profinite.MaximalProP
+public import LocalFieldReconstruction.AbsoluteSubgroup
+public import LocalFieldReconstruction.Basic
+public import LocalFieldReconstruction.HerbrandUpper
+public import LocalFieldReconstruction.Inertia
+public import LocalFieldReconstruction.Subextension
 
 /-!
 # Restricting an isomorphism of absolute Galois groups to a finite Galois subextension
@@ -111,6 +113,8 @@ characteristic of a residue field, and that `proPKernel K p` is Tau Ceti's `TauC
 * [Serre1979] J.-P. Serre, *Local Fields*, translated by M. J. Greenberg, Graduate Texts in
   Mathematics **67**, Springer, New York (1979).
 -/
+
+@[expose] public section
 
 open IntermediateField TauCeti.LocalFieldsRamification
 
@@ -232,14 +236,15 @@ variable {K₀ K₁ : Type*} [Field K₀] [Field K₁]
 /-- `α`, from the fixing subgroup of `N` onto that of `correspondingField α N`, its image. -/
 noncomputable def fixingSubgroupMapEquiv :
     N.fixingSubgroup ≃ₜ* (correspondingField α N).fixingSubgroup where
-  toFun σ := ⟨α σ.1, (apply_mem_fixingSubgroup_correspondingField_iff α N σ.1).2 σ.2⟩
-  invFun τ := ⟨α.symm τ.1, (apply_mem_fixingSubgroup_correspondingField_iff α N (α.symm τ.1)).1
-    ((congrArg (· ∈ (correspondingField α N).fixingSubgroup) (α.apply_symm_apply τ.1)).mpr τ.2)⟩
-  left_inv σ := Subtype.ext (α.symm_apply_apply σ.1)
-  right_inv τ := Subtype.ext (α.apply_symm_apply τ.1)
-  map_mul' σ τ := Subtype.ext (map_mul α σ.1 τ.1)
-  continuous_toFun := (α.continuous.comp continuous_subtype_val).subtype_mk _
-  continuous_invFun := (α.symm.continuous.comp continuous_subtype_val).subtype_mk _
+  toFun σ := ⟨α σ.val, (apply_mem_fixingSubgroup_correspondingField_iff α N σ.val).2 σ.property⟩
+  invFun τ := ⟨α.symm τ.val, (apply_mem_fixingSubgroup_correspondingField_iff α N (α.symm τ.val)).1
+    ((congrArg (· ∈ (correspondingField α N).fixingSubgroup) (α.apply_symm_apply τ.val)).mpr
+      τ.property)⟩
+  left_inv σ := Subtype.ext (α.symm_apply_apply σ.val)
+  right_inv τ := Subtype.ext (α.apply_symm_apply τ.val)
+  map_mul' σ τ := Subtype.ext (map_mul α σ.val τ.val)
+  continuous_toFun := (α.continuous.comp continuous_subtypeVal).subtype_mk _
+  continuous_invFun := (α.symm.continuous.comp continuous_subtypeVal).subtype_mk _
 
 /-- The isomorphism of the absolute Galois groups of `N` and of `correspondingField α N` induced by
 `α` through their embeddings onto the fixing subgroups. -/
@@ -283,13 +288,13 @@ theorem proPRestrictEquiv_mk (p : ℕ) (σ : Field.absoluteGaloisGroup N) :
 
 /-- The restriction to a normal intermediate field `N`, as a homomorphism from the absolute Galois
 group, so that its kernel is a subgroup of `Field.absoluteGaloisGroup K`. -/
-private noncomputable def restrictHom {K : Type*} [Field K]
+noncomputable def restrictHom {K : Type*} [Field K]
     (N : IntermediateField K (AlgebraicClosure K)) [Normal K N] :
     Field.absoluteGaloisGroup K →* (N ≃ₐ[K] N) :=
   AlgEquiv.restrictNormalHom N
 
 /-- The restriction to a normal intermediate field is onto. -/
-private theorem restrictHom_surjective {K : Type*} [Field K]
+theorem restrictHom_surjective {K : Type*} [Field K]
     (N : IntermediateField K (AlgebraicClosure K)) [Normal K N] :
     Function.Surjective (restrictHom N) :=
   AlgEquiv.restrictNormalHom_surjective (AlgebraicClosure K)
@@ -302,7 +307,7 @@ private theorem mem_ker_restrictHom_iff {K : Type*} [Field K]
 
 /-- The restrictions to `N` and to `correspondingField α N` have kernels the fixing subgroups, which
 `α` matches. -/
-private theorem map_ker_restrictHom [Normal K₀ N] :
+theorem map_ker_restrictHom [Normal K₀ N] :
     (restrictHom N).ker.map ((α : Field.absoluteGaloisGroup K₀ ≃* Field.absoluteGaloisGroup K₁) :
         Field.absoluteGaloisGroup K₀ →* Field.absoluteGaloisGroup K₁) =
       (restrictHom (correspondingField α N)).ker := by

@@ -1,6 +1,8 @@
-import Mathlib
-import LocalFieldReconstruction.CompatibleSystem
-import LocalFieldReconstruction.ResidueMap
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.CompatibleSystem
+public import LocalFieldReconstruction.ResidueMap
 
 /-!
 # The limit map of a special compatible system
@@ -88,6 +90,8 @@ map.
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 open Filter
@@ -127,7 +131,7 @@ theorem frobeniusZPow_inclusion_eq (s : ℕ) (x : powFixedSubfield Ω p (N0 * p 
     frobeniusZPow kp p m (Subfield.inclusion (hkp s) x) =
       frobeniusZPow kp p n (Subfield.inclusion (hkp s) x) :=
   frobeniusZPow_eq_of_pow_eq p (N := N0 * p ^ s)
-    (Subtype.ext (mem_powFixedSubfield_iff.1 x.2)) h
+    (Subtype.ext (mem_powFixedSubfield_iff.1 x.property)) h
 
 variable [NeZero N0]
 
@@ -195,7 +199,7 @@ endomorphisms of `φ`, which are bijective. -/
 protected def symm (φ : CompatibleSystem Ω p N0) (h : φ.IsFiltered) : CompatibleSystem Ω p N0 where
   toLinearMap s := (LinearEquiv.ofBijective (φ.toLinearMap s) (h.bijective s)).symm
   map_levelIncl s v := (h (s + 1)).1 <| by
-    rw [φ.map_levelIncl, LinearEquiv.coe_coe, LinearEquiv.coe_coe,
+    rw [φ.map_levelIncl, LinearEquiv.coe_toLinearMap, LinearEquiv.coe_toLinearMap,
       LinearEquiv.apply_ofBijective_symm_apply, LinearEquiv.apply_ofBijective_symm_apply]
 
 /-- For `N0 ≠ 0`, the endomorphism of level `s` of the inverse `φ.symm h` of a filtered compatible

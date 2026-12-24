@@ -1,6 +1,8 @@
-import Mathlib
-import LocalFieldReconstruction.ArtinSchreierLetters
-import LocalFieldReconstruction.MagnusDGenerators
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.ArtinSchreierLetters
+public import LocalFieldReconstruction.MagnusDGenerators
 
 /-!
 # The Artin–Schreier basis indexed by the letters of Abrashkin's algebra, and its dual
@@ -83,6 +85,8 @@ identity as the expansion in the powers of the Frobenius of the composite of a l
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -431,6 +435,7 @@ theorem magnusDual_symm_single (x : MagnusLetter p N0) :
   refine (asBasis hπ b ha₀).ext fun y ↦ ?_
   rw [magnusDual, LinearEquiv.symm_symm, Module.Basis.constr_basis, Module.Basis.coord_apply,
     Module.Basis.repr_self, Finsupp.single_apply, Pi.single_apply]
+  exact if_congr eq_comm rfl rfl
 
 /-! ## The coordinates of the Artin–Schreier normal form -/
 

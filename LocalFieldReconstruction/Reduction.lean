@@ -1,10 +1,12 @@
-import Mathlib
-import TauCeti.NumberTheory.LocalField.FiniteExtension.IntermediateField
-import LocalFieldReconstruction.Compatibility
-import LocalFieldReconstruction.Gluing
-import LocalFieldReconstruction.ResidueCard
-import LocalFieldReconstruction.Restriction
-import LocalFieldReconstruction.Rigidity
+module
+
+public import Mathlib
+public import TauCeti.NumberTheory.LocalField.FiniteExtension.IntermediateField
+public import LocalFieldReconstruction.Compatibility
+public import LocalFieldReconstruction.Gluing
+public import LocalFieldReconstruction.ResidueCard
+public import LocalFieldReconstruction.Restriction
+public import LocalFieldReconstruction.Rigidity
 
 /-!
 # The theorem for absolute Galois groups from the one for maximal pro-`p` quotients
@@ -83,6 +85,8 @@ rigidity asks (`LocalFieldReconstruction.eq_refl_of_forall_exists_mem_add_pow_su
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 namespace LocalFieldReconstruction
 
@@ -234,10 +238,10 @@ theorem exists_isASCompatible_of_proPTheorem (hP : ProPTheorem)
     change j' (θ (j.symm (algebraMap N _ a))) = algebraMap (correspondingField α N) _ (f a)
     rw [AlgEquiv.commutes, hθ, AlgEquiv.commutes]
   refine ⟨Θ, fun x ↦ ⟨fun hx ↦ ?_, fun hx ↦ ?_⟩, ?_⟩
-  · exact (congrArg (· ∈ correspondingField α N) (hΘ ⟨x, hx⟩)).mpr (f ⟨x, hx⟩).2
+  · exact (congrArg (· ∈ correspondingField α N) (hΘ ⟨x, hx⟩)).mpr (f ⟨x, hx⟩).property
   · have h' : Θ (f.symm ⟨Θ x, hx⟩ : AlgebraicClosure K₀) = Θ x := by
       rw [hΘ, RingEquiv.apply_symm_apply]
-    exact (congrArg (· ∈ N) (Θ.injective h')).mp (f.symm _).2
+    exact (congrArg (· ∈ N) (Θ.injective h')).mp (f.symm _).property
   -- step 3: Artin–Schreier compatibility, from the equality in the maximal pro-`p` quotient
   intro σ hσ z hz
   obtain ⟨σ', rfl⟩ := (range_absoluteGaloisGroupIncl N).ge hσ

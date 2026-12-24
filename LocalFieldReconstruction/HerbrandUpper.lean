@@ -1,5 +1,7 @@
-import Mathlib
-import TauCeti.NumberTheory.LocalField.Herbrand.Basic
+module
+
+public import Mathlib
+public import TauCeti.NumberTheory.LocalField.Herbrand.Basic
 
 /-!
 # The Herbrand function is determined by the upper ramification groups
@@ -43,6 +45,8 @@ orders.
   Mathematics **67**, Springer, New York (1979).
 -/
 
+@[expose] public section
+
 open Filter Set Topology TauCeti.LocalFieldsRamification
 
 namespace LocalFieldReconstruction
@@ -80,7 +84,7 @@ theorem coe_inverseHerbrand_sub_coe_inverseHerbrand_of_forall_eq
         lowerRamificationGroupReal K L (inverseHerbrand K L b) := by
     intro t ht₁ ht₂
     have ht : t ∈ RamificationIndexDomain :=
-      (inverseHerbrand K L a).2.trans ht₁.le
+      (inverseHerbrand K L a).property.trans ht₁.le
     have hlt : inverseHerbrand K L a < ⟨t, ht⟩ := ht₁
     have hle : (⟨t, ht⟩ : RamificationIndexDomain) ≤ inverseHerbrand K L b := ht₂
     have hw₁ : a < herbrand K L ⟨t, ht⟩ := by
@@ -108,7 +112,7 @@ theorem exists_forall_upperRamificationGroup_eq (a : RamificationIndexDomain) :
       upperRamificationGroup K L w = upperRamificationGroup K L c := by
   set u : ℝ := (inverseHerbrand K L a : ℝ)
   set i : ℤ := ⌊u⌋ + 1
-  have hu : -1 ≤ u := (inverseHerbrand K L a).2
+  have hu : -1 ≤ u := (inverseHerbrand K L a).property
   have hi : (i : ℝ) ∈ RamificationIndexDomain := by
     have : (-1 : ℤ) ≤ ⌊u⌋ := Int.le_floor.2 (by simpa using hu)
     have : (-1 : ℝ) ≤ ⌊u⌋ := by exact_mod_cast this

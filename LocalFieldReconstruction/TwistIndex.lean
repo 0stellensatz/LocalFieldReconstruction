@@ -1,6 +1,8 @@
-import Mathlib
-import LocalFieldReconstruction.ProPTowerSystem
-import LocalFieldReconstruction.MagnusArrayBridge
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.ProPTowerSystem
+public import LocalFieldReconstruction.MagnusArrayBridge
 
 /-!
 # The Frobenius twist index of the compatible system of an automorphism of the pro-`p` group
@@ -70,6 +72,8 @@ powers of the Frobenius they define form the automorphism `twistAut` of the resi
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 open Filter
@@ -135,9 +139,9 @@ variable {p : ℕ} [Fact p.Prime] {F F' F'' : Type*} [Field F] [Field F'] [Field
 the transposes, in the reverse order. -/
 private theorem artinSchreierTranspose_trans (e₁ : ProPQuotient F p ≃ₜ* ProPQuotient F' p)
     (e₂ : ProPQuotient F' p ≃ₜ* ProPQuotient F'' p) :
-    artinSchreierTranspose p (e₁.trans e₂ : ProPQuotient F p →ₜ* ProPQuotient F'' p) =
-      artinSchreierTranspose p (e₁ : ProPQuotient F p →ₜ* ProPQuotient F' p) ∘ₗ
-        artinSchreierTranspose p (e₂ : ProPQuotient F' p →ₜ* ProPQuotient F'' p) := by
+    artinSchreierTranspose p (e₁.trans e₂).toContinuousMonoidHom =
+      artinSchreierTranspose p e₁.toContinuousMonoidHom ∘ₗ
+        artinSchreierTranspose p e₂.toContinuousMonoidHom := by
   rw [← artinSchreierTranspose_comp]
   congr 1
 
@@ -192,13 +196,13 @@ theorem mem_powFixedSubfield_of_mem_maximalPExtensionConstantField {x : Algebrai
 variable [NeZero N0]
 
 /-- A level whose level field contains `x`. -/
-private def levelOf (x : maximalPExtensionConstantField E p) : ℕ :=
-  (mem_powFixedSubfield_of_mem_maximalPExtensionConstantField K p hN x.2).choose
+def levelOf (x : maximalPExtensionConstantField E p) : ℕ :=
+  (mem_powFixedSubfield_of_mem_maximalPExtensionConstantField K p hN x.property).choose
 
 /-- The power `x ^ p ^ (n s).val` of `x`, at a level `s` whose level field contains `x`. -/
-private def powTwist (n : ∀ s, ZMod (N0 * p ^ s)) (x : maximalPExtensionConstantField E p) :
+def powTwist (n : ∀ s, ZMod (N0 * p ^ s)) (x : maximalPExtensionConstantField E p) :
     maximalPExtensionConstantField E p :=
-  ⟨(x : AlgebraicClosure E) ^ p ^ (n (levelOf K p hN x)).val, pow_mem x.2 _⟩
+  ⟨(x : AlgebraicClosure E) ^ p ^ (n (levelOf K p hN x)).val, pow_mem x.property _⟩
 
 /-- For a compatible family `n`, `powTwist K p hN n x` is `x ^ p ^ (n s).val` at every level `s`
 whose level field contains `x`. -/
@@ -207,18 +211,19 @@ private theorem coe_powTwist {n : ∀ s, ZMod (N0 * p ^ s)}
     (x : maximalPExtensionConstantField E p)
     (hx : (x : AlgebraicClosure E) ∈ powFixedSubfield (AlgebraicClosure E) p (N0 * p ^ s)) :
     (powTwist K p hN n x : AlgebraicClosure E) = (x : AlgebraicClosure E) ^ p ^ (n s).val := by
-  have hx' := (mem_powFixedSubfield_of_mem_maximalPExtensionConstantField K p hN x.2).choose_spec
+  have hx' :=
+    (mem_powFixedSubfield_of_mem_maximalPExtensionConstantField K p hN x.property).choose_spec
   exact (pow_pow_val_eq_of_le hn (le_max_right s (levelOf K p hN x)) hx').symm.trans
     (pow_pow_val_eq_of_le hn (le_max_left s (levelOf K p hN x)) hx)
 
 /-- For two compatible families `n` and `m` with `n s + m s = 0`, `powTwist K p hN m` is a left
 inverse of `powTwist K p hN n`. -/
-private theorem powTwist_powTwist {n m : ∀ s, ZMod (N0 * p ^ s)}
+theorem powTwist_powTwist {n m : ∀ s, ZMod (N0 * p ^ s)}
     (hn : ∀ s, levelRed p N0 (Nat.le_succ s) (n (s + 1)) = n s)
     (hm : ∀ s, levelRed p N0 (Nat.le_succ s) (m (s + 1)) = m s) (h : ∀ s, n s + m s = 0)
     (x : maximalPExtensionConstantField E p) :
     powTwist K p hN m (powTwist K p hN n x) = x := by
-  obtain ⟨s, hs⟩ := mem_powFixedSubfield_of_mem_maximalPExtensionConstantField K p hN x.2
+  obtain ⟨s, hs⟩ := mem_powFixedSubfield_of_mem_maximalPExtensionConstantField K p hN x.property
   have hs' : (powTwist K p hN n x : AlgebraicClosure E) ∈
       powFixedSubfield (AlgebraicClosure E) p (N0 * p ^ s) := by
     rw [coe_powTwist K p hN hn x hs]
@@ -232,7 +237,7 @@ private theorem powTwist_powTwist {n m : ∀ s, ZMod (N0 * p ^ s)}
 
 /-- The automorphism of `maximalPExtensionConstantField E p` that raises the elements of the level
 field of every level `s` to the power `p ^ (n s).val`, for a compatible family `n`. -/
-private def powTwistEquiv (n : ∀ s, ZMod (N0 * p ^ s))
+def powTwistEquiv (n : ∀ s, ZMod (N0 * p ^ s))
     (hn : ∀ s, levelRed p N0 (Nat.le_succ s) (n (s + 1)) = n s) :
     maximalPExtensionConstantField E p ≃+* maximalPExtensionConstantField E p where
   toFun := powTwist K p hN n
@@ -240,16 +245,16 @@ private def powTwistEquiv (n : ∀ s, ZMod (N0 * p ^ s))
   left_inv := powTwist_powTwist K p hN hn (fun s ↦ by rw [map_neg, hn]) fun s ↦ add_neg_cancel _
   right_inv := powTwist_powTwist K p hN (fun s ↦ by rw [map_neg, hn]) hn fun s ↦ neg_add_cancel _
   map_mul' x y := by
-    obtain ⟨s, hx⟩ := mem_powFixedSubfield_of_mem_maximalPExtensionConstantField K p hN x.2
-    obtain ⟨t, hy⟩ := mem_powFixedSubfield_of_mem_maximalPExtensionConstantField K p hN y.2
+    obtain ⟨s, hx⟩ := mem_powFixedSubfield_of_mem_maximalPExtensionConstantField K p hN x.property
+    obtain ⟨t, hy⟩ := mem_powFixedSubfield_of_mem_maximalPExtensionConstantField K p hN y.property
     have hx' := powFixedSubfield_mul_pow_le p N0 (le_max_left s t) hx
     have hy' := powFixedSubfield_mul_pow_le p N0 (le_max_right s t) hy
     refine Subtype.ext ?_
     rw [MulMemClass.coe_mul, coe_powTwist K p hN hn (x * y) (mul_mem hx' hy'),
       coe_powTwist K p hN hn x hx', coe_powTwist K p hN hn y hy', MulMemClass.coe_mul, mul_pow]
   map_add' x y := by
-    obtain ⟨s, hx⟩ := mem_powFixedSubfield_of_mem_maximalPExtensionConstantField K p hN x.2
-    obtain ⟨t, hy⟩ := mem_powFixedSubfield_of_mem_maximalPExtensionConstantField K p hN y.2
+    obtain ⟨s, hx⟩ := mem_powFixedSubfield_of_mem_maximalPExtensionConstantField K p hN x.property
+    obtain ⟨t, hy⟩ := mem_powFixedSubfield_of_mem_maximalPExtensionConstantField K p hN y.property
     have hx' := powFixedSubfield_mul_pow_le p N0 (le_max_left s t) hx
     have hy' := powFixedSubfield_mul_pow_le p N0 (le_max_right s t) hy
     refine Subtype.ext ?_
@@ -373,14 +378,12 @@ theorem map_levelAut_proPFiltration (s x : ℕ)
 `levelAut E p g hg K hK hN hπ hπ' s x` is `towerTranspose E p g hg K hK s` after the map induced by
 `levelTwistIso E p g hg K hK hN hπ hπ' s x` on the Artin–Schreier quotients. -/
 theorem artinSchreierTranspose_levelAut (s x : ℕ) :
-    artinSchreierTranspose p (levelAut E p g hg K hK hN hπ hπ' s x :
-        ProPQuotient (unramifiedTower K p s) p →ₜ* ProPQuotient (unramifiedTower K p s) p) =
+    artinSchreierTranspose p (levelAut E p g hg K hK hN hπ hπ' s x).toContinuousMonoidHom =
       towerTranspose E p g hg K hK s ∘ₗ
         ArtinSchreierQuotient.map p (levelTwistIso E p g hg K hK hN hπ hπ' s x).toRingHom := by
   rw [levelAut, artinSchreierTranspose_trans, artinSchreierTranspose_of_mk_conjugate p _
     (proPQuotientCongr (Classical.choose_spec (exists_algebraicClosure_ringEquiv
-      (levelTwistIso E p g hg K hK hN hπ hπ' s x).symm)) p : ProPQuotient (unramifiedTower
-        (proPCorrespondingField g K) p s) p →ₜ* ProPQuotient (unramifiedTower K p s) p)
+      (levelTwistIso E p g hg K hK hN hπ hπ' s x).symm)) p).toContinuousMonoidHom
     (proPQuotientCongr_mk _ p)]
   rfl
 
@@ -391,8 +394,7 @@ for it. -/
 theorem polarConj_levelAut_cond (s x : ℕ) :
     ∀ z ∈ integralPart (powFixedSubfield (AlgebraicClosure E) p (N0 * p ^ s)),
       ∃ z' ∈ integralPart (powFixedSubfield (AlgebraicClosure E) p (N0 * p ^ s)),
-        artinSchreierTranspose p (levelAut E p g hg K hK hN hπ hπ' s x :
-            ProPQuotient (unramifiedTower K p s) p →ₜ* ProPQuotient (unramifiedTower K p s) p)
+        artinSchreierTranspose p (levelAut E p g hg K hK hN hπ hπ' s x).toContinuousMonoidHom
             (ArtinSchreierQuotient.mk p (unramifiedTowerChart hN hπ s z)) =
           ArtinSchreierQuotient.mk p (unramifiedTowerChart hN hπ s z') := by
   rw [artinSchreierTranspose_levelAut]
@@ -407,8 +409,7 @@ the paper's index nₛ, this is the paper's identity $h_s = g'_{K K' s} \xi_s^*$
 `K` ([Abrashkin 2010, §6][Abrashkin2010]). -/
 theorem polarConj_levelAut (s x : ℕ) :
     polarConj p (unramifiedTowerChart hN hπ s) (unramifiedTowerChart hN hπ s)
-        (artinSchreierTranspose p (levelAut E p g hg K hK hN hπ hπ' s x :
-          ProPQuotient (unramifiedTower K p s) p →ₜ* ProPQuotient (unramifiedTower K p s) p))
+        (artinSchreierTranspose p (levelAut E p g hg K hK hN hπ hπ' s x).toContinuousMonoidHom)
         (polarConj_levelAut_cond E p g hg K hK hN hπ hπ' s x) =
       ((galoisSystem E p g hg K hK hN hπ
         (natCard_residueField_proPCorrespondingField_eq_pow E p g hg K hK hN) hπ').comp
@@ -428,8 +429,7 @@ private theorem levelAut_spec (s x : ℕ) (hs : 3 ≤ N0 * p ^ s)
     (L : CompatibleSystem (AlgebraicClosure E) p N0)
     (hL : L.toLinearMap s = polarConj p (unramifiedTowerChart hN hπ s)
       (unramifiedTowerChart hN hπ s)
-      (artinSchreierTranspose p (levelAut E p g hg K hK hN hπ hπ' s x :
-        ProPQuotient (unramifiedTower K p s) p →ₜ* ProPQuotient (unramifiedTower K p s) p))
+      (artinSchreierTranspose p (levelAut E p g hg K hK hN hπ hπ' s x).toContinuousMonoidHom)
       (polarConj_levelAut_cond E p g hg K hK hN hπ hπ' s x)) :
     (∃! n : ZMod (N0 * p ^ s), L.coeff s PrimeToPNat.one PrimeToPNat.one n ≠ 0) ∧
       (L.coeff s PrimeToPNat.one PrimeToPNat.one 0 ≠ 0 →
@@ -489,7 +489,7 @@ theorem existsUnique_coeff_one_one (s : ℕ) (hs : 3 ≤ N0 * p ^ s) :
       CompatibleSystem.id_toLinearMap, LinearMap.comp_id])).symm).1
 
 /-- Exactly one coefficient of indices `1`, `1` of every level of `galoisSystem` is nonzero. -/
-private theorem existsUnique_coeff_one_one_all (s : ℕ) :
+theorem existsUnique_coeff_one_one_all (s : ℕ) :
     ∃! n : ZMod (N0 * p ^ s), (galoisSystem E p g hg K hK hN hπ
       (natCard_residueField_proPCorrespondingField_eq_pow E p g hg K hK hN) hπ').coeff s
         PrimeToPNat.one PrimeToPNat.one n ≠ 0 :=
@@ -560,8 +560,7 @@ theorem twistedSystem_toLinearMap (s : ℕ) :
     (twistedSystem E p g hg K hK hN hπ hπ').toLinearMap s =
       polarConj p (unramifiedTowerChart hN hπ s) (unramifiedTowerChart hN hπ s)
         (artinSchreierTranspose p (levelAut E p g hg K hK hN hπ hπ' s
-          (twistIndex E p g hg K hK hN hπ hπ' s).val :
-          ProPQuotient (unramifiedTower K p s) p →ₜ* ProPQuotient (unramifiedTower K p s) p))
+          (twistIndex E p g hg K hK hN hπ hπ' s).val).toContinuousMonoidHom)
         (polarConj_levelAut_cond E p g hg K hK hN hπ hπ' s _) := by
   rw [polarConj_levelAut, CompatibleSystem.comp_toLinearMap,
     CompatibleSystem.frobeniusSystemNat_toLinearMap, ZMod.natCast_zmod_val]
@@ -618,7 +617,7 @@ theorem eventuallyAdmissible_twistedSystem :
   · split_ifs with h
     · exact admissibleBelow_twistedSystem E p g hg K hK hN hπ hπ' s h
     · refine CompatibleSystem.admissibleBelow_iff.2 fun a _ ha ↦ ?_
-      have := a.2.1
+      have := a.property.1
       omega
 
 /-- Under the hypotheses of `LocalFieldReconstruction.existsUnique_coeff_one_one`, `twistedSystem`

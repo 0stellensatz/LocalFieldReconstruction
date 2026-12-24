@@ -1,7 +1,9 @@
-import Mathlib
-import LocalFieldReconstruction.MaximalPExtensionTransport
-import LocalFieldReconstruction.ConstantField
-import LocalFieldReconstruction.FieldIsomorphism
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.MaximalPExtensionTransport
+public import LocalFieldReconstruction.ConstantField
+public import LocalFieldReconstruction.FieldIsomorphism
 
 /-!
 # Field isomorphisms of local fields, and the reduction to automorphisms
@@ -68,6 +70,8 @@ induced by `θ₁.trans θ₀`, which extends `f₁.trans f₀`.
 * [Serre1979] J.-P. Serre, *Local Fields*, translated by M. J. Greenberg, Graduate Texts in
   Mathematics 67, Springer, New York (1979).
 -/
+
+@[expose] public section
 
 open ValuativeRel IsLocalRing
 

@@ -1,5 +1,7 @@
-import Mathlib
-import LocalFieldReconstruction.ArtinSchreierNormalForm
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.ArtinSchreierNormalForm
 
 /-!
 # The pole filtration of the Artin–Schreier normal form
@@ -66,6 +68,8 @@ injective.
 * [NeukirchEtAl2008] J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
   Grundlehren der Mathematischen Wissenschaften **323**, Springer, Berlin (2008).
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -206,7 +210,7 @@ theorem exists_eq_add_of_notMem (n : ℕ) {z : k⸨X⸩}
   · intro h0
     have := coordFinsupp_polarSum p gh
     rw [h0, map_zero] at this
-    exact Finsupp.mem_support_iff.1 haS (by rw [← this, Finsupp.coe_zero, Pi.zero_apply])
+    exact Finsupp.mem_support_iff.1 haS (by rw [← this, FunLike.coe_zero, Pi.zero_apply])
   · rw [polarSum_apply]
     exact order_sum_single_neg p hbS (Finsupp.mem_support_iff.1 hbS)
       fun c hc _ ↦ gh.support.le_max' c hc

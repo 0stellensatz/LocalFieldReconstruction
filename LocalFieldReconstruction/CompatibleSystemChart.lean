@@ -1,6 +1,8 @@
-import Mathlib
-import LocalFieldReconstruction.AnalyticSystems
-import LocalFieldReconstruction.UnramifiedTower
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.AnalyticSystems
+public import LocalFieldReconstruction.UnramifiedTower
 
 /-!
 # Compatible systems of the unramified towers read in their charts
@@ -90,6 +92,8 @@ which are the systems of the automorphisms Fr(t) and of the isomorphisms η of t
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 open ValuativeRel IsLocalRing
@@ -157,7 +161,7 @@ theorem ArtinSchreierQuotient.map_symm_comp_map (i : F₁ →+* F₂) (i' : F₁
   rw [← ArtinSchreierQuotient.map_comp, ← ArtinSchreierQuotient.map_comp]
   exact congrArg (ArtinSchreierQuotient.map p) (RingHom.ext fun y ↦
     f'.symm_apply_eq.2 (by rw [RingHom.comp_apply, ← h, RingEquiv.toRingHom_eq_coe,
-      RingEquiv.coe_toRingHom, f.apply_symm_apply]))
+      RingHom.coe_coe, f.apply_symm_apply]))
 
 end Natural
 

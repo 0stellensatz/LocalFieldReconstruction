@@ -1,5 +1,7 @@
-import Mathlib
-import LocalFieldReconstruction.MagnusDescent
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.MagnusDescent
 
 /-!
 # The generators $D_{an}$ of Abrashkin's algebra and its finite levels
@@ -85,6 +87,8 @@ Its elements fixed by `levelSigma` are the images of A.
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -596,9 +600,9 @@ theorem D_mem_filtration_one (a : PrimeToPNat p) (n : ZMod N0) : D hN a n ∈ fi
 /-- The preimage under `dEquiv hN` of the level ideal in the letters of level at most `C` is the
 level ideal in the letters of `dLevel C`. -/
 theorem comap_dEquiv_levelIdeal (C : ℕ) (I : Ideal (𝕎 k)) (n : ℕ) :
-    (levelIdeal (levelLetters C) I n).comap (dEquiv hN) = levelIdeal (dLevel C) I n := by
+    (levelIdeal (levelLetters C) I n).comap (dEquiv hN).toRingHom = levelIdeal (dLevel C) I n := by
   ext f
-  rw [Ideal.mem_comap]
+  rw [Ideal.mem_comap, RingEquiv.coe_toRingHom]
   constructor
   · intro h
     have := linearSubst_mem_levelIdeal (dInvMatrix hN) (finite_dInvMatrix hN) (S := dLevel C)
@@ -775,7 +779,8 @@ theorem ker_toLevelRing (C M n : ℕ) :
       levelIdeal (levelLetters C) (WittVector.wittKer p k M) n := by
   ext g
   rw [RingHom.mem_ker, toLevelRing_apply, ← RingHom.mem_ker, ker_toLevelQuotient,
-    ← comap_dEquiv_levelIdeal hN, Ideal.mem_comap, RingEquiv.apply_symm_apply]
+    ← comap_dEquiv_levelIdeal hN, Ideal.mem_comap, RingEquiv.coe_toRingHom,
+    RingEquiv.apply_symm_apply]
 
 /-- The projection onto a finite level takes the coefficientwise Frobenius to `levelSigma`. -/
 theorem toLevelRing_coeffFrobenius (C M n : ℕ) (g : WordSeries (MagnusLetter p N0) (𝕎 k)) :

@@ -1,9 +1,11 @@
-import Mathlib
-import LocalFieldReconstruction.ArtinSchreierBreak
-import LocalFieldReconstruction.ArtinSchreierDuality
-import LocalFieldReconstruction.ArtinSchreierPoleFiltration
-import LocalFieldReconstruction.CohenStructure
-import LocalFieldReconstruction.Rigidity
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.ArtinSchreierBreak
+public import LocalFieldReconstruction.ArtinSchreierDuality
+public import LocalFieldReconstruction.ArtinSchreierPoleFiltration
+public import LocalFieldReconstruction.CohenStructure
+public import LocalFieldReconstruction.Rigidity
 
 /-!
 # The ramification filtration on Artin–Schreier characters
@@ -90,6 +92,8 @@ quotient of `K` by `artinSchreierRange K p ⊔ (𝒪[K]).toAddSubgroup`
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 open ValuativeRel TauCeti TauCeti.LocalFieldsRamification HahnSeries WithZero
@@ -127,7 +131,7 @@ theorem poleLE_zero (ϖ : 𝒪[K]) : poleLE ϖ 0 = (𝒪[K]).toAddSubgroup := by
 /-- The filtration by the order of the poles is increasing. -/
 theorem poleLE_mono {ϖ : 𝒪[K]} (hϖ : ϖ ≠ 0) : Monotone (poleLE ϖ) := fun m n hmn _ hx ↦
   (mem_poleLE.1 hx).trans (zpow_le_zpow_right_of_le_one₀
-    ((valuation K).pos_iff.2 fun h ↦ hϖ (Subtype.ext h)) ϖ.2 (by omega))
+    ((valuation K).pos_iff.2 fun h ↦ hϖ (Subtype.ext h)) ϖ.property (by omega))
 
 end PoleLE
 
@@ -326,7 +330,7 @@ section Orthogonal
 variable {F : Type*} [Field F] (p : ℕ) [Fact p.Prime] [CharP F p]
 
 /-- The elements of `F` whose Artin–Schreier character is trivial on `H`. -/
-private def charTrivialOn (H : Subgroup (Field.absoluteGaloisGroup F)) : AddSubgroup F :=
+def charTrivialOn (H : Subgroup (Field.absoluteGaloisGroup F)) : AddSubgroup F :=
   (artinSchreierOrth p H).toAddSubgroup.comap (ArtinSchreierQuotient.mk p)
 
 private theorem mem_charTrivialOn {H : Subgroup (Field.absoluteGaloisGroup F)} {x : F} :
@@ -351,7 +355,7 @@ private theorem toZModSubmodule_map_mk (A : AddSubgroup F) :
 
 /-- The linear forms on `ArtinSchreierPolarQuotient F p A` are the linear forms on
 `ArtinSchreierQuotient F p` vanishing on the image of `A`, through the projection. -/
-private def polarDualEquiv (A : AddSubgroup F) :
+def polarDualEquiv (A : AddSubgroup F) :
     Module.Dual (ZMod p) (ArtinSchreierPolarQuotient F p A) ≃ₗ[ZMod p]
       (LinearMap.ker (ArtinSchreierQuotient.toPolar p A)).dualAnnihilator :=
   ((ArtinSchreierQuotient.toPolar p A).quotKerEquivOfSurjective
@@ -522,7 +526,8 @@ theorem mem_sup_integer_iff {x : K} :
   · rintro ⟨a, ha⟩
     rw [← sub_add_cancel x (TauCeti.teichmullerLift K a : K)]
     exact add_mem (AddSubgroup.mem_sup_left ha)
-      (AddSubgroup.mem_sup_right (Subring.mem_toAddSubgroup.2 (TauCeti.teichmullerLift K a).2))
+      (AddSubgroup.mem_sup_right
+        (Subring.mem_toAddSubgroup.2 (TauCeti.teichmullerLift K a).property))
 
 /-! ## The image of the filtration under the character maps -/
 
@@ -601,7 +606,7 @@ theorem map_artinSchreierChar_inertiaSubgroup :
   rw [map_artinSchreierChar_of_isClosed p (isClosed_inertiaSubgroup K),
     artinSchreierOrth_inertiaSubgroup]
 
-private theorem mem_map_artinSchreierChar_inertiaSubgroup_iff
+theorem mem_map_artinSchreierChar_inertiaSubgroup_iff
     {φ : Multiplicative (Module.Dual (ZMod p) (ArtinSchreierQuotient K p))} :
     φ ∈ (inertiaSubgroup K).map (artinSchreierChar p) ↔ Multiplicative.toAdd φ ∈
       (LinearMap.ker (ArtinSchreierQuotient.toPolar p (𝒪[K]).toAddSubgroup)).dualAnnihilator := by
@@ -618,10 +623,10 @@ def inertiaCharEquiv :
     where
   toFun τ := Multiplicative.ofAdd ((polarDualEquiv p _).symm
     ⟨Multiplicative.toAdd (τ : Multiplicative _),
-      (mem_map_artinSchreierChar_inertiaSubgroup_iff p).1 τ.2⟩)
+      (mem_map_artinSchreierChar_inertiaSubgroup_iff p).1 τ.property⟩)
   invFun φ := ⟨Multiplicative.ofAdd (polarDualEquiv p _ (Multiplicative.toAdd φ) :
       Module.Dual (ZMod p) (ArtinSchreierQuotient K p)),
-    (mem_map_artinSchreierChar_inertiaSubgroup_iff p).2 (polarDualEquiv p _ _).2⟩
+    (mem_map_artinSchreierChar_inertiaSubgroup_iff p).2 (polarDualEquiv p _ _).property⟩
   left_inv τ := Subtype.ext (by simp)
   right_inv φ := by simp
   map_mul' τ τ' := Multiplicative.toAdd.injective (by

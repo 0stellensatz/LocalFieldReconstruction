@@ -1,7 +1,9 @@
-import Mathlib
-import LocalFieldReconstruction.MagnusContinuity
-import LocalFieldReconstruction.LiftingFlat
-import LocalFieldReconstruction.WittArtinSchreier
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.MagnusContinuity
+public import LocalFieldReconstruction.LiftingFlat
+public import LocalFieldReconstruction.WittArtinSchreier
 
 /-!
 # Solutions of the Frobenius equation in the absolute lifting
@@ -80,6 +82,8 @@ coordinates are open when those of the elements of `L` are (`isOpen_stabilizer_c
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 namespace LocalFieldReconstruction
@@ -99,7 +103,7 @@ variable {ι Ω : Type*} [Field Ω] [CharP Ω p] {L : Subfield Ω} {t : Ω} {e :
 
 /-- A chosen element of `absLifting p L t` sent to `j` by
 `fun i : 𝕎 Ω ↦ WittVector.frobenius i - i`. -/
-private def frobeniusSubSelfSolution (hPB : IsPBasis p L t)
+def frobeniusSubSelfSolution (hPB : IsPBasis p L t)
     (hAS : ∀ y ∈ L, ∃ z ∈ L, z ^ p - z = y) {j : 𝕎 Ω} (hj : j ∈ absLifting p L t) :
     absLifting p L t :=
   ⟨(exists_frobenius_sub_self_eq hPB hAS hj).choose,
@@ -115,11 +119,11 @@ private theorem frobenius_frobeniusSubSelfSolution_sub (hPB : IsPBasis p L t)
 /-- The coefficients of `magnusSolution hPB hAS he`, indexed by the lists of letters of the words
 read from right to left: `1` at the empty list, and at a nonempty list the chosen preimage under
 `fun i : 𝕎 Ω ↦ WittVector.frobenius i - i` of the coefficient at its tail times `e` at its head. -/
-private def magnusSolutionCoeff (hPB : IsPBasis p L t) (hAS : ∀ y ∈ L, ∃ z ∈ L, z ^ p - z = y)
+def magnusSolutionCoeff (hPB : IsPBasis p L t) (hAS : ∀ y ∈ L, ∃ z ∈ L, z ^ p - z = y)
     (he : ∀ x, e x ∈ absLifting p L t) : List ι → absLifting p L t
   | [] => 1
   | x :: l =>
-    frobeniusSubSelfSolution hPB hAS (mul_mem (magnusSolutionCoeff hPB hAS he l).2 (he x))
+    frobeniusSubSelfSolution hPB hAS (mul_mem (magnusSolutionCoeff hPB hAS he l).property (he x))
 
 /-- A solution of the Frobenius equation $\sigma f = f e$ with coefficients in the absolute lifting
 `absLifting p L t`, for a family `e` in `absLifting p L t`, when `t` is a `p`-basis of `L` and every
@@ -144,7 +148,7 @@ private theorem coeff_magnusSolution (w : FreeMonoid ι) :
 theorem coeff_magnusSolution_mem (w : FreeMonoid ι) :
     WordSeries.coeff w (magnusSolution hPB hAS he) ∈ absLifting p L t := by
   rw [coeff_magnusSolution]
-  exact (magnusSolutionCoeff hPB hAS he _).2
+  exact (magnusSolutionCoeff hPB hAS he _).property
 
 /-- `magnusSolution hPB hAS he` solves the Frobenius equation $\sigma f = f e$
 ([Abrashkin 2010, Prop. 1.1][Abrashkin2010]). -/

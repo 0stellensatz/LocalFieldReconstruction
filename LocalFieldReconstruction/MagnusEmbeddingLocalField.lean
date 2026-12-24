@@ -1,13 +1,15 @@
-import Mathlib
-import LocalFieldReconstruction.MagnusSolution
-import LocalFieldReconstruction.MagnusCompletedGroupAlgebra
-import LocalFieldReconstruction.ArtinSchreierLetters
-import LocalFieldReconstruction.MaximalPExtension
-import LocalFieldReconstruction.LiftingFlat
-import LocalFieldReconstruction.WittVectorFiniteField
-import LocalFieldReconstruction.PBasis
-import LocalFieldReconstruction.Restriction
-import LocalFieldReconstruction.Rigidity
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.MagnusSolution
+public import LocalFieldReconstruction.MagnusCompletedGroupAlgebra
+public import LocalFieldReconstruction.ArtinSchreierLetters
+public import LocalFieldReconstruction.MaximalPExtension
+public import LocalFieldReconstruction.LiftingFlat
+public import LocalFieldReconstruction.WittVectorFiniteField
+public import LocalFieldReconstruction.PBasis
+public import LocalFieldReconstruction.Restriction
+public import LocalFieldReconstruction.Rigidity
 
 /-!
 # The Magnus embedding of a local field of characteristic `p`
@@ -102,6 +104,8 @@ Prop. 1.2(a), (b) and (d).
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -539,7 +543,9 @@ theorem ramificationAlgEquiv_unique (g : ProPQuotient K p ≃ₜ* ProPQuotient K
 theorem map_filtration_ramificationAlgEquiv (g : ProPQuotient K p ≃ₜ* ProPQuotient K' p)
     (n : ℕ) :
     (TauCeti.WordSeries.filtration (ι := MagnusLetter p N0) (R := ℤ_[p]) n).map
-      (ramificationAlgEquiv d d' g) = TauCeti.WordSeries.filtration n :=
+      (ramificationAlgEquiv d d' g :
+        WordSeries (MagnusLetter p N0) ℤ_[p] →+* WordSeries (MagnusLetter p N0) ℤ_[p]) =
+      TauCeti.WordSeries.filtration n :=
   map_filtration_magnusAlgEquiv _ _ _ _ g n
 
 /-- If `g` maps the upper ramification filtration of `ProPQuotient K p` onto that of

@@ -1,5 +1,7 @@
-import Mathlib
-import LocalFieldReconstruction.ArtinSchreierFiniteField
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.ArtinSchreierFiniteField
 
 /-!
 # The coefficient arrays of linear maps on the Artin–Schreier quotient
@@ -81,6 +83,8 @@ endomorphism is injective, as an additive map from `k` to itself.
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 open HahnSeries LaurentSeries
@@ -118,7 +122,7 @@ these coordinates with the powers of the Frobenius of a finite field `k` are the
 $D_{an}$ of the abelianized inertia group modulo `p` of the maximal `p`-extension of `k⸨X⸩`, with
 scalars extended to `k` ([Abrashkin 2010, §2.2][Abrashkin2010]). -/
 def polarQuotientCoord (a : PrimeToPNat p) : V° →+ k :=
-  (Finsupp.applyAddHom a).comp (polarQuotientEquiv p).symm.toAddMonoidHom
+  (FunLike.evalAddMonoidHom (PrimeToPNat p →₀ k) a).comp (polarQuotientEquiv p).symm.toAddMonoidHom
 
 /-- The coordinate of index `a` of `v` is the value at `a` of `(polarQuotientEquiv p).symm v`. -/
 theorem polarQuotientCoord_apply (a : PrimeToPNat p) (v : V°) :
@@ -225,11 +229,11 @@ theorem finite_polarPoleSubmodule [Finite k] (n : ℕ) :
   have : Finite {a : PrimeToPNat p // (a : ℕ) ≤ n} := (PrimeToPNat.finite_setOf_le p n).to_subtype
   refine Finite.of_injective
     (fun (v : polarPoleSubmodule (k := k) p n) (a : {a : PrimeToPNat p // (a : ℕ) ≤ n}) ↦
-      polarQuotientCoord p a.1 v.1)
+      polarQuotientCoord p a.val v.val)
     fun v w h ↦ Subtype.ext (polarQuotientCoord_injective p fun a ↦ ?_)
   by_cases ha : (a : ℕ) ≤ n
   · exact congrFun h ⟨a, ha⟩
-  · rw [v.2 a (not_le.1 ha), w.2 a (not_le.1 ha)]
+  · rw [v.property a (not_le.1 ha), w.property a (not_le.1 ha)]
 
 /-- A `ZMod p`-linear endomorphism `φ` of the quotient of `k⸨X⸩` by the image of the Artin–Schreier
 map and the power series preserves the pole filtration: it maps `polarPoleSubmodule p n` into itself
@@ -265,7 +269,7 @@ theorem MapsPoleFiltration.symm [Finite k] (e : V° ≃ₗ[ZMod p] V°)
     (h : MapsPoleFiltration p (e : V° →ₗ[ZMod p] V°)) :
     MapsPoleFiltration p (e.symm : V° →ₗ[ZMod p] V°) := fun n v hv ↦ by
   obtain ⟨w, hw, rfl⟩ := h.surjOn e.injective n hv
-  rw [LinearEquiv.coe_coe, LinearEquiv.coe_coe, e.symm_apply_apply]
+  rw [LinearEquiv.coe_toLinearMap, LinearEquiv.coe_toLinearMap, e.symm_apply_apply]
   exact hw
 
 end Coordinates
@@ -344,7 +348,7 @@ private theorem sum_fin_eq_sum_zmod {M : Type*} [AddCommMonoid M] (f : Fin N0 �
     { toFun := fun n : ZMod N0 ↦ (⟨n.val, n.val_lt⟩ : Fin N0)
       invFun := fun i ↦ ((i : ℕ) : ZMod N0)
       left_inv := fun n ↦ ZMod.natCast_zmod_val n
-      right_inv := fun i ↦ Fin.ext (ZMod.val_cast_of_lt i.2) } _ _ fun _ ↦ rfl).symm
+      right_inv := fun i ↦ Fin.ext (ZMod.val_cast_of_lt i.isLt) } _ _ fun _ ↦ rfl).symm
 
 /-- The array of coefficients of a `ZMod p`-linear endomorphism `φ` of the quotient of `k⸨X⸩` by the
 image of the Artin–Schreier map and the power series, for a field `k` with `p ^ N0` elements: the
@@ -577,7 +581,7 @@ def analyticArray (φ : V° →ₗ[ZMod p] V°) (a b : ℕ) : k :=
 @[simp]
 theorem analyticArray_coe (φ : V° →ₗ[ZMod p] V°) (a b : PrimeToPNat p) :
     analyticArray p hN φ a b = artinSchreierCoeff p hN φ a b 0 :=
-  dite_eq_left ⟨a.2, b.2⟩
+  dite_eq_left ⟨a.property, b.property⟩
 
 /-- `analyticArray p hN φ a b` vanishes when `a` is zero or divisible by `p`. -/
 theorem analyticArray_eq_zero_of_left (φ : V° →ₗ[ZMod p] V°) {a : ℕ} (h : a = 0 ∨ p ∣ a)

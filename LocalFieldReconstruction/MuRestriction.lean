@@ -1,5 +1,7 @@
-import Mathlib
-import LocalFieldReconstruction.InertiaConditionC
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.InertiaConditionC
 
 /-!
 # Restriction of the field isomorphisms and their commutation with inertia
@@ -48,6 +50,8 @@ field corresponding to `E` itself is `E`.
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -99,7 +103,9 @@ private theorem laurentSeriesCongr_eq_mapRingHom (e : k₁ ≃+* k₂) (f : Laur
   rfl
 
 private theorem mapRingHom_mapRingHom (γ : k₁ →+* k₂) (δ : k₂ →+* k₃) (f : LaurentSeries k₁) :
-    HahnSeries.mapRingHom δ (HahnSeries.mapRingHom γ f) = HahnSeries.mapRingHom (δ.comp γ) f :=
+    HahnSeries.mapRingHom δ (HahnSeries.mapRingHom γ f) = HahnSeries.mapRingHom (δ.comp γ) f := by
+  ext n
+  rw [HahnSeries.coeff_mapRingHom, HahnSeries.coeff_mapRingHom, HahnSeries.coeff_mapRingHom]
   rfl
 
 private theorem map_map_eq (γ : k₁ →+* k₂) (δ : k₂ →+* k₃) (f : k₁⟦X⟧) :
@@ -172,20 +178,20 @@ private theorem map_symm_subst_eq (j : k₁ →+* k₂) (e : k₂ ≃+* k₃) (�
       PowerSeries.map (T.symm : κ →+* κ)
         ((PowerSeries.map ι₂ θ).subst (TauCeti.FormalCoordinate.map ι₃ ψ₃).toPowerSeries) := by
     rw [map_map_eq, hσ₃, ← map_map_eq,
-      map_subst_of_constantCoeff ι₃ ψ₃.constantCoeff_toPowerSeries, map_map_eq, hι₂]
-    rfl
+      map_subst_of_constantCoeff ι₃ ψ₃.constantCoeff_toPowerSeries, map_map_eq, hι₂,
+      TauCeti.FormalCoordinate.toPowerSeries_map]
   have hr : PowerSeries.map ι₃ (PowerSeries.map (e : k₂ →+* k₃)
       ((PowerSeries.map j (PowerSeries.map (σ₁.symm : k₁ →+* k₁) ψ₁.toPowerSeries)).subst θ')) =
       (TauCeti.FormalCoordinate.map (T.symm : κ →+* κ)
         (TauCeti.FormalCoordinate.map ι₁ ψ₁)).toPowerSeries.subst (PowerSeries.map ι₂ θ') := by
     rw [map_map_eq, hι₂, map_subst_of_constantCoeff ι₂ hθ', map_map_eq, map_map_eq, hj, hσ₁]
-    rfl
+    simp only [TauCeti.FormalCoordinate.toPowerSeries_map, map_map_eq]
   have hTT : (T.symm : κ →+* κ).comp (T : κ →+* κ) = RingHom.id κ :=
     RingHom.ext fun x ↦ T.symm_apply_apply x
   rw [hl, hr, h, map_subst_of_constantCoeff (T.symm : κ →+* κ)
     (constantCoeff_map_eq_zero _ (constantCoeff_map_eq_zero _ hθ')), map_map_eq, hTT,
     PowerSeries.map_id]
-  rfl
+  simp only [TauCeti.FormalCoordinate.toPowerSeries_map, id]
 
 /- The restriction on Laurent series: the left side is the substitution of `θ` after the inclusion
 `j` of the coefficients, followed by the change of coefficients `e`, the substitution of `ψ₃` and
@@ -235,8 +241,9 @@ private theorem mul_map_eq_of_map (ι : k₁ →+* κ) (σ : k₁ ≃+* k₁) (T
     rw [map_mul, map_mul, ← TauCeti.FormalCoordinate.map_comp, hσ,
       TauCeti.FormalCoordinate.map_comp]
     exact h
-  exact TauCeti.FormalCoordinate.ext (PowerSeries.map_injective ι ι.injective
-    (congrArg TauCeti.FormalCoordinate.toPowerSeries h'))
+  exact TauCeti.FormalCoordinate.ext (PowerSeries.map_injective ι ι.injective (by
+    simpa only [TauCeti.FormalCoordinate.toPowerSeries_map] using
+      congrArg TauCeti.FormalCoordinate.toPowerSeries h'))
 
 /- The commutation with inertia on Laurent series, from that of the coordinates. -/
 private theorem laurentSeriesCongr_substAlgEquiv_comm (σ : k₁ ≃+* k₁)
@@ -292,7 +299,7 @@ private theorem inclusion_comp_iterateFrobeniusEquiv :
   RingHom.ext fun c ↦ Subtype.ext <| (SubmonoidClass.coe_pow c _).trans
     (twistAut_apply_of_mem E p g hg K hK hN hπ hπ' 0
       (x := Subfield.inclusion (powFixedSubfield_le_maximalPExtensionConstantField K p hK hN 0) c)
-      c.2).symm
+      c.property).symm
 
 /- The inverse of that power of the Frobenius acts on the constants of the level `0` as the inverse
 of `twistAut`. -/
@@ -309,7 +316,7 @@ private theorem inclusion_comp_iterateFrobeniusEquiv_symm :
   have h := RingHom.congr_fun (inclusion_comp_iterateFrobeniusEquiv E p g hg hK hN hπ hπ')
     ((iterateFrobeniusEquiv (powFixedSubfield (AlgebraicClosure E) p (N0 * p ^ 0)) p
       (twistIndex E p g hg K hK hN hπ hπ' 0).val).symm c)
-  simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom, RingEquiv.apply_symm_apply] at h ⊢
+  simp only [RingHom.comp_apply, RingHom.coe_coe, RingEquiv.apply_symm_apply] at h ⊢
   rw [h, RingEquiv.symm_apply_apply]
 
 end Twist
@@ -338,7 +345,7 @@ variable {E : Type*} [Field E] [ValuativeRel E] [TopologicalSpace E] [IsNonarchi
 substitution of `inertiaCoord₀ hKL hM hϖ τ`. -/
 private theorem inertia_constantsChart₀ (τ : 𝕀[K, L, hKL])
     (z : LaurentSeries (powFixedSubfield (AlgebraicClosure E) p (M0 * p ^ 0))) :
-    τ.1 (constantsChart L.val.toRingHom (natCard_residueField_eq_pow_mul_pow_zero hM) hϖ z) =
+    τ.val (constantsChart L.val.toRingHom (natCard_residueField_eq_pow_mul_pow_zero hM) hϖ z) =
       constantsChart L.val.toRingHom (natCard_residueField_eq_pow_mul_pow_zero hM) hϖ
         (TauCeti.LaurentSeries.substAlgEquiv (inertiaCoord₀ hKL hM hϖ τ) z) := by
   let := (IntermediateField.inclusion hKL).toRingHom.toAlgebra
@@ -422,7 +429,7 @@ equality of the two isomorphisms in the charts. The paper's telescoping of the p
 Frobenius is that equality of the twists, and no field $K''$ is built
 ([Abrashkin 2010, Prop. 6.1][Abrashkin2010]). -/
 theorem coe_muField_restrict (x : K) :
-    ((muField E p g hg L hL hM hϖ hϖ' ⟨x, hKL x.2⟩ : proPCorrespondingField g L) :
+    ((muField E p g hg L hL hM hϖ hϖ' ⟨x, hKL x.property⟩ : proPCorrespondingField g L) :
       AlgebraicClosure E) =
       ((muField E p g hg K hK hN hπ hπ' x : proPCorrespondingField g K) : AlgebraicClosure E) := by
   have hN' := natCard_residueField_proPCorrespondingField_eq_pow E p g hg K hK hN
@@ -492,7 +499,8 @@ theorem muField_galoisAut_of_le (σ σ' : Field.absoluteGaloisGroup E)
     (h : g (QuotientGroup.mk σ) = QuotientGroup.mk σ') (x : L) :
     ((muField E p g hg L hL hM hϖ hϖ' ⟨galoisAut σ x, (congrArg (· ∈ L)
       (AlgEquiv.restrictNormal_commutes (galoisAut σ) L x)).mp
-        ((galoisAut σ).restrictNormal L x).2⟩ : proPCorrespondingField g L) : AlgebraicClosure E) =
+        ((galoisAut σ).restrictNormal L x).property⟩ : proPCorrespondingField g L) :
+          AlgebraicClosure E) =
       galoisAut σ' (muField E p g hg L hL hM hϖ hϖ' x : AlgebraicClosure E) := by
   let := (IntermediateField.inclusion hKL).toRingHom.toAlgebra
   have := valuativeExtension_inclusion hKL
@@ -500,12 +508,12 @@ theorem muField_galoisAut_of_le (σ σ' : Field.absoluteGaloisGroup E)
   have hM' := natCard_residueField_proPCorrespondingField_eq_pow E p g hg L hL hM
   let τ : TauCeti.LocalFieldsRamification.lowerRamificationGroup K L 0 :=
     ⟨restrictInertia hKL σ hσK, mem_lowerRamificationGroup_zero_restrictInertia hKL hσ hσK⟩
-  have hτ : ∀ y : L, galoisAut σ (y : AlgebraicClosure E) = (τ.1 y : AlgebraicClosure E) :=
+  have hτ : ∀ y : L, galoisAut σ (y : AlgebraicClosure E) = (τ.val y : AlgebraicClosure E) :=
     fun y ↦ (coe_restrictInertia_apply hKL σ hσK y).symm
   rw [galoisAut_eq_inertiaImage E p g hg hKL τ hτ h]
   have hx : (⟨galoisAut σ x, (congrArg (· ∈ L)
       (AlgEquiv.restrictNormal_commutes (galoisAut σ) L x)).mp
-        ((galoisAut σ).restrictNormal L x).2⟩ : L) = τ.1 x := Subtype.ext (hτ x)
+        ((galoisAut σ).restrictNormal L x).property⟩ : L) = τ.val x := Subtype.ext (hτ x)
   rw [hx]
   refine congrArg Subtype.val ?_
   -- the commutation of the coordinates, over the constants of the level `0`
@@ -549,7 +557,8 @@ theorem muField_galoisAut (σ σ' : Field.absoluteGaloisGroup E)
     (x : L) :
     ((muField E p g hg L hL hM hϖ hϖ' ⟨galoisAut σ x, (congrArg (· ∈ L)
       (AlgEquiv.restrictNormal_commutes (galoisAut σ) L x)).mp
-        ((galoisAut σ).restrictNormal L x).2⟩ : proPCorrespondingField g L) : AlgebraicClosure E) =
+        ((galoisAut σ).restrictNormal L x).property⟩ : proPCorrespondingField g L) :
+          AlgebraicClosure E) =
       galoisAut σ' (muField E p g hg L hL hM hϖ hϖ' x : AlgebraicClosure E) := by
   let B : IntermediateField E (AlgebraicClosure E) := ⊥
   let _ := TauCeti.finiteIntermediateFieldValuativeRel E (AlgebraicClosure E) B

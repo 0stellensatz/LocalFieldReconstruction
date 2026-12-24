@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Field isomorphisms of local fields preserve the valuation
@@ -31,6 +33,8 @@ henselian for at most one rank-one valuation up to equivalence
 * [EnglerPrestel2005] A. J. Engler, A. Prestel, *Valued Fields*, Springer Monographs in
   Mathematics, Springer, Berlin (2005).
 -/
+
+@[expose] public section
 
 open ValuativeRel Polynomial
 
@@ -176,7 +180,7 @@ theorem valuation_le_one_iff_isIntegralByRoots {ℓ : ℕ} (hℓ : ℓ.Prime)
       have : Fact p.Prime := ⟨hpprime⟩
       obtain ⟨m, -, hm⟩ := FiniteField.card 𝓀[K] p
       rw [Nat.card_eq_fintype_card, hm]
-      exact Nat.le_self_pow m.2.ne' p
+      exact Nat.le_self_pow m.property.ne' p
     rcases (Nat.prime_dvd_prime_iff_eq hpprime hℓ).1 hpℓ with rfl
     omega
   have hiff := valuation_eq_one_iff_hasAllRootsPow K hℓ hℓk hcop
@@ -222,9 +226,9 @@ theorem vle_map_iff (e : K₀ ≃+* K₁) (x y : K₀) : e x ≤ᵥ e y ↔ x �
   · simp
   have hey : e y ≠ 0 := by simpa using hy
   have h1 : valuation K₁ (e x) ≤ valuation K₁ (e y) ↔ valuation K₁ (e (x / y)) ≤ 1 := by
-    rw [map_div₀, map_div₀, div_le_one₀ (zero_lt_iff.2 (by simpa using hey))]
+    rw [map_div₀, map_div₀, div_le_one₀ (pos_iff_ne_zero.2 (by simpa using hey))]
   have h0 : valuation K₀ x ≤ valuation K₀ y ↔ valuation K₀ (x / y) ≤ 1 := by
-    rw [map_div₀, div_le_one₀ (zero_lt_iff.2 (by simpa using hy))]
+    rw [map_div₀, div_le_one₀ (pos_iff_ne_zero.2 (by simpa using hy))]
   rw [h1, h0, valuation_map_le_one_iff]
 
 /-- Every ring isomorphism of nonarchimedean local fields is continuous. -/

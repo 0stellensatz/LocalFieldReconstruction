@@ -1,5 +1,7 @@
-import Mathlib
-import LocalFieldReconstruction.ArtinSchreierArray
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.ArtinSchreierArray
 
 /-!
 # Admissible endomorphisms of the Artin–Schreier quotient
@@ -76,6 +78,8 @@ product of their two matrices of coefficients of index `0`.
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 open scoped LaurentSeries
 
@@ -392,7 +396,7 @@ theorem IsAdmissibleBelow.symm {B : ℕ} (e : V° ≃ₗ[ZMod p] V°)
     have := finite_polarPoleSubmodule (k := k) p (B - 1)
     -- the permutation `π` that `e` induces on the classes with poles of order at most `B - 1`
     have hinj : Function.Injective fun w : polarPoleSubmodule (k := k) p (B - 1) ↦
-        (⟨e w, he' _ _ w.2⟩ : polarPoleSubmodule (k := k) p (B - 1)) :=
+        (⟨e w, he' _ _ w.property⟩ : polarPoleSubmodule (k := k) p (B - 1)) :=
       fun v w h ↦ Subtype.ext (e.injective (congrArg Subtype.val h))
     let π : Equiv.Perm (polarPoleSubmodule (k := k) p (B - 1)) :=
       Equiv.ofBijective _ ⟨hinj, Finite.injective_iff_surjective.1 hinj⟩
@@ -407,7 +411,7 @@ theorem IsAdmissibleBelow.symm {B : ℕ} (e : V° ≃ₗ[ZMod p] V°)
     refine ⟨orderOf π - 1, fun w hw ↦ e.injective ?_⟩
     have h1 := hπ (orderOf π) ⟨w, hw⟩
     rw [pow_orderOf_eq_one, Equiv.Perm.one_apply] at h1
-    rw [LinearEquiv.coe_coe, e.apply_symm_apply]
+    rw [LinearEquiv.coe_toLinearMap, e.apply_symm_apply]
     calc w = ((e : V° →ₗ[ZMod p] V°) ^ (orderOf π - 1 + 1)) w := by
           rw [Nat.sub_add_cancel (orderOf_pos π)]
           exact h1

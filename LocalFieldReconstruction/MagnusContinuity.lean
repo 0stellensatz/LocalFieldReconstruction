@@ -1,6 +1,8 @@
-import Mathlib
-import LocalFieldReconstruction.MagnusEmbedding
-import LocalFieldReconstruction.WordSeriesLevel
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.MagnusEmbedding
+public import LocalFieldReconstruction.WordSeriesLevel
 
 /-!
 # Continuity of the Magnus embedding, the ideals of subgroups, and the linear coefficients
@@ -92,6 +94,8 @@ the word series, and computes the coefficients of the embedding at the letters.
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 noncomputable section
 

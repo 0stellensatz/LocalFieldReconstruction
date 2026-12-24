@@ -1,7 +1,9 @@
-import Mathlib
-import LocalFieldReconstruction.ArtinSchreierArray
-import LocalFieldReconstruction.ConstantField
-import LocalFieldReconstruction.LaurentSeriesAutomorphism
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.ArtinSchreierArray
+public import LocalFieldReconstruction.ConstantField
+public import LocalFieldReconstruction.LaurentSeriesAutomorphism
 
 /-!
 # The action of the automorphisms of a Laurent series field on its Artin–Schreier quotient
@@ -80,6 +82,8 @@ endomorphism `polarConj p e e' g hg` of the quotient above, so that it has an ar
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -299,7 +303,7 @@ theorem exists_lt_forall_map_C_eq (ε : k⸨X⸩ ≃+* k⸨X⸩) :
     have h := Module.card_eq_pow_finrank (K := ZMod p) (V := k)
     rw [ZMod.card, ← Nat.card_eq_fintype_card, hN] at h
     exact h.symm
-  refine ⟨i, hrank ▸ i.2, fun c ↦ ?_⟩
+  refine ⟨i, hrank ▸ i.isLt, fun c ↦ ?_⟩
   have hc : τ' c = c ^ p ^ (i : ℕ) := by
     rw [← hi, AlgHom.coe_pow, FiniteField.coe_frobeniusAlgHom, pow_iterate, ZMod.card]
   rw [hτ, ← hc]
@@ -345,7 +349,7 @@ theorem artinSchreierCoeff_frobeniusDual (x : ℕ) (a b : PrimeToPNat p) (n : ZM
       if a = b ∧ n = -(x : ZMod N0) then 1 else 0 := by
   refine artinSchreierCoeff_eq_of_forall p hN
     (fun n ↦ if a = b ∧ n = -(x : ZMod N0) then 1 else 0) (fun y ↦ ?_) n
-  rw [LinearEquiv.coe_coe, frobeniusDual_monomial, polarQuotientCoord_monomial,
+  rw [LinearEquiv.coe_toLinearMap, frobeniusDual_monomial, polarQuotientCoord_monomial,
     iterateFrobeniusEquiv_symm_apply_eq p hN]
   by_cases hab : a = b <;> simp [hab]
 
@@ -358,7 +362,7 @@ theorem artinSchreierCoeff_comp_frobeniusDual (φ : V° →ₗ[ZMod p] V°) (x :
       artinSchreierCoeff p hN φ a b (n + x) := by
   refine artinSchreierCoeff_eq_of_forall p hN (fun n ↦ artinSchreierCoeff p hN φ a b (n + x))
     (fun y ↦ ?_) n
-  rw [LinearMap.comp_apply, LinearEquiv.coe_coe, frobeniusDual_monomial,
+  rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, frobeniusDual_monomial,
     polarQuotientCoord_apply_monomial p hN, iterateFrobeniusEquiv_symm_apply_eq p hN]
   refine (Fintype.sum_equiv (Equiv.addRight (x : ZMod N0)) _ _ fun m ↦ ?_).symm
   rw [Equiv.coe_addRight, pow_pow_val_pow_pow_val p hN, neg_add_cancel_comm_assoc]
@@ -374,7 +378,7 @@ theorem artinSchreierCoeff_frobeniusDual_comp (φ : V° →ₗ[ZMod p] V°) (x :
   refine artinSchreierCoeff_eq_of_forall p hN
     (fun n ↦ (iterateFrobeniusEquiv k p x).symm (artinSchreierCoeff p hN φ a b (n + x)))
     (fun y ↦ ?_) n
-  rw [LinearMap.comp_apply, LinearEquiv.coe_coe, polarQuotientCoord_frobeniusDual,
+  rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, polarQuotientCoord_frobeniusDual,
     polarQuotientCoord_apply_monomial p hN, map_sum]
   refine (Fintype.sum_equiv (Equiv.addRight (x : ZMod N0)) _ _ fun m ↦ ?_).symm
   rw [Equiv.coe_addRight, map_mul, iterateFrobeniusEquiv_symm_apply_eq p hN x (y ^ _),
@@ -401,7 +405,7 @@ theorem artinSchreierCoeff_substDual (ψ : TauCeti.FormalCoordinate k) (c b : Pr
       (frobeniusEquiv k p).symm^[s]
         (((ψ⁻¹.toPowerSeries : k⸨X⸩) ^ (-(b : ℤ))).coeff (-((c * p ^ s : ℕ) : ℤ))))
     (fun y ↦ ?_) n
-  rw [LinearEquiv.coe_coe, substDual_monomial, polarQuotientCoord_mk,
+  rw [LinearEquiv.coe_toLinearMap, substDual_monomial, polarQuotientCoord_mk,
     artinSchreierCoord_substAlgEquiv_inv_single p ψ c b y hbN,
     ← Finset.sum_fiberwise (Finset.range N) (fun s ↦ -((s : ℕ) : ZMod N0))]
   refine Finset.sum_congr rfl fun m _ ↦ ?_

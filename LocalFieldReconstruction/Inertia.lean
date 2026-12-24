@@ -1,7 +1,9 @@
-import Mathlib
-import TauCeti.NumberTheory.LocalField.Herbrand.AbsoluteFiltration
-import TauCeti.NumberTheory.LocalField.Tame.Quotient
-import TauCeti.Topology.Algebra.Group.Profinite.ZHat.Decomposition
+module
+
+public import Mathlib
+public import TauCeti.NumberTheory.LocalField.Herbrand.AbsoluteFiltration
+public import TauCeti.NumberTheory.LocalField.Tame.Quotient
+public import TauCeti.Topology.Algebra.Group.Profinite.ZHat.Decomposition
 
 /-!
 # Inertia is determined by the upper ramification groups of positive index
@@ -46,6 +48,8 @@ image is trivial, and `σ` lies in inertia.
 * [Serre1979] J.-P. Serre, *Local Fields*, translated by M. J. Greenberg, Graduate Texts in
   Mathematics **67**, Springer, New York (1979).
 -/
+
+@[expose] public section
 
 open ValuativeRel TauCeti TauCeti.LocalFieldsRamification
 

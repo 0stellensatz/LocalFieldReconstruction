@@ -1,8 +1,10 @@
-import Mathlib
-import TauCeti.Topology.Algebra.Group.Profinite.Frattini
-import TauCeti.Topology.Algebra.Group.Profinite.ProP.MaximalSubgroup
-import TauCeti.Topology.Algebra.Group.Profinite.Section
-import LocalFieldReconstruction.MagnusContinuity
+module
+
+public import Mathlib
+public import TauCeti.Topology.Algebra.Group.Profinite.Frattini
+public import TauCeti.Topology.Algebra.Group.Profinite.ProP.MaximalSubgroup
+public import TauCeti.Topology.Algebra.Group.Profinite.Section
+public import LocalFieldReconstruction.MagnusContinuity
 
 /-!
 # Generators of a profinite group with a Magnus embedding
@@ -85,6 +87,8 @@ that does not involve the completed group algebra.
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -211,13 +215,14 @@ private theorem exists_forall_toAdd_eq_of_forall_sum (φ : Γ →* Multiplicativ
     if hx : x ∈ S then g fun j ↦ if (⟨x, hx⟩ : S) = j then 1 else 0 else 0
   have hg' : ∀ w : S → ZMod p, g w = ∑ i : S, w i * c i := fun w ↦ by
     rw [LinearMap.pi_apply_eq_sum_univ g w]
-    exact Finset.sum_congr rfl fun i _ ↦ by rw [smul_eq_mul, show c i = _ from dite_eq_left i.2]
+    exact Finset.sum_congr rfl fun i _ ↦ by
+      rw [smul_eq_mul, show c i = _ from dite_eq_left i.property]
   have hc := h c fun γ ↦ by
     have h₁ : g (ψ (Additive.ofMul γ)) = 0 := LinearMap.mem_ker.1 (hg ⟨Additive.ofMul γ, rfl⟩)
     rw [hg'] at h₁
     rw [← Finset.sum_coe_sort S]
     exact (Finset.sum_congr rfl fun i _ ↦ mul_comm _ _).trans h₁
-  exact hgv ((hg' _).trans (Finset.sum_eq_zero fun i _ ↦ by rw [hc i i.2, mul_zero]))
+  exact hgv ((hg' _).trans (Finset.sum_eq_zero fun i _ ↦ by rw [hc i i.property, mul_zero]))
 
 /-- If the coefficients at the letters of `ρ γ` are the basis vector `Pi.single x 1`, then so are
 their reductions modulo `p`. -/

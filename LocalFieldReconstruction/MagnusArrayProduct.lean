@@ -1,5 +1,7 @@
-import Mathlib
-import LocalFieldReconstruction.MagnusArray
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.MagnusArray
 
 /-!
 # The product formula for the arrays of automorphisms preserving the explicit ideals
@@ -67,6 +69,8 @@ with the Frobenius twists, for the third index `0`, appears in the proof
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 namespace LocalFieldReconstruction
@@ -89,7 +93,7 @@ variable [NeZero N0]
 
 /-- The part of the series `g` that is linear in the generators `D hN b n` with `b ≤ c₀`: the sum
 over these `b` and over `n` of `C (dCoeff hN (FreeMonoid.of (DLetter.mk b n)) g) * D hN b n`. -/
-private def linearPart (c₀ : ℕ) (g : WordSeries (MagnusLetter p N0) (𝕎 k)) :
+def linearPart (c₀ : ℕ) (g : WordSeries (MagnusLetter p N0) (𝕎 k)) :
     WordSeries (MagnusLetter p N0) (𝕎 k) :=
   ∑ b ∈ (PrimeToPNat.finite_setOf_le p c₀).toFinset, ∑ n : ZMod N0,
     C (dCoeff hN (FreeMonoid.of (DLetter.mk b n)) g) * D hN b n
@@ -139,7 +143,8 @@ private theorem sub_linearPart_mem_levelIdeal {g : WordSeries (MagnusLetter p N0
       rw [dCoeff] at h
       rw [h]
       exact zero_mem _
-  rwa [← comap_dEquiv_levelIdeal hN, Ideal.mem_comap, RingEquiv.apply_symm_apply] at h
+  rwa [← comap_dEquiv_levelIdeal hN, Ideal.mem_comap, RingEquiv.coe_toRingHom,
+    RingEquiv.apply_symm_apply] at h
 
 /-- For `g` in `linearIdeal hN w`, the series `linearPart hN c₀ g` lies in the extension of scalars
 of `explicitIdeal hN w ⊔ filtration 2`: it is a combination of the `C (p ^ t) * D hN b n` with

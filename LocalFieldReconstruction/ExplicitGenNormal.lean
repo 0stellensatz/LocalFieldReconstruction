@@ -1,5 +1,7 @@
-import Mathlib
-import LocalFieldReconstruction.MagnusArray
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.MagnusArray
 
 /-!
 # The normalised elements $F_\gamma (v)$ and the truncation ideal
@@ -105,6 +107,8 @@ of level `3` ([Abrashkin 2010, Prop. 5.1][Abrashkin2010]).
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 namespace LocalFieldReconstruction
@@ -189,11 +193,11 @@ theorem FTerm3.value_mem_range_natCast_iff (x : FTerm3 p) :
     exact ⟨p ^ t * b, by rw [hb, ht, zpow_natCast]; push_cast; rfl⟩
 
 /-- The quadratic term `x` with its exponent raised by `m`. -/
-private def FTerm2.shift (m : ℕ) (x : FTerm2 p) : FTerm2 p :=
+def FTerm2.shift (m : ℕ) (x : FTerm2 p) : FTerm2 p :=
   ⟨x.a₁, x.a₂, x.n + m⟩
 
 /-- The commutator term `x` with both its exponents raised by `m`. -/
-private def FTerm3.shift (m : ℕ) (x : FTerm3 p) : FTerm3 p :=
+def FTerm3.shift (m : ℕ) (x : FTerm3 p) : FTerm3 p :=
   ⟨x.a₁, x.a₂, x.n₁ + m, x.n₂ + m, by have := x.lt; push_cast; omega⟩
 
 omit hp in
@@ -448,7 +452,7 @@ private theorem C_mul_D_mul_mem_truncIdeal {c : 𝕎 k} {s : ℕ} {a : PrimeToPN
     C c * (D hN a n * g) ∈ truncIdeal hN v ∧ C c * (g * D hN a n) ∈ truncIdeal hN v := by
   have hg1 : dCoeff hN 1 g = 0 := by
     rw [dCoeff_one, constantCoeff_apply]
-    exact hg 1 Nat.one_pos
+    exact (WordSeries.mem_filtration _ _).1 hg 1 Nat.one_pos
   have hD1 : dCoeff hN 1 (D hN a n) = 0 := by
     rw [dCoeff_D, ite_eq_right (FreeMonoid.one_ne_of _)]
   refine ⟨C_mul_mul_mem_truncIdeal hN hc hD1 hg1 fun x y ↦ ?_,
@@ -775,7 +779,7 @@ private theorem exists_iterate_explicitGenNormal_eq (hγ : v ≤ γ) (n : ℕ) :
       (fun _ hg ↦ map_mem_filtration _ hg) n
       (explicitGenNormal_mem_filtration_two_of_fiber_eq_empty hN h1), fun g _ ↦ by
         rw [zero_mul, mul_zero]; exact ⟨zero_mem _, zero_mem _⟩⟩
-  · obtain ⟨⟨a, m⟩, hx⟩ := Finset.nonempty_iff_ne_empty.2 h1
+  · obtain ⟨⟨a, m⟩, hx⟩ := Finset.ne_empty_iff_nonempty.1 h1
     have hγ' : γ = (p : ℚ) ^ m * ((a : ℕ) : ℚ) := (FTerm1.mem_fiber.1 hx).symm
     have hc : (p : 𝕎 k) ^ m * ((a : ℕ) : 𝕎 k) ∈ WittVector.wittKer p k m :=
       Ideal.mul_mem_right _ _ (WittVector.p_pow_mem_wittKer m)
@@ -889,7 +893,7 @@ theorem exists_finsupp_explicitGenNormal (hv : 0 < v)
   obtain ⟨n, f, g, rfl⟩ := Submodule.mem_span_set'.1 hx
   choose m γ hγ hg using fun i ↦ (show ∃ (m : ZMod N0) (γ : ℚ), v ≤ γ ∧
     (g i : WordSeries (MagnusLetter p N0) (𝕎 k)) = (⇑σ)^[m.val] (explicitGenNormal hN v γ)
-    from (g i).2)
+    from (g i).property)
   refine ⟨∑ i, Finsupp.single (m i, γ i) (constantCoeff (f i)), fun q hq ↦ ?_, ?_⟩
   · obtain ⟨i, -, hi⟩ := Finsupp.mem_support_finsetSum q hq
     rw [Finset.mem_singleton.1 (Finsupp.support_single_subset hi)]

@@ -1,5 +1,7 @@
-import Mathlib
-import LocalFieldReconstruction.Compatibility
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.Compatibility
 
 /-!
 # Gluing isomorphisms of finite Galois subextensions into one of algebraic closures
@@ -84,6 +86,8 @@ it applies: the finite Galois subextensions containing a fixed separable element
   conjecture*, J. Théor. Nombres Bordeaux 22 (2010), no. 1, 1–50.
 -/
 
+@[expose] public section
+
 open IntermediateField
 
 namespace LocalFieldReconstruction
@@ -155,7 +159,7 @@ theorem exists_ringEquiv_eq_conjugate_of_separableClosure
   have hσ (σ : Field.absoluteGaloisGroup K₀) (x : separableClosure K₀ (AlgebraicClosure K₀)) :
       galoisAut σ (x : AlgebraicClosure K₀) ∈ separableClosure K₀ (AlgebraicClosure K₀) :=
     (map_mem_separableClosure_iff
-      (galoisAut σ : AlgebraicClosure K₀ →ₐ[K₀] AlgebraicClosure K₀)).mpr x.2
+      (galoisAut σ : AlgebraicClosure K₀ →ₐ[K₀] AlgebraicClosure K₀)).mpr x.property
   -- step 2: `θ` maps `K₀` onto `K₁`
   have hbase : ∀ x, x ∈ Set.range (algebraMap K₀ (AlgebraicClosure K₀)) ↔
       θ x ∈ Set.range (algebraMap K₁ (AlgebraicClosure K₁)) := by
@@ -166,7 +170,7 @@ theorem exists_ringEquiv_eq_conjugate_of_separableClosure
         ⟨_, IntermediateField.algebraMap_mem _ a⟩
       change θ (x' : AlgebraicClosure K₀) ∈ _
       rw [hθF]
-      refine mem_range_of_forall_galoisAut_apply_eq (F x').2 fun ρ ↦ ?_
+      refine mem_range_of_forall_galoisAut_apply_eq (F x').property fun ρ ↦ ?_
       obtain ⟨σ, rfl⟩ := α.surjective ρ
       exact hF σ x' x' ((galoisAut σ).commutes a)
     · rintro ⟨b, hb⟩
@@ -174,7 +178,7 @@ theorem exists_ringEquiv_eq_conjugate_of_separableClosure
       have hx : x = F.symm y := by
         rw [← hθF', ← θ.symm_apply_apply x, ← hb]
       rw [hx]
-      refine mem_range_of_forall_galoisAut_apply_eq (F.symm y).2 fun σ ↦ ?_
+      refine mem_range_of_forall_galoisAut_apply_eq (F.symm y).property fun σ ↦ ?_
       have h := hF σ (F.symm y) ⟨_, hσ σ (F.symm y)⟩ rfl
       rw [F.apply_symm_apply] at h
       have h' : (⟨_, hσ σ (F.symm y)⟩ : separableClosure K₀ (AlgebraicClosure K₀)) = F.symm y := by
@@ -248,13 +252,13 @@ noncomputable def gluedEquiv {𝓕 : Set (IntermediateField K₀ (AlgebraicClosu
     separableClosure K₀ (AlgebraicClosure K₀) ≃+* separableClosure K₁ (AlgebraicClosure K₁) :=
   have hpair (x y : separableClosure K₀ (AlgebraicClosure K₀)) :
       ∃ L ∈ 𝓕, (x : AlgebraicClosure K₀) ∈ L ∧ (y : AlgebraicClosure K₀) ∈ L := by
-    obtain ⟨N, hN, hx⟩ := hcov x x.2
-    obtain ⟨M, hM, hy⟩ := hcov y y.2
+    obtain ⟨N, hN, hx⟩ := hcov x x.property
+    obtain ⟨M, hM, hy⟩ := hcov y y.property
     obtain ⟨L, hL, hNL, hML⟩ := hdir N hN M hM
     exact ⟨L, hL, hNL hx, hML hy⟩
   let φ : separableClosure K₀ (AlgebraicClosure K₀) →+* separableClosure K₁ (AlgebraicClosure K₁) :=
     { toFun x := ⟨gluedMap 𝓕 Θ x, by
-        obtain ⟨N, hN, hx⟩ := hcov x x.2
+        obtain ⟨N, hN, hx⟩ := hcov x x.property
         rw [gluedMap_eq hdir hcompat hN hx]
         exact correspondingField_le_separableClosure α N ((hmem N hN x).mp hx)⟩
       map_one' := Subtype.ext <| by
@@ -280,7 +284,7 @@ noncomputable def gluedEquiv {𝓕 : Set (IntermediateField K₀ (AlgebraicClosu
       rw [gluedMap_eq hdir hcompat hL hx, gluedMap_eq hdir hcompat hL hy] at h'
       exact Subtype.ext ((Θ L).injective h'),
     fun y ↦ by
-      obtain ⟨N, hN, hy⟩ := hcov' y y.2
+      obtain ⟨N, hN, hy⟩ := hcov' y y.property
       have := hgal N hN
       have hx : (Θ N).symm y ∈ N := (hmem N hN _).mpr (by rwa [RingEquiv.apply_symm_apply])
       refine ⟨⟨_, le_separableClosure K₀ _ N hx⟩, Subtype.ext ?_⟩
@@ -319,7 +323,7 @@ theorem galoisAut_gluedEquiv_apply {𝓕 : Set (IntermediateField K₀ (Algebrai
     (hxy : galoisAut σ (x : AlgebraicClosure K₀) = y) :
     galoisAut (α σ) (gluedEquiv α hdir hcompat hgal hcov hcov' hmem x : AlgebraicClosure K₁) =
       gluedEquiv α hdir hcompat hgal hcov hcov' hmem y := by
-  obtain ⟨N, hN, hx⟩ := hcov x x.2
+  obtain ⟨N, hN, hx⟩ := hcov x x.property
   have := hgal N hN
   have hy : (y : AlgebraicClosure K₀) ∈ N := by
     rw [← hxy]

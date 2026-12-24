@@ -1,6 +1,8 @@
-import Mathlib
-import LocalFieldReconstruction.ConstantField
-import LocalFieldReconstruction.LaurentWitt
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.ConstantField
+public import LocalFieldReconstruction.LaurentWitt
 
 /-!
 # The unramified tower of a local field and its Laurent series charts
@@ -68,6 +70,8 @@ compatible with the inclusions of the levels ([Serre 1979, Chap. II, §4, Thm. 2
 * [Serre1979] J.-P. Serre, *Local Fields*, translated by M. J. Greenberg, Graduate Texts in
   Mathematics 67, Springer, New York (1979).
 -/
+
+@[expose] public section
 
 open ValuativeRel IsLocalRing
 
@@ -137,7 +141,7 @@ noncomputable def powFixedSubfieldEquiv (ι : L →+* Ω) {N : ℕ} (hN : Nat.ca
     fun x ↦ by
       have hx : (x : Ω) ∈ (constantSubfield L p).map ι := by
         rw [map_constantSubfield_eq_powFixedSubfield ι hN]
-        exact x.2
+        exact x.property
       obtain ⟨c, hc, hcx⟩ := Subfield.mem_map.mp hx
       obtain ⟨a, rfl⟩ := exists_teichmullerLift_eq_of_mem_constantSubfield hc
       exact ⟨a, Subtype.ext hcx⟩⟩).symm
@@ -223,7 +227,7 @@ theorem algebraMap_constantsChart_of_eq {ι : L →+* Ω} {ι' : L' →+* Ω}
         (HahnSeries.mapRingHom (Subfield.inclusion (powFixedSubfield_mono Ω p hNN))) := by
     refine laurentSeries_ringHom_ext_of_valuation_lt_one (fun g ↦ ?_) (fun g ↦ ?_) (fun c ↦ ?_)
       ?_ ?_
-    · exact (algebraMap 𝒪[L] 𝒪[L'] ⟨_, constantsChart_ofPowerSeries_mem ι hN hπ g⟩).2
+    · exact (algebraMap 𝒪[L] 𝒪[L'] ⟨_, constantsChart_ofPowerSeries_mem ι hN hπ g⟩).property
     · change constantsChart ι' hN' hπ' (HahnSeries.mapRingHom _ _) ∈ 𝒪[L']
       rw [HahnSeries.mapRingHom_apply, HahnSeries.map_ofPowerSeries]
       exact constantsChart_ofPowerSeries_mem ι' hN' hπ' _
@@ -477,7 +481,7 @@ theorem natCard_residueField_unramifiedTower (s : ℕ) [ValuativeRel (unramified
   rw [TauCeti.natCard_residueField E (unramifiedTower K p s), inertiaDegree_unramifiedTower,
     pow_mul, ← TauCeti.natCard_residueField E K]
 
-private theorem natCard_residueField_unramifiedTower_eq_pow {N : ℕ} (hN : Nat.card 𝓀[K] = p ^ N)
+theorem natCard_residueField_unramifiedTower_eq_pow {N : ℕ} (hN : Nat.card 𝓀[K] = p ^ N)
     (s : ℕ) [ValuativeRel (unramifiedTower K p s)] [TopologicalSpace (unramifiedTower K p s)]
     [IsNonarchimedeanLocalField (unramifiedTower K p s)]
     [ValuativeExtension E (unramifiedTower K p s)] :

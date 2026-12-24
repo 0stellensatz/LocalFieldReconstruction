@@ -1,6 +1,8 @@
-import Mathlib
-import LocalFieldReconstruction.TwistIndex
-import LocalFieldReconstruction.LocallyAnalytic
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.TwistIndex
+public import LocalFieldReconstruction.LocallyAnalytic
 
 /-!
 # The field isomorphism defined by the twisted system of an automorphism of the pro-`p` group
@@ -74,6 +76,8 @@ index of the level `0`, it is the field isomorphism `muField`.
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 open Filter
@@ -106,6 +110,9 @@ theorem constantsChart_congr_exponent (ι : L →+* Ω) {N N' : ℕ} (h : N = N'
       (congrArg (powFixedSubfield Ω p) h)) z) = constantsChart ι hN hπ z := by
   subst h
   congr 1
+  ext n
+  rw [coeff_laurentSeriesCongr]
+  rfl
 
 end Exponent
 
@@ -272,8 +279,7 @@ theorem coe_etaField_const (c : powFixedSubfield (AlgebraicClosure E) p (N0 * p 
   rw [etaField_chart]
   have hC : TauCeti.LaurentSeries.substAlgEquiv (coordinate E p g hg K hK hN hπ hπ')
       (HahnSeries.C c) = HahnSeries.C c := by
-    have h := (TauCeti.LaurentSeries.substAlgEquiv (coordinate E p g hg K hK hN hπ hπ')).commutes c
-    rwa [LaurentSeries.algebraMap_apply] at h
+    rw [HahnSeries.C_apply, TauCeti.LaurentSeries.substAlgEquiv_single_zero]
   rw [hC]
   exact ι_constantsChart_C (proPCorrespondingField g K).val.toRingHom _ hπ' c
 
@@ -334,15 +340,14 @@ theorem coe_muField_const (c : powFixedSubfield (AlgebraicClosure E) p (N0 * p ^
         (constantsChart K.val.toRingHom (natCard_residueField_eq_pow_mul_pow_zero hN) hπ
           (HahnSeries.C c)) : AlgebraicClosure E) =
       ((twistAut E p g hg K hK hN hπ hπ').symm
-        ⟨c, powFixedSubfield_le_maximalPExtensionConstantField K p hK hN 0 c.2⟩ :
+        ⟨c, powFixedSubfield_le_maximalPExtensionConstantField K p hK hN 0 c.property⟩ :
           AlgebraicClosure E) := by
   set n := twistIndex E p g hg K hK hN hπ hπ' 0
   set σ := iterateFrobeniusEquiv (powFixedSubfield (AlgebraicClosure E) p (N0 * p ^ 0)) p n.val
   rw [muField_chart]
   have hC : TauCeti.LaurentSeries.substAlgEquiv (coordinate E p g hg K hK hN hπ hπ')
       (HahnSeries.C c) = HahnSeries.C c := by
-    have h := (TauCeti.LaurentSeries.substAlgEquiv (coordinate E p g hg K hK hN hπ hπ')).commutes c
-    rwa [LaurentSeries.algebraMap_apply] at h
+    rw [HahnSeries.C_apply, TauCeti.LaurentSeries.substAlgEquiv_single_zero]
   have hσ : (laurentSeriesCongr σ).symm (HahnSeries.C c) = HahnSeries.C (σ.symm c) := by
     rw [laurentSeriesCongr_symm]
     refine HahnSeries.ext (funext fun m ↦ ?_)
@@ -357,7 +362,7 @@ theorem coe_muField_const (c : powFixedSubfield (AlgebraicClosure E) p (N0 * p ^
       rw [Nat.cast_add, ZMod.natCast_zmod_val, ZMod.natCast_zmod_val, neg_add_cancel, Nat.cast_zero]
     rw [pow_pow_eq_of_val_eq p N0 c h]
     exact (pow_one c).symm
-  rw [hC, hσ, twistAut_symm_apply_of_mem E p g hg K hK hN hπ hπ' 0 c.2]
+  rw [hC, hσ, twistAut_symm_apply_of_mem E p g hg K hK hN hπ hπ' 0 c.property]
   refine (ι_constantsChart_C (proPCorrespondingField g K).val.toRingHom _ hπ' _).trans ?_
   rw [hpow, SubmonoidClass.coe_pow]
 

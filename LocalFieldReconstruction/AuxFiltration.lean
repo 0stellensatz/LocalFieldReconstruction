@@ -1,8 +1,10 @@
-import Mathlib
-import LocalFieldReconstruction.AuxTower
-import LocalFieldReconstruction.HerbrandExamples
-import LocalFieldReconstruction.AbsoluteSubgroup
-import LocalFieldReconstruction.Rigidity
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.AuxTower
+public import LocalFieldReconstruction.HerbrandExamples
+public import LocalFieldReconstruction.AbsoluteSubgroup
+public import LocalFieldReconstruction.Rigidity
 
 /-!
 # The twisted upper filtration of the auxiliary field
@@ -81,6 +83,8 @@ at `w` ([Abrashkin 2010, §4.3][Abrashkin2010]).
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
 
+@[expose] public section
+
 open ValuativeRel Polynomial TauCeti TauCeti.LocalFieldsRamification IntermediateField
 open scoped IntermediateField
 
@@ -131,7 +135,7 @@ theorem range_restrictScalarsHom (L : IntermediateField F E) :
     (AlgEquiv.restrictScalarsHom (S := L) F : (E ≃ₐ[L] E) →* (E ≃ₐ[F] E)).range =
       L.fixingSubgroup := by
   ext σ
-  refine ⟨?_, fun hσ ↦ ⟨AlgEquiv.ofRingEquiv (f := σ.toRingEquiv) fun c ↦ hσ c, ?_⟩⟩
+  refine ⟨?_, fun hσ ↦ ⟨AlgEquiv.ofCommutes (e := σ.toRingEquiv) fun c ↦ hσ c, ?_⟩⟩
   · rintro ⟨τ, rfl⟩ c
     exact τ.commutes c
   · exact AlgEquiv.ext fun _ ↦ rfl

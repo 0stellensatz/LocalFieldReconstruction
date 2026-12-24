@@ -1,6 +1,8 @@
-import Mathlib
-import LocalFieldReconstruction.ExplicitGenerators
-import LocalFieldReconstruction.QuotientCoefficients
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.ExplicitGenerators
+public import LocalFieldReconstruction.QuotientCoefficients
 
 /-!
 # Abrashkin's explicit ideals A(v)
@@ -88,6 +90,8 @@ under the Frobenius containing given series over `𝕎 k`, `sigmaSpan S`, which 
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 noncomputable section
 

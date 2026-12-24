@@ -1,5 +1,7 @@
-import Mathlib
-import LocalFieldReconstruction.AuxConstant
+module
+
+public import Mathlib
+public import LocalFieldReconstruction.AuxConstant
 
 /-!
 # The equation (4.6) for X^c
@@ -65,6 +67,8 @@ and `σ𝓛` is its Frobenius `WordSeries.map (laurentFrobenius p 𝓀[K])`.
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -171,11 +175,11 @@ theorem stabilizer_eq_of_equiv {x x' : (magnusAlgebra p N0 ⧸ 𝔦) ⊗[ℤ] au
   refine stabilizer_eq_of_sub_sub_eq
     (lTensorHom (𝔦 := 𝔦) (auxFrob π P M)).toRingHom.toAddMonoidHom
     (fun τ : auxGaloisGroup π P ↦
-      (lTensorHom (𝔦 := 𝔦) (auxAction π P M τ τ.2)).toRingHom.toAddMonoidHom)
+      (lTensorHom (𝔦 := 𝔦) (auxAction π P M τ τ.property)).toRingHom.toAddMonoidHom)
     (fun y hy τ ↦ ?_) (z := auxReduce π P h𝔦 z)
-    (fun τ ↦ lTensorHom_auxAction_auxReduce π P h𝔦 τ.2 z) ?_ ⟨τ, hτ⟩
+    (fun τ ↦ lTensorHom_auxAction_auxReduce π P h𝔦 τ.property z) ?_ ⟨τ, hτ⟩
   · obtain ⟨n, rfl⟩ := auxCoeff_lTensor_fixed π P y hy
-    change lTensorHom (auxAction π P M τ τ.2) (n ⊗ₜ[ℤ] 1) = n ⊗ₜ[ℤ] 1
+    change lTensorHom (auxAction π P M τ τ.property) (n ⊗ₜ[ℤ] 1) = n ⊗ₜ[ℤ] 1
     rw [lTensorHom_tmul, map_one]
   · change x - lTensorHom (auxFrob π P M) x - (x' - lTensorHom (auxFrob π P M) x') =
       auxReduce π P h𝔦 z - lTensorHom (auxFrob π P M) (auxReduce π P h𝔦 z)
@@ -343,13 +347,13 @@ def auxR5 : WordSeries (MagnusLetter p N0) (WittVector p k)⸨X⸩ :=
           (auxD hN a₁ s₁ * auxD hN a₂ s₂ - auxD hN a₂ s₂ * auxD hN a₁ s₁)
 
 /-- The terms of ω_s at the letters of level at most `C`, in the generators `auxD`. -/
-private def omegaC (s : ℕ) : WordSeries (MagnusLetter p N0) (WittVector p k)⸨X⸩ :=
+def omegaC (s : ℕ) : WordSeries (MagnusLetter p N0) (WittVector p k)⸨X⸩ :=
   ∑ a ∈ (PrimeToPNat.finite_setOf_le p C).toFinset,
     WordSeries.C (HahnSeries.single (-((a * P.q * p ^ s : ℕ) : ℤ)) 1 *
       auxExpand k P (P.auxEs a s)) * auxD hN a s
 
 /-- The terms of ẽ₁′ at the letters `MagnusLetter.mk a r` of level at most `C`, shifted. -/
-private def twistC (t : ℕ) (n : ZMod N0) : WordSeries (MagnusLetter p N0) (WittVector p k)⸨X⸩ :=
+def twistC (t : ℕ) (n : ZMod N0) : WordSeries (MagnusLetter p N0) (WittVector p k)⸨X⸩ :=
   ∑ a ∈ (PrimeToPNat.finite_setOf_le p C).toFinset,
     WordSeries.C (HahnSeries.single (-((a * p ^ t : ℕ) : ℤ)) (1 : WittVector p k)) * auxD hN a n
 

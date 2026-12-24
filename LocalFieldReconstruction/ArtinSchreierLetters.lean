@@ -1,9 +1,11 @@
-import Mathlib
-import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
-import LocalFieldReconstruction.ArtinSchreierFiniteField
-import LocalFieldReconstruction.ArtinSchreierPairing
-import LocalFieldReconstruction.CohenStructure
-import LocalFieldReconstruction.Rigidity
+module
+
+public import Mathlib
+public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+public import LocalFieldReconstruction.ArtinSchreierFiniteField
+public import LocalFieldReconstruction.ArtinSchreierPairing
+public import LocalFieldReconstruction.CohenStructure
+public import LocalFieldReconstruction.Rigidity
 
 /-!
 # The Artin–Schreier letters of a local field of characteristic `p`
@@ -85,6 +87,8 @@ instance `instMulSemiringActionAbsoluteGaloisGroup` of this file.
 * [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
   conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -226,7 +230,7 @@ variable {k : Type*} [Field k] {p : ℕ} [Algebra (ZMod p) k] {N0 : ℕ}
 
 /-- The basis of `(PrimeToPNat p →₀ k) × ZMod p` over `ZMod p` indexed by the letters: the letter
 `MagnusLetter.mk a r` goes to `(Finsupp.single a (b r), 0)`, and `MagnusLetter.zero` to `(0, 1)`. -/
-private def letterBasis (b : Module.Basis (Fin N0) (ZMod p) k) :
+def letterBasis (b : Module.Basis (Fin N0) (ZMod p) k) :
     Module.Basis (MagnusLetter p N0) (ZMod p) ((PrimeToPNat p →₀ k) × ZMod p) :=
   ((Finsupp.basis fun _ : PrimeToPNat p ↦ b).reindex (Equiv.sigmaEquivProd _ _)).prod
     (Module.Basis.singleton Unit (ZMod p))
@@ -249,7 +253,7 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
 
 /-- The basis of `ArtinSchreierQuotient K p` over `ZMod p` formed by the classes of the letter
 elements (`fieldLetterBasis_apply`). -/
-private def fieldLetterBasis (b : Module.Basis (Fin N0) (ZMod p) 𝓀[K]) :
+def fieldLetterBasis (b : Module.Basis (Fin N0) (ZMod p) 𝓀[K]) :
     Module.Basis (MagnusLetter p N0) (ZMod p) (ArtinSchreierQuotient K p) :=
   ((letterBasis b).map (artinSchreierQuotientLaurentEquiv p).symm).map
     (ArtinSchreierQuotient.mapEquiv p (laurentSeriesEquiv p hπ))
