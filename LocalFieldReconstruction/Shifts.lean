@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # The shifts of the symbol connect every coset
@@ -9,6 +11,8 @@ rationals `(m / ((p ^ f - 1) * p ^ k) : ℚ)`, for `m` an integer and `k` a natu
 `shifts_connect`. It is the arithmetic step in the symbol of a filtered class of
 `SolvableQuotient K 3` over `SolvableQuotient K 2`, for `K` of equal characteristic.
 -/
+
+@[expose] public section
 
 namespace LocalFieldReconstruction
 

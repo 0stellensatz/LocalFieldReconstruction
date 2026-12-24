@@ -31,7 +31,7 @@ A block of prose that documents the file must therefore be `/-! ... -/`, not `/-
 
 ## Module docstring
 
-A module docstring goes after the file's `import` block. A title and a sentence is a complete one, and that is what most entries want. When there is more to say, these are the headings to say it under, in this order:
+A module docstring goes after the file's `import` block, before its `public section`. A title and a sentence is a complete one, and that is what most entries want. When there is more to say, these are the headings to say it under, in this order:
 
 - `# <title>` — the file's title, first-level.
 - A summary paragraph of what the file contains.

@@ -1,5 +1,9 @@
-import Mathlib
-import TauCeti.NumberTheory.LocalField.Herbrand.AbsoluteFiltration
+module
+
+public import Mathlib
+public import TauCeti.NumberTheory.LocalField.Herbrand.AbsoluteFiltration
+
+@[expose] public section
 
 namespace LocalFieldReconstruction
 

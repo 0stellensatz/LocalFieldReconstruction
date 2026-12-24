@@ -1,6 +1,8 @@
-import Mathlib
-import TauCeti.NumberTheory.LocalField.Herbrand.AbsoluteFiltration
-import LocalFieldReconstruction.Basic
+module
+
+public import Mathlib
+public import TauCeti.NumberTheory.LocalField.Herbrand.AbsoluteFiltration
+public import LocalFieldReconstruction.Basic
 
 /-!
 # Anabelian reconstruction of nonarchimedean local fields
@@ -31,6 +33,8 @@ The targets of the repository, documented, to be proved, in three parts:
 * [NeukirchEtAl2008] J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
   Grundlehren der Mathematischen Wissenschaften **323**, Springer, Berlin (2008).
 -/
+
+@[expose] public section
 
 /-! ## Reconstruction from the absolute Galois group -/
 
