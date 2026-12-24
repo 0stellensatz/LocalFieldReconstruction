@@ -18,6 +18,9 @@ isomorphism; and the maximal pro-`p` quotient `ProPQuotient K p`, with its filtr
 
 * `closedDerived K m`, `SolvableQuotient K m`: the closure of the `m`th derived subgroup of the
   absolute Galois group, and the quotient by it.
+* `SolvableQuotient.lowerEquiv α h`: the isomorphism
+  `SolvableQuotient K₀ m ≃ₜ* SolvableQuotient K₁ m` that an isomorphism `α` at a level `n ≥ m`
+  induces.
 * `filtration K m v`: the image in `SolvableQuotient K m` of
   `TauCeti.localAbsoluteUpperRamificationGroup K v`, in Serre's normalization.
 * `IsFiltered α`: a continuous isomorphism `α : SolvableQuotient K₀ m ≃ₜ* SolvableQuotient K₁ m`
@@ -128,6 +131,83 @@ instance closedDerived_normal (K : Type*) [Field K] (m : ℕ) : (closedDerived K
 with the quotient topology. -/
 abbrev SolvableQuotient (K : Type*) [Field K] (m : ℕ) : Type _ :=
   Field.absoluteGaloisGroup K ⧸ closedDerived K m
+
+/-- `closedDerived K n ≤ closedDerived K m` for `m ≤ n`. -/
+theorem closedDerived_anti (K : Type*) [Field K] {m n : ℕ} (h : m ≤ n) :
+    closedDerived K n ≤ closedDerived K m :=
+  Subgroup.topologicalClosure_mono (Subgroup.derivedSeries_antitone _ h)
+
+/-- The projection `SolvableQuotient K n →ₜ* SolvableQuotient K m`, for `m ≤ n`. -/
+noncomputable def SolvableQuotient.proj (K : Type*) [Field K] {m n : ℕ} (h : m ≤ n) :
+    SolvableQuotient K n →ₜ* SolvableQuotient K m where
+  toMonoidHom := QuotientGroup.map _ _ (MonoidHom.id _) (closedDerived_anti K h)
+  continuous_toFun :=
+    (QuotientGroup.isQuotientMap_mk _).continuous_iff.2 QuotientGroup.continuous_mk
+
+/-- The continuous homomorphism `SolvableQuotient K₀ m →ₜ* SolvableQuotient K₁ m` through which a
+continuous homomorphism `Φ : Field.absoluteGaloisGroup K₀ →ₜ* SolvableQuotient K₁ m` factors. -/
+noncomputable def SolvableQuotient.lift {K₀ K₁ : Type*} [Field K₀] [Field K₁] {m : ℕ}
+    (Φ : Field.absoluteGaloisGroup K₀ →ₜ* SolvableQuotient K₁ m) :
+    SolvableQuotient K₀ m →ₜ* SolvableQuotient K₁ m :=
+  have hΦ : closedDerived K₀ m ≤ Φ.toMonoidHom.ker := by
+    refine Subgroup.topologicalClosure_minimal _ ?_ ?_
+    · rw [← Subgroup.map_eq_bot_iff, ← le_bot_iff]
+      refine (Subgroup.map_derivedSeries_le_derivedSeries _ m).trans ?_
+      rw [← Subgroup.map_derivedSeries_eq (QuotientGroup.mk'_surjective _), ← le_bot_iff.mp
+        (QuotientGroup.map_mk'_self (closedDerived K₁ m)).le]
+      exact Subgroup.map_mono (Subgroup.le_topologicalClosure _)
+    · exact isClosed_singleton.preimage Φ.continuous
+  { toMonoidHom := QuotientGroup.lift _ Φ.toMonoidHom hΦ
+    continuous_toFun := (QuotientGroup.isQuotientMap_mk _).continuous_iff.2 Φ.continuous }
+
+theorem SolvableQuotient.lift_mk {K₀ K₁ : Type*} [Field K₀] [Field K₁] {m : ℕ}
+    (Φ : Field.absoluteGaloisGroup K₀ →ₜ* SolvableQuotient K₁ m)
+    (σ : Field.absoluteGaloisGroup K₀) :
+    SolvableQuotient.lift Φ (QuotientGroup.mk σ) = Φ σ :=
+  rfl
+
+/-- The projection `Field.absoluteGaloisGroup K →ₜ* SolvableQuotient K m`. -/
+noncomputable def SolvableQuotient.mkHom (K : Type*) [Field K] (m : ℕ) :
+    Field.absoluteGaloisGroup K →ₜ* SolvableQuotient K m :=
+  ⟨QuotientGroup.mk' _, QuotientGroup.continuous_mk⟩
+
+/-- The continuous homomorphism `SolvableQuotient K₀ m →ₜ* SolvableQuotient K₁ m` that a continuous
+homomorphism `α : SolvableQuotient K₀ n →ₜ* SolvableQuotient K₁ n` induces, for `m ≤ n`. -/
+noncomputable def SolvableQuotient.lower {K₀ K₁ : Type*} [Field K₀] [Field K₁] {m n : ℕ}
+    (α : SolvableQuotient K₀ n →ₜ* SolvableQuotient K₁ n) (h : m ≤ n) :
+    SolvableQuotient K₀ m →ₜ* SolvableQuotient K₁ m :=
+  SolvableQuotient.lift ((SolvableQuotient.proj K₁ h).comp (α.comp (SolvableQuotient.mkHom K₀ n)))
+
+theorem SolvableQuotient.lower_mk {K₀ K₁ : Type*} [Field K₀] [Field K₁] {m n : ℕ}
+    (α : SolvableQuotient K₀ n →ₜ* SolvableQuotient K₁ n) (h : m ≤ n)
+    (σ : Field.absoluteGaloisGroup K₀) (τ : Field.absoluteGaloisGroup K₁)
+    (hστ : α (QuotientGroup.mk σ) = QuotientGroup.mk τ) :
+    SolvableQuotient.lower α h (QuotientGroup.mk σ) = QuotientGroup.mk τ := by
+  change SolvableQuotient.proj K₁ h (α (QuotientGroup.mk σ)) = _
+  rw [hστ]
+  rfl
+
+theorem SolvableQuotient.lower_symm_lower {K₀ K₁ : Type*} [Field K₀] [Field K₁] {m n : ℕ}
+    (α : SolvableQuotient K₀ n ≃ₜ* SolvableQuotient K₁ n) (h : m ≤ n) (x : SolvableQuotient K₀ m) :
+    SolvableQuotient.lower α.symm.toContinuousMonoidHom h
+      (SolvableQuotient.lower α.toContinuousMonoidHom h x) = x := by
+  obtain ⟨σ, rfl⟩ := QuotientGroup.mk_surjective x
+  obtain ⟨τ, hτ⟩ := QuotientGroup.mk_surjective (α (QuotientGroup.mk σ))
+  rw [SolvableQuotient.lower_mk _ h σ τ hτ.symm,
+    SolvableQuotient.lower_mk _ h τ σ (by simp [ContinuousMulEquiv.coe_toContinuousMonoidHom, hτ])]
+
+/-- The continuous isomorphism `SolvableQuotient K₀ m ≃ₜ* SolvableQuotient K₁ m` that a continuous
+isomorphism `α : SolvableQuotient K₀ n ≃ₜ* SolvableQuotient K₁ n` induces, for `m ≤ n`. -/
+noncomputable def SolvableQuotient.lowerEquiv {K₀ K₁ : Type*} [Field K₀] [Field K₁] {m n : ℕ}
+    (α : SolvableQuotient K₀ n ≃ₜ* SolvableQuotient K₁ n) (h : m ≤ n) :
+    SolvableQuotient K₀ m ≃ₜ* SolvableQuotient K₁ m where
+  toFun := SolvableQuotient.lower α.toContinuousMonoidHom h
+  invFun := SolvableQuotient.lower α.symm.toContinuousMonoidHom h
+  left_inv := SolvableQuotient.lower_symm_lower α h
+  right_inv x := by simpa using SolvableQuotient.lower_symm_lower α.symm h x
+  map_mul' := map_mul _
+  continuous_toFun := (SolvableQuotient.lower α.toContinuousMonoidHom h).continuous_toFun
+  continuous_invFun := (SolvableQuotient.lower α.symm.toContinuousMonoidHom h).continuous_toFun
 
 /-- The image filtration: `filtration K m v` is the image in `SolvableQuotient K m` of the upper
 ramification group `TauCeti.localAbsoluteUpperRamificationGroup K v`. -/

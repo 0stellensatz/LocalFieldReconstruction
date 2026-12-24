@@ -34,6 +34,20 @@ sources:
     location: "Thm. A; p.2"
     relationship: "formalizes"
     note: "Thm. A for the maximal p-extensions, and the remark on p.2 extending it to the absolute Galois groups."
+  - title: "A counterexample for the local analogy of a theorem by Iwasawa and Uchida"
+    authors: ["Shuji Yamagata"]
+    id: "Proc. Japan Acad. 52 (1976), no. 6, 276–278"
+    type: "article"
+    location: "Thm."
+    relationship: "formalizes"
+    note: "Non-isomorphic finite extensions of Q_p with isomorphic absolute Galois groups."
+  - title: "On the characterization of local fields by their absolute Galois groups"
+    authors: ["Moshe Jarden", "Jürgen Ritter"]
+    id: "J. Number Theory 11 (1979), no. 1, 1–13"
+    type: "article"
+    location: "p.10"
+    relationship: "formalizes"
+    note: "Further examples of the same; cited with Yamagata's."
 
 classification:
   arxiv: ["math.NT"]
@@ -41,7 +55,7 @@ classification:
 
 status:
   scope: "Draft: the targets are stated in Challenge.lean; none is proved yet."
-  sorry_count: 20
+  sorry_count: 23
   sorry_in_definitions: 0
   axioms: []
   main_results: []
