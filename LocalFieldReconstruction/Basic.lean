@@ -23,8 +23,8 @@ filtration `proPFiltration K p v`.
 * `solvableFiltration K m v`: the image in `SolvableQuotient K m` of
   `TauCeti.localAbsoluteUpperRamificationGroup K v`, in Serre's normalization. An isomorphism
   `α : SolvableQuotient K₀ m ≃ₜ* SolvableQuotient K₁ m` is filtered when it maps
-  `solvableFiltration K₀ m v` onto `solvableFiltration K₁ m v` for every `v` with `0 ≤ (v : ℝ)`,
-  the same `v` on both sides; the statements spell this condition out where they ask it.
+  `solvableFiltration K₀ m v` onto `solvableFiltration K₁ m v` for every `v` with `0 ≤ (v : ℝ)`, the
+  same `v` on both sides; the statements spell this condition out where they ask it.
 * `IsInner α`: an automorphism of `SolvableQuotient K m` that is conjugation by an element.
 * `InducesIdentityAt α r`: the automorphism `α` of `SolvableQuotient K n` induces the identity on
   `SolvableQuotient K r`.
@@ -34,17 +34,17 @@ filtration `proPFiltration K p v`.
 * `SolvableEtaSurjective K m` and `SolvableEtaInjective K m`: the two halves of the bijectivity of
   ηᵐ, from the field automorphisms of `K` to the filtered automorphisms of `SolvableQuotient K m`
   modulo inner ones.
-* `AbsoluteEtaSurjective K` and `AbsoluteEtaInjective K`: the same for η^∞, the map with no
-  quotient taken, to the filtered automorphisms of the absolute Galois group modulo inner ones.
+* `AbsoluteEtaSurjective K` and `AbsoluteEtaInjective K`: the same for η^∞, the map with no quotient
+  taken, to the filtered automorphisms of the absolute Galois group modulo inner ones.
 * `proPKernel K p`, `ProPQuotient K p`, `proPFiltration K p v`: the kernel of the maximal pro-`p`
-  quotient of the absolute Galois group, the quotient, the Galois group of the maximal
-  `p`-extension of `K`, and the image of the upper ramification filtration in it.
+  quotient of the absolute Galois group, the quotient, the Galois group of the maximal `p`-extension
+  of `K`, and the image of the upper ramification filtration in it.
 
 ## Main statements
 
-* `exists_isFiltered_eq_conjugate`: conjugation by an isomorphism of algebraic closures extending
-  a field isomorphism induces a filtered isomorphism at every level; that is, ηᵐ lands in the
-  filtered classes.
+* `exists_isFiltered_eq_conjugate`: conjugation by an isomorphism of algebraic closures extending a
+  field isomorphism induces a filtered isomorphism at every level; that is, ηᵐ lands in the filtered
+  classes.
 
 ## Implementation notes
 
@@ -79,14 +79,14 @@ filtration `proPFiltration K p v`.
   exactly of the isomorphisms of the quotients at level `m` induced by `conjugate hθ`, for the
   isomorphisms `θ` of algebraic closures extending `f`: two extensions differ by an element of
   `Field.absoluteGaloisGroup K₁`, which acts on `SolvableQuotient K₁ m` as an inner automorphism,
-  and every inner automorphism arises so. An isomorphism of the maximal `m`-step solvable
-  extensions extending `f` extends in turn to the algebraic closures, and such an extension
-  restricts to one, so the question's extensions to the maximal `m`-step solvable extensions give
-  the same class. Hence the class of `α` is geometric exactly when `IsGeometric α` holds, and
-  ηᵐ (f) = ηᵐ (f′) exactly when some extensions of `f` and `f'` induce the same isomorphism of the
-  quotients, which is how `SolvableEtaInjective` reads it. η^∞ is read the same way, by
-  `AbsoluteEtaSurjective` and `AbsoluteEtaInjective`, with `conjugate hθ` itself in place of the
-  isomorphism it induces at level `m`, and the filtration asked at the same `v`, `0 ≤ (v : ℝ)`.
+  and every inner automorphism arises so. An isomorphism of the maximal `m`-step solvable extensions
+  extending `f` extends in turn to the algebraic closures, and such an extension restricts to one,
+  so the question's extensions to the maximal `m`-step solvable extensions give the same class.
+  Hence the class of `α` is geometric exactly when `IsGeometric α` holds, and ηᵐ (f) = ηᵐ (f′)
+  exactly when some extensions of `f` and `f'` induce the same isomorphism of the quotients, which
+  is how `SolvableEtaInjective` reads it. η^∞ is read the same way, by `AbsoluteEtaSurjective` and
+  `AbsoluteEtaInjective`, with `conjugate hθ` itself in place of the isomorphism it induces at level
+  `m`, and the filtration asked at the same `v`, `0 ≤ (v : ℝ)`.
 * ηᵐ and η^∞ are stated for one field `K`, not for two, `K₀` and `K₁`, as the question has them.
   Nothing of interest is lost. If `K₀` and `K₁` are not isomorphic, ηᵐ has an empty domain: it is
   injective, and it is not surjective as soon as there is a filtered isomorphism
@@ -94,9 +94,9 @@ filtration `proPFiltration K p v`.
   carries the statements for `K₀` to those for `K₁`.
 * That `θ` maps `K₀` onto `K₁` is stated as the existence of `f : K₀ ≃+* K₁` with
   `θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a)` for every `a`.
-* No field isomorphism `f : K₀ ≃+* K₁` is asked to be continuous, though some of the sources ask
-  it: every one is. A field that is not separably closed is henselian for at most one rank-one
-  valuation up to equivalence, by F. K. Schmidt's theorem
+* No field isomorphism `f : K₀ ≃+* K₁` is asked to be continuous, though some of the sources ask it:
+  every one is. A field that is not separably closed is henselian for at most one rank-one valuation
+  up to equivalence, by F. K. Schmidt's theorem
   ([Engler–Prestel 2005, Thm. 4.4.1][EnglerPrestel2005]), so `f` carries the valuation ring of `K₀`
   onto that of `K₁`.
 * `proPKernel K p` is the intersection of the open normal subgroups `N` with `IsPGroup p` on the
@@ -105,12 +105,12 @@ filtration `proPFiltration K p v`.
 * `proPFiltration K p v` is the image of the upper ramification filtration, as
   `solvableFiltration K m v` is. It is the upper ramification filtration of the Galois group of the
   maximal `p`-extension, since the upper numbering passes to quotients
-  [Serre 1979, Chap. IV, §3, Prop. 14][Serre1979].
+  [Serre 1979, Chap. IV, §3, Prop. 14, Rem. 1][Serre1979].
 
 ## References
 
-* [EnglerPrestel2005] A. J. Engler, A. Prestel, *Valued Fields*, Springer Monographs in
-  Mathematics, Springer, Berlin (2005).
+* [EnglerPrestel2005] A. J. Engler, A. Prestel, *Valued Fields*, Springer Monographs in Mathematics,
+  Springer, Berlin (2005).
 * [Serre1979] J.-P. Serre, *Local Fields*, translated by M. J. Greenberg, Graduate Texts in
   Mathematics **67**, Springer, New York (1979).
 -/
@@ -303,8 +303,8 @@ def SolvableEtaInjective (K : Type*) [Field K] (m : ℕ) : Prop :=
 
 /-- η^∞, from field automorphisms `K ≃+* K` to filtered automorphisms
 `Field.absoluteGaloisGroup K ≃ₜ* Field.absoluteGaloisGroup K` modulo inner ones, is surjective:
-every filtered automorphism is conjugation by an automorphism `θ` of the algebraic closure
-extending a field automorphism `f : K ≃+* K`. -/
+every filtered automorphism is conjugation by an automorphism `θ` of the algebraic closure extending
+a field automorphism `f : K ≃+* K`. -/
 def AbsoluteEtaSurjective (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] : Prop :=
   ∀ α : Field.absoluteGaloisGroup K ≃ₜ* Field.absoluteGaloisGroup K,
@@ -325,8 +325,8 @@ def AbsoluteEtaInjective (K : Type*) [Field K] : Prop :=
       (∀ σ : Field.absoluteGaloisGroup K, conjugate hθ σ = conjugate hθ' σ) →
         f = f'
 
-/-- The kernel of the maximal pro-`p` quotient of `Field.absoluteGaloisGroup K`: the intersection
-of its open normal subgroups with quotient a `p`-group. -/
+/-- The kernel of the maximal pro-`p` quotient of `Field.absoluteGaloisGroup K`: the intersection of
+its open normal subgroups with quotient a `p`-group. -/
 noncomputable def proPKernel (K : Type*) [Field K] (p : ℕ) :
     Subgroup (Field.absoluteGaloisGroup K) :=
   ⨅ (N : OpenNormalSubgroup (Field.absoluteGaloisGroup K))
