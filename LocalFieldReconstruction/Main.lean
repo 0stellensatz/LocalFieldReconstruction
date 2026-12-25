@@ -7,7 +7,7 @@ public import LocalFieldReconstruction.Basic
 /-!
 # Anabelian reconstruction of nonarchimedean local fields
 
-The targets of the repository, documented, to be proved, in three parts:
+The targets of the repository, documented, to be proved, in five parts:
 
 * *Reconstruction from the absolute Galois group*: the published theorems of Mochizuki in mixed
   characteristic and of Abrashkin in equal characteristic, for `Field.absoluteGaloisGroup K`, and
@@ -18,6 +18,12 @@ The targets of the repository, documented, to be proved, in three parts:
   `SolvableQuotient K m`, the determination of an equicharacteristic local field by its
   abelianization, the published theorems of Hyeon in mixed characteristic, and the reconstruction
   with a loss of two levels in equal characteristic.
+* *The injectivity of ηᵐ*: at every level `m ≥ 1` and for η^∞, from local class field theory at
+  the level `1`.
+* *The surjectivity of ηᵐ*: its failure for η² and η³ and its return from η⁴ on, with the filtered
+  automorphisms of `SolvableQuotient K 3` that witness the failure for η³, the image of ηᵐ⁺¹ as
+  that of the filtered automorphisms of `SolvableQuotient K (m + 3)`, from the strong bi-anabelian
+  theorems, and the surjectivity of η^∞, from the theorems of Mochizuki and Abrashkin.
 
 ## References
 
@@ -74,17 +80,21 @@ Implementation notes:
   has ℤ_p-rank [K : ℚ_p] + 1 in characteristic zero and is not finitely generated in characteristic
   p ([Neukirch–Schmidt–Wingberg 2008, (7.5.9)–(7.5.11)][NeukirchEtAl2008];
   [Mochizuki 1997, §1][Mochizuki1997]).
-* Only the surjectivity is stated. The injectivity holds for any two local fields, by the slimness
-  of the absolute Galois group ([Hoshi 2021, Lem. 1.8, Prop. 2.1][Hoshi2021]), but is not a target
-  here.
+* Only the surjectivity is stated here; as that of η^∞, for `K₀ = K₁`, it is
+  `LocalFieldReconstruction.EtaSurjectivity.absoluteEtaSurjective`, below. The injectivity is that
+  of η^∞, `LocalFieldReconstruction.EtaInjectivity.absoluteEtaInjective`, below, for `K₀ = K₁` as
+  well (`LocalFieldReconstruction.Basic`), which follows from `SolvableEtaInjective K₀ m` at any
+  level `m ≥ 1`. It also follows, for any two local fields, from the slimness of the absolute
+  Galois group ([Hoshi 2021, Lem. 1.8, Prop. 2.1][Hoshi2021]).
 * The isomorphisms of the source are the ℚ_p-algebra isomorphisms, which are all the field
   isomorphisms: every field isomorphism fixes ℚ and is continuous
   (`LocalFieldReconstruction.Basic`), so fixes ℚ_p.
 * The filtration is asked to be respected at the indices `v` with `0 < (v : ℝ)`, as the source asks,
   not at `0` also: the inertia group is not required to be preserved, which the source recovers from
   the group alone [Mochizuki 1997, Cor. 1.3][Mochizuki1997].
-* Outer isomorphisms are not formed as a quotient: the inner automorphisms are absorbed by the
-  choice of the extension `θ` of `f` to the algebraic closures.
+* Outer isomorphisms are not formed as a quotient, as for ηᵐ (`LocalFieldReconstruction.Basic`): the
+  inner automorphisms are absorbed by the choice of the extension `θ` of `f` to the algebraic
+  closures.
 -/
 
 namespace LocalFieldReconstruction.Galois
@@ -546,15 +556,18 @@ Implementation notes:
   `_of_ringChar_ne_zero`; the conventions recorded there apply.
 * The source's isomorphism `θ_{m+1}` of the maximal `(m + 1)`-step solvable extensions is stated as
   for the absolute Galois group: an isomorphism `θ` of algebraic closures extending a field
-  isomorphism `f : K₀ ≃+* K₁`. The two agree: such a `θ` maps the maximal `(m + 1)`-step solvable
-  extension of `K₀`, which the field alone determines, onto that of `K₁`, and restricts there to
-  such a `θ_{m+1}`; every such `θ_{m+1}` extends to the algebraic closures; and the image of
-  `conjugate hθ σ` at level `m + 1` is determined by the restriction.
-* The isomorphism `α` induces at level `m + 1` is not formed: `conjugate hθ σ` and `τ` are asked
-  to have the same image at level `m + 1` whenever `α` maps the image of `σ` to that of `τ`.
+  isomorphism `f : K₀ ≃+* K₁`. The two agree, as for ηᵐ (`LocalFieldReconstruction.Basic`): such a
+  `θ` maps the maximal `(m + 1)`-step solvable extension of `K₀`, which the field alone determines,
+  onto that of `K₁`, and restricts there to such a `θ_{m+1}`; every such `θ_{m+1}` extends to the
+  algebraic closures; and the image of `conjugate hθ σ` at level `m + 1` is determined by the
+  restriction.
+* The isomorphism `α` induces at level `m + 1` is not formed, as in `InducesIdentityAt`
+  (`LocalFieldReconstruction.Basic`): `conjugate hθ σ` and `τ` are asked to have the same image at
+  level `m + 1` whenever `α` maps the image of `σ` to that of `τ`.
 * Only the existence is stated. In this form the uniqueness of the source asks nothing of `α`
-  but that two extensions `θ`, `θ'` induce the same isomorphism at level `m + 1`, and is not a
-  target here.
+  but that two extensions `θ`, `θ'` induce the same isomorphism at level `m + 1`, an injectivity of
+  the kind of ηᵐ's: part (ii), for `m = 0` and `K₀ = K₁`, is `SolvableEtaInjective K₀ 1`, stated in
+  `LocalFieldReconstruction.EtaInjectivity`, below. Part (i), for `1 ≤ m`, is not a target.
 -/
 
 namespace LocalFieldReconstruction.StrongMStepSolvable
@@ -663,3 +676,318 @@ theorem exists_ringEquiv_eq_conjugate_of_isFiltered
 end LocalFieldReconstruction.StrongMStepSolvable
 
 end MStepSolvable
+
+/-! ## The injectivity of ηᵐ -/
+
+section EtaInjectivity
+
+/-!
+### ηᵐ is injective at every positive level
+
+For a nonarchimedean local field `K` and a level `m ≥ 1`, ηᵐ, from the field automorphisms of `K`
+to the filtered automorphisms of `SolvableQuotient K m` modulo inner ones, is injective. At the
+level `1` this is local class field theory, the reciprocity map embedding `Kˣ` in the
+abelianization naturally, in both characteristics alike; in mixed characteristic it also follows
+from the uniqueness in [Hyeon 2025, Thm. 1.5 (ii)][Hyeon2025], for `K₀ = K₁`. The higher levels
+follow, `SolvableQuotient K 1` being a quotient of `SolvableQuotient K m`, and so does η^∞, with no
+quotient taken.
+
+Main statements:
+
+* `solvableEtaInjective_one`: η¹ is injective, from local class field theory.
+* `solvableEtaInjective`: ηᵐ is injective for every `m ≥ 1`, proved from `solvableEtaInjective_one`.
+* `absoluteEtaInjective`: η^∞ is injective, proved from `solvableEtaInjective_one`.
+
+Implementation notes:
+
+* The level `0` is left out: `SolvableQuotient K 0` is trivial, so `SolvableEtaInjective K 0`
+  says that the identity is the only field automorphism of `K`, which fails as soon as `K` has
+  another.
+-/
+
+namespace LocalFieldReconstruction.EtaInjectivity
+
+open LocalFieldReconstruction
+
+variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
+
+/-- η¹ is injective for every nonarchimedean local field `K`: field automorphisms
+`f f' : K ≃+* K` whose extensions to the algebraic closure induce the same automorphism of
+`SolvableQuotient K 1` are equal. The reciprocity map from `Kˣ` to the abelianization is natural
+under field isomorphisms, by transport of structure ([Serre 1979, Chap. XI, §3, p.170][Serre1979]),
+so `f'⁻¹ ∘ f` commutes with it, the automorphism it induces on the abelianization being the
+identity; and the reciprocity map is injective ([Serre 1979, Chap. XIV, §6, Cor. 2][Serre1979]),
+so `f'⁻¹ ∘ f` is the identity of `Kˣ`. -/
+theorem solvableEtaInjective_one : SolvableEtaInjective K 1 :=
+  sorry
+
+/-- For `1 ≤ m`, ηᵐ is injective for every nonarchimedean local field `K`: extensions inducing the
+same automorphism at level `m` induce the same at level `1`, so `solvableEtaInjective_one`
+applies. -/
+theorem solvableEtaInjective (m : ℕ) (hm : 1 ≤ m) : SolvableEtaInjective K m :=
+  fun f f' θ θ' hθ hθ' h => solvableEtaInjective_one K f f' θ θ' hθ hθ' fun σ =>
+    QuotientGroup.eq.2 (closedDerived_anti K hm (QuotientGroup.eq.1 (h σ)))
+
+/-- η^∞ is injective for every nonarchimedean local field `K`: extensions conjugating alike induce
+the same automorphism at level `1`, so `solvableEtaInjective_one` applies. -/
+theorem absoluteEtaInjective : AbsoluteEtaInjective K :=
+  fun f f' θ θ' hθ hθ' h => solvableEtaInjective_one K f f' θ θ' hθ hθ' fun σ => by rw [h σ]
+
+end LocalFieldReconstruction.EtaInjectivity
+
+end EtaInjectivity
+
+/-! ## The surjectivity of ηᵐ -/
+
+section EtaSurjectivity
+
+/-!
+### The levels at which ηᵐ is surjective
+
+For a nonarchimedean local field `K` and a level `m`, ηᵐ goes from the field automorphisms of `K`
+to the filtered automorphisms of `SolvableQuotient K m` modulo inner ones. It is not surjective at
+the levels `2` and `3`, and surjective from the level `4` on, for odd residue characteristic. At the
+level `2` this answers in the negative the question left open in [Hyeon 2025, p.5][Hyeon2025],
+whether a filtered isomorphism of the metabelian quotients need be geometric. At every level
+`m + 1`, its image is the image of the filtered automorphisms of `SolvableQuotient K (m + 3)`, by
+the strong bi-anabelian theorems (`LocalFieldReconstruction.StrongMStepSolvable`, above). With no
+quotient taken, η^∞ is surjective, by the theorems of Mochizuki and Abrashkin
+(`LocalFieldReconstruction.Galois`, above).
+
+Main statements:
+
+* `not_solvableEtaSurjective_two`: η² is not surjective, for every `K`.
+* `not_solvableEtaSurjective_three`: η³ is not surjective, for every `K` of odd residue
+  characteristic.
+* `solvableEtaSurjective_of_four_le_of_ringChar_eq_zero`,
+  `solvableEtaSurjective_of_four_le_of_ringChar_ne_zero`: ηᵐ is surjective for every `m ≥ 4`, in
+  mixed and in equal characteristic, p odd.
+* `solvableEtaSurjective_of_four_le`: the two cases together, proved from them.
+* `absoluteEtaSurjective`: η^∞ is surjective, for every `K`, proved from
+  `LocalFieldReconstruction.Galois.exists_ringEquiv_eq_conjugate`.
+* `isGeometric_iff_exists_isFiltered`: the image of ηᵐ⁺¹ is that of the filtered automorphisms of
+  `SolvableQuotient K (m + 3)`, for every `K`, proved from
+  `LocalFieldReconstruction.StrongMStepSolvable.exists_ringEquiv_eq_conjugate_of_isFiltered`.
+
+Implementation notes:
+
+* η² is stated in no characteristic in particular: the automorphism is built on the tame quotient
+  of `Field.absoluteGaloisGroup K` alike in both.
+* η³ is stated for odd residue characteristic, written
+  `ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))) ≠ 2` in both
+  characteristics. The statement follows from `exists_isFiltered_not_isInner_inducesIdentityAt_one`
+  in `LocalFieldReconstruction.FilteredWitnessEqualChar` and
+  `LocalFieldReconstruction.FilteredWitnessMixedChar`, since a class that is not inner and induces
+  the identity on `SolvableQuotient K 1` is not geometric.
+* The two images, of ηᵐ⁺¹ and of the filtered outer automorphisms of `SolvableQuotient K (m + 3)`,
+  are compared without forming either quotient: `isGeometric_iff_exists_isFiltered` asks, for every
+  `α`, that `IsGeometric α` hold exactly when `α` is induced by a filtered `β`. Both conditions are
+  invariant under composing `α` with an inner automorphism: `IsGeometric α` by changing `θ`, and the
+  other because an inner automorphism of `SolvableQuotient K (m + 1)` is induced by an inner, hence
+  filtered, automorphism of `SolvableQuotient K (m + 3)`. So the statement is the equality of the
+  images, read as sets of outer automorphisms of `SolvableQuotient K (m + 1)`.
+* The injectivity of ηᵐ is stated in `LocalFieldReconstruction.EtaInjectivity`, above.
+-/
+
+namespace LocalFieldReconstruction.EtaSurjectivity
+
+open LocalFieldReconstruction
+
+variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
+
+/-- η², from the field automorphisms of `K` to the filtered automorphisms of `SolvableQuotient K 2`
+modulo inner ones, is not surjective, for every nonarchimedean local field `K`. -/
+theorem not_solvableEtaSurjective_two : ¬ SolvableEtaSurjective K 2 :=
+  sorry
+
+/-- η³, from the field automorphisms of `K` to the filtered automorphisms of `SolvableQuotient K 3`
+modulo inner ones, is not surjective, for every nonarchimedean local field `K` of odd residue
+characteristic. -/
+theorem not_solvableEtaSurjective_three
+    (h₂ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))) ≠ 2) :
+    ¬ SolvableEtaSurjective K 3 :=
+  sorry
+
+/-- For `4 ≤ m`, ηᵐ is surjective for every finite extension `K` of ℚ_p with p odd: every filtered
+automorphism of `SolvableQuotient K m` has a geometric class. -/
+theorem solvableEtaSurjective_of_four_le_of_ringChar_eq_zero (m : ℕ) (hm : 4 ≤ m)
+    (h₀ : ringChar K = 0)
+    (h₂ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))) ≠ 2) :
+    SolvableEtaSurjective K m :=
+  sorry
+
+/-- For `4 ≤ m`, ηᵐ is surjective for every equicharacteristic local field `K` of odd
+characteristic: every filtered automorphism of `SolvableQuotient K m` has a geometric class. -/
+theorem solvableEtaSurjective_of_four_le_of_ringChar_ne_zero (m : ℕ) (hm : 4 ≤ m)
+    (h₀ : ringChar K ≠ 0)
+    (h₂ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))) ≠ 2) :
+    SolvableEtaSurjective K m :=
+  sorry
+
+/-- For `4 ≤ m`, ηᵐ is surjective for every nonarchimedean local field `K` of odd residue
+characteristic: the cases `solvableEtaSurjective_of_four_le_of_ringChar_eq_zero` and
+`solvableEtaSurjective_of_four_le_of_ringChar_ne_zero` together. -/
+theorem solvableEtaSurjective_of_four_le (m : ℕ) (hm : 4 ≤ m)
+    (h₂ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))) ≠ 2) :
+    SolvableEtaSurjective K m := by
+  by_cases h₀ : ringChar K = 0
+  · exact solvableEtaSurjective_of_four_le_of_ringChar_eq_zero K m hm h₀ h₂
+  · exact solvableEtaSurjective_of_four_le_of_ringChar_ne_zero K m hm h₀ h₂
+
+/-- η^∞, from the field automorphisms of `K` to the filtered automorphisms of
+`Field.absoluteGaloisGroup K` modulo inner ones, is surjective, for every nonarchimedean local field
+`K`: by `LocalFieldReconstruction.Galois.exists_ringEquiv_eq_conjugate`
+([Mochizuki 1997, Thm. 4.2][Mochizuki1997]; [Abrashkin 2010, p.2][Abrashkin2010]), the filtration
+being respected at every `v` with `0 < (v : ℝ)` in particular. -/
+theorem absoluteEtaSurjective : AbsoluteEtaSurjective K :=
+  fun α hα => Galois.exists_ringEquiv_eq_conjugate K K α fun v hv => hα v hv.le
+
+/-- For every nonarchimedean local field `K`, the image of ηᵐ⁺¹ is the image of the filtered
+automorphisms of `SolvableQuotient K (m + 3)` modulo inner ones: an automorphism `α` of
+`SolvableQuotient K (m + 1)` has a geometric class exactly when it is induced by a filtered
+automorphism `β` of `SolvableQuotient K (m + 3)`, that is, when `α` maps the image of `σ` to that
+of `τ` whenever `β` does. One way it is
+`LocalFieldReconstruction.StrongMStepSolvable.exists_ringEquiv_eq_conjugate_of_isFiltered`
+([Hyeon 2025, Thm. 1.5][Hyeon2025]); the other, that conjugation by an isomorphism of algebraic
+closures induces a filtered automorphism at the level `m + 3`, is
+`LocalFieldReconstruction.exists_isFiltered_eq_conjugate`. -/
+theorem isGeometric_iff_exists_isFiltered (m : ℕ)
+    (α : SolvableQuotient K (m + 1) ≃ₜ* SolvableQuotient K (m + 1)) :
+    IsGeometric α ↔
+      ∃ β : SolvableQuotient K (m + 3) ≃ₜ* SolvableQuotient K (m + 3),
+        (∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 ≤ (v : ℝ) →
+          (solvableFiltration K (m + 3) v).map
+              (β : SolvableQuotient K (m + 3) →* SolvableQuotient K (m + 3)) =
+            solvableFiltration K (m + 3) v) ∧
+        ∀ σ τ : Field.absoluteGaloisGroup K, β (QuotientGroup.mk σ) = QuotientGroup.mk τ →
+          α (QuotientGroup.mk σ) = QuotientGroup.mk τ := by
+  constructor
+  · rintro ⟨f, θ, hθ, hα⟩
+    obtain ⟨β, hβ, hβσ⟩ := exists_isFiltered_eq_conjugate hθ (m + 3)
+    refine ⟨β, hβ, fun σ τ h => ?_⟩
+    rw [hβσ σ] at h
+    rw [hα σ]
+    exact QuotientGroup.eq.2 (closedDerived_anti K (by omega) (QuotientGroup.eq.1 h))
+  · rintro ⟨β, hβ, hβα⟩
+    obtain ⟨f, θ, hθ, h⟩ :=
+      StrongMStepSolvable.exists_ringEquiv_eq_conjugate_of_isFiltered m K K β hβ
+    refine ⟨f, θ, hθ, fun σ => ?_⟩
+    obtain ⟨τ, hτ⟩ := QuotientGroup.mk_surjective (β (QuotientGroup.mk σ))
+    rw [hβα σ τ hτ.symm, h σ τ hτ.symm]
+
+end LocalFieldReconstruction.EtaSurjectivity
+
+/-!
+### A filtered witness on `SolvableQuotient K 3` in equal characteristic
+
+For every equicharacteristic local field `K` of odd characteristic, the map sending a
+filtration-preserving outer automorphism of `SolvableQuotient K 3` to the one it induces on
+`SolvableQuotient K r` has a nontrivial kernel for `r = 1` and `r = 2`.
+
+Main statements:
+
+* `exists_isFiltered_not_isInner_inducesIdentityAt_one`: the kernel at level `1`.
+* `exists_isFiltered_not_isInner_inducesIdentityAt_two`: the kernel at level `2`.
+
+Implementation notes:
+
+* An equicharacteristic local field of odd characteristic is a field `K` with `[ValuativeRel K]`,
+  `[TopologicalSpace K]` and `[IsNonarchimedeanLocalField K]`, `ringChar K ≠ 0` and
+  `ringChar K ≠ 2`.
+* The nontriviality of the kernel at level `r` is stated as the existence of a filtration-preserving
+  automorphism of `SolvableQuotient K 3` that is not inner and induces the identity on
+  `SolvableQuotient K r`. For `r = 1`, an automorphism of the abelian `SolvableQuotient K 1` is
+  trivial in the outer automorphism group exactly when it is the identity. For `r = 2`, "induces the
+  identity" and "induces an inner automorphism" agree: an inner automorphism of
+  `SolvableQuotient K 2` lifts to an inner automorphism of `SolvableQuotient K 3`, by a lift of the
+  conjugating element, and composing `α` with its inverse keeps `α` filtered (each
+  `solvableFiltration K 3 v` is normal) and not inner.
+-/
+
+namespace LocalFieldReconstruction.FilteredWitnessEqualChar
+
+open LocalFieldReconstruction
+
+variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
+
+/-- For every equicharacteristic local field `K` of odd characteristic, `SolvableQuotient K 3`
+carries a filtration-preserving automorphism that is not inner and induces the identity on the
+abelianization `SolvableQuotient K 1`. -/
+theorem exists_isFiltered_not_isInner_inducesIdentityAt_one (h₀ : ringChar K ≠ 0)
+    (h₂ : ringChar K ≠ 2) :
+    ∃ α : SolvableQuotient K 3 ≃ₜ* SolvableQuotient K 3,
+      (∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 ≤ (v : ℝ) →
+        (solvableFiltration K 3 v).map (α : SolvableQuotient K 3 →* SolvableQuotient K 3) =
+          solvableFiltration K 3 v) ∧
+      ¬ IsInner α ∧ InducesIdentityAt α 1 :=
+  sorry
+
+/-- For every equicharacteristic local field `K` of odd characteristic, `SolvableQuotient K 3`
+carries a filtration-preserving automorphism that is not inner and induces the identity on
+`SolvableQuotient K 2`. -/
+theorem exists_isFiltered_not_isInner_inducesIdentityAt_two (h₀ : ringChar K ≠ 0)
+    (h₂ : ringChar K ≠ 2) :
+    ∃ α : SolvableQuotient K 3 ≃ₜ* SolvableQuotient K 3,
+      (∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 ≤ (v : ℝ) →
+        (solvableFiltration K 3 v).map (α : SolvableQuotient K 3 →* SolvableQuotient K 3) =
+          solvableFiltration K 3 v) ∧
+      ¬ IsInner α ∧ InducesIdentityAt α 2 :=
+  sorry
+
+end LocalFieldReconstruction.FilteredWitnessEqualChar
+
+/-!
+### A filtered witness on `SolvableQuotient K 3` in mixed characteristic
+
+For every finite extension `K` of ℚ_p with p odd, the map sending a filtration-preserving outer
+automorphism of `SolvableQuotient K 3` to the one it induces on `SolvableQuotient K r` has a
+nontrivial kernel for `r = 1` and `r = 2`.
+
+Main statements:
+
+* `exists_isFiltered_not_isInner_inducesIdentityAt_one`: the kernel at level `1`.
+* `exists_isFiltered_not_isInner_inducesIdentityAt_two`: the kernel at level `2`.
+
+Implementation notes:
+
+* A finite extension of ℚ_p with p odd is a field `K` with `[ValuativeRel K]`,
+  `[TopologicalSpace K]` and `[IsNonarchimedeanLocalField K]`, `ringChar K = 0`, and odd residue
+  characteristic. The residue field is written out as
+  `IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))`.
+* The nontriviality of the kernel at level `r` is stated as in
+  `LocalFieldReconstruction.FilteredWitnessEqualChar`, above, and for the same reasons.
+-/
+
+namespace LocalFieldReconstruction.FilteredWitnessMixedChar
+
+open LocalFieldReconstruction
+
+variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
+
+/-- For every finite extension `K` of ℚ_p with p odd, `SolvableQuotient K 3` carries a
+filtration-preserving automorphism that is not inner and induces the identity on the abelianization
+`SolvableQuotient K 1`. -/
+theorem exists_isFiltered_not_isInner_inducesIdentityAt_one (h₀ : ringChar K = 0)
+    (h₂ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))) ≠ 2) :
+    ∃ α : SolvableQuotient K 3 ≃ₜ* SolvableQuotient K 3,
+      (∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 ≤ (v : ℝ) →
+        (solvableFiltration K 3 v).map (α : SolvableQuotient K 3 →* SolvableQuotient K 3) =
+          solvableFiltration K 3 v) ∧
+      ¬ IsInner α ∧ InducesIdentityAt α 1 :=
+  sorry
+
+/-- For every finite extension `K` of ℚ_p with p odd, `SolvableQuotient K 3` carries a
+filtration-preserving automorphism that is not inner and induces the identity on
+`SolvableQuotient K 2`. -/
+theorem exists_isFiltered_not_isInner_inducesIdentityAt_two (h₀ : ringChar K = 0)
+    (h₂ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))) ≠ 2) :
+    ∃ α : SolvableQuotient K 3 ≃ₜ* SolvableQuotient K 3,
+      (∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 ≤ (v : ℝ) →
+        (solvableFiltration K 3 v).map (α : SolvableQuotient K 3 →* SolvableQuotient K 3) =
+          solvableFiltration K 3 v) ∧
+      ¬ IsInner α ∧ InducesIdentityAt α 2 :=
+  sorry
+
+end LocalFieldReconstruction.FilteredWitnessMixedChar
+
+end EtaSurjectivity

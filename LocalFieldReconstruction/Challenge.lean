@@ -24,6 +24,15 @@ noncomputable def solvableFiltration (K : Type*) [Field K] [ValuativeRel K] [Top
     Subgroup (SolvableQuotient K m) :=
   (TauCeti.localAbsoluteUpperRamificationGroup K v).map (QuotientGroup.mk' (closedDerived K m))
 
+def IsInner {K : Type*} [Field K] {m : ℕ}
+    (α : SolvableQuotient K m ≃ₜ* SolvableQuotient K m) : Prop :=
+  ∃ g : SolvableQuotient K m, ∀ x, α x = g * x * g⁻¹
+
+def InducesIdentityAt {K : Type*} [Field K] {n : ℕ}
+    (α : SolvableQuotient K n ≃ₜ* SolvableQuotient K n) (r : ℕ) : Prop :=
+  ∀ σ τ : Field.absoluteGaloisGroup K, α (QuotientGroup.mk σ) = QuotientGroup.mk τ →
+    (QuotientGroup.mk σ : SolvableQuotient K r) = QuotientGroup.mk τ
+
 def galoisAut {K : Type*} [Field K] (σ : Field.absoluteGaloisGroup K) :
     AlgebraicClosure K ≃ₐ[K] AlgebraicClosure K :=
   σ
@@ -37,6 +46,48 @@ noncomputable def conjugate {K₀ K₁ : Type*} [Field K₀] [Field K₁] {f : K
     rw [RingEquiv.apply_symm_apply] at h
     simp only [RingEquiv.trans_apply, AlgEquiv.coe_toRingEquiv]
     rw [← h, RingEquiv.symm_apply_apply, AlgEquiv.commutes]
+
+def IsGeometric {K₀ K₁ : Type*} [Field K₀] [Field K₁] {m : ℕ}
+    (α : SolvableQuotient K₀ m ≃ₜ* SolvableQuotient K₁ m) : Prop :=
+  ∃ f : K₀ ≃+* K₁, ∃ θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁,
+    ∃ hθ : ∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a),
+      ∀ σ : Field.absoluteGaloisGroup K₀,
+        α (QuotientGroup.mk σ) = QuotientGroup.mk (conjugate hθ σ)
+
+def SolvableEtaSurjective (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
+    [IsNonarchimedeanLocalField K] (m : ℕ) : Prop :=
+  ∀ α : SolvableQuotient K m ≃ₜ* SolvableQuotient K m,
+    (∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 ≤ (v : ℝ) →
+      (solvableFiltration K m v).map (α : SolvableQuotient K m →* SolvableQuotient K m) =
+        solvableFiltration K m v) →
+      IsGeometric α
+
+def SolvableEtaInjective (K : Type*) [Field K] (m : ℕ) : Prop :=
+  ∀ (f f' : K ≃+* K) (θ θ' : AlgebraicClosure K ≃+* AlgebraicClosure K)
+      (hθ : ∀ a : K, θ (algebraMap K _ a) = algebraMap K _ (f a))
+      (hθ' : ∀ a : K, θ' (algebraMap K _ a) = algebraMap K _ (f' a)),
+      (∀ σ : Field.absoluteGaloisGroup K,
+        (QuotientGroup.mk (conjugate hθ σ) : SolvableQuotient K m) =
+          QuotientGroup.mk (conjugate hθ' σ)) →
+        f = f'
+
+def AbsoluteEtaSurjective (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
+    [IsNonarchimedeanLocalField K] : Prop :=
+  ∀ α : Field.absoluteGaloisGroup K ≃ₜ* Field.absoluteGaloisGroup K,
+    (∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 ≤ (v : ℝ) →
+      (TauCeti.localAbsoluteUpperRamificationGroup K v).map
+          (α : Field.absoluteGaloisGroup K →* Field.absoluteGaloisGroup K) =
+        TauCeti.localAbsoluteUpperRamificationGroup K v) →
+      ∃ f : K ≃+* K, ∃ θ : AlgebraicClosure K ≃+* AlgebraicClosure K,
+        ∃ hθ : ∀ a : K, θ (algebraMap K _ a) = algebraMap K _ (f a),
+          ∀ σ, α σ = conjugate hθ σ
+
+def AbsoluteEtaInjective (K : Type*) [Field K] : Prop :=
+  ∀ (f f' : K ≃+* K) (θ θ' : AlgebraicClosure K ≃+* AlgebraicClosure K)
+      (hθ : ∀ a : K, θ (algebraMap K _ a) = algebraMap K _ (f a))
+      (hθ' : ∀ a : K, θ' (algebraMap K _ a) = algebraMap K _ (f' a)),
+      (∀ σ : Field.absoluteGaloisGroup K, conjugate hθ σ = conjugate hθ' σ) →
+        f = f'
 
 noncomputable def proPKernel (K : Type*) [Field K] (p : ℕ) :
     Subgroup (Field.absoluteGaloisGroup K) :=
@@ -300,3 +351,120 @@ theorem exists_ringEquiv_eq_conjugate_of_isFiltered
   sorry
 
 end LocalFieldReconstruction.StrongMStepSolvable
+
+namespace LocalFieldReconstruction.EtaInjectivity
+
+open LocalFieldReconstruction
+
+variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
+
+theorem solvableEtaInjective_one : SolvableEtaInjective K 1 :=
+  sorry
+
+theorem solvableEtaInjective (m : ℕ) (hm : 1 ≤ m) : SolvableEtaInjective K m :=
+  sorry
+
+theorem absoluteEtaInjective : AbsoluteEtaInjective K :=
+  sorry
+
+end LocalFieldReconstruction.EtaInjectivity
+
+namespace LocalFieldReconstruction.EtaSurjectivity
+
+open LocalFieldReconstruction
+
+variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
+
+theorem not_solvableEtaSurjective_two : ¬ SolvableEtaSurjective K 2 :=
+  sorry
+
+theorem not_solvableEtaSurjective_three
+    (h₂ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))) ≠ 2) :
+    ¬ SolvableEtaSurjective K 3 :=
+  sorry
+
+theorem solvableEtaSurjective_of_four_le_of_ringChar_eq_zero (m : ℕ) (hm : 4 ≤ m)
+    (h₀ : ringChar K = 0)
+    (h₂ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))) ≠ 2) :
+    SolvableEtaSurjective K m :=
+  sorry
+
+theorem solvableEtaSurjective_of_four_le_of_ringChar_ne_zero (m : ℕ) (hm : 4 ≤ m)
+    (h₀ : ringChar K ≠ 0)
+    (h₂ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))) ≠ 2) :
+    SolvableEtaSurjective K m :=
+  sorry
+
+theorem solvableEtaSurjective_of_four_le (m : ℕ) (hm : 4 ≤ m)
+    (h₂ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))) ≠ 2) :
+    SolvableEtaSurjective K m :=
+  sorry
+
+theorem absoluteEtaSurjective : AbsoluteEtaSurjective K :=
+  sorry
+
+theorem isGeometric_iff_exists_isFiltered (m : ℕ)
+    (α : SolvableQuotient K (m + 1) ≃ₜ* SolvableQuotient K (m + 1)) :
+    IsGeometric α ↔
+      ∃ β : SolvableQuotient K (m + 3) ≃ₜ* SolvableQuotient K (m + 3),
+        (∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 ≤ (v : ℝ) →
+          (solvableFiltration K (m + 3) v).map
+              (β : SolvableQuotient K (m + 3) →* SolvableQuotient K (m + 3)) =
+            solvableFiltration K (m + 3) v) ∧
+        ∀ σ τ : Field.absoluteGaloisGroup K, β (QuotientGroup.mk σ) = QuotientGroup.mk τ →
+          α (QuotientGroup.mk σ) = QuotientGroup.mk τ :=
+  sorry
+
+end LocalFieldReconstruction.EtaSurjectivity
+
+namespace LocalFieldReconstruction.FilteredWitnessEqualChar
+
+open LocalFieldReconstruction
+
+variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
+
+theorem exists_isFiltered_not_isInner_inducesIdentityAt_one (h₀ : ringChar K ≠ 0)
+    (h₂ : ringChar K ≠ 2) :
+    ∃ α : SolvableQuotient K 3 ≃ₜ* SolvableQuotient K 3,
+      (∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 ≤ (v : ℝ) →
+        (solvableFiltration K 3 v).map (α : SolvableQuotient K 3 →* SolvableQuotient K 3) =
+          solvableFiltration K 3 v) ∧
+      ¬ IsInner α ∧ InducesIdentityAt α 1 :=
+  sorry
+
+theorem exists_isFiltered_not_isInner_inducesIdentityAt_two (h₀ : ringChar K ≠ 0)
+    (h₂ : ringChar K ≠ 2) :
+    ∃ α : SolvableQuotient K 3 ≃ₜ* SolvableQuotient K 3,
+      (∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 ≤ (v : ℝ) →
+        (solvableFiltration K 3 v).map (α : SolvableQuotient K 3 →* SolvableQuotient K 3) =
+          solvableFiltration K 3 v) ∧
+      ¬ IsInner α ∧ InducesIdentityAt α 2 :=
+  sorry
+
+end LocalFieldReconstruction.FilteredWitnessEqualChar
+
+namespace LocalFieldReconstruction.FilteredWitnessMixedChar
+
+open LocalFieldReconstruction
+
+variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
+
+theorem exists_isFiltered_not_isInner_inducesIdentityAt_one (h₀ : ringChar K = 0)
+    (h₂ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))) ≠ 2) :
+    ∃ α : SolvableQuotient K 3 ≃ₜ* SolvableQuotient K 3,
+      (∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 ≤ (v : ℝ) →
+        (solvableFiltration K 3 v).map (α : SolvableQuotient K 3 →* SolvableQuotient K 3) =
+          solvableFiltration K 3 v) ∧
+      ¬ IsInner α ∧ InducesIdentityAt α 1 :=
+  sorry
+
+theorem exists_isFiltered_not_isInner_inducesIdentityAt_two (h₀ : ringChar K = 0)
+    (h₂ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))) ≠ 2) :
+    ∃ α : SolvableQuotient K 3 ≃ₜ* SolvableQuotient K 3,
+      (∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 ≤ (v : ℝ) →
+        (solvableFiltration K 3 v).map (α : SolvableQuotient K 3 →* SolvableQuotient K 3) =
+          solvableFiltration K 3 v) ∧
+      ¬ IsInner α ∧ InducesIdentityAt α 2 :=
+  sorry
+
+end LocalFieldReconstruction.FilteredWitnessMixedChar
