@@ -101,7 +101,6 @@ public import LocalFieldReconstruction.ResidueTraceIntegral
 public import LocalFieldReconstruction.Restriction
 public import LocalFieldReconstruction.RestrictionCoeff
 public import LocalFieldReconstruction.Rigidity
-public import LocalFieldReconstruction.Shifts
 public import LocalFieldReconstruction.SpecialCoeff
 public import LocalFieldReconstruction.SpecialSystems
 public import LocalFieldReconstruction.Subextension

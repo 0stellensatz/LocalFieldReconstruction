@@ -19,7 +19,7 @@ sources:
     type: "article"
     location: "Thms. 1.4, 1.5"
     relationship: "formalizes"
-    note: "Both theorems are stated; the reconstruction targets in equal characteristic are the counterpart of Thm. 1.5."
+    note: "Thm. 1.4 is stated, and Thm. 1.5 as its existence part, the uniqueness in (i) and (ii) not being a target; the reconstruction target in equal characteristic is the counterpart of Thm. 1.5."
     author_endorsement: "participated"
   - title: "A version of the Grothendieck conjecture for p-adic local fields"
     authors: ["Shinichi Mochizuki"]
@@ -27,6 +27,7 @@ sources:
     type: "article"
     location: "Thm. 4.2"
     relationship: "formalizes"
+    note: "The surjectivity is stated; the injectivity is not a target."
   - title: "Modified proof of a local analogue of the Grothendieck conjecture"
     authors: ["Victor A. Abrashkin"]
     id: "J. Théor. Nombres Bordeaux 22 (2010), no. 1, 1–50"
@@ -34,6 +35,20 @@ sources:
     location: "Thm. A; p.2"
     relationship: "formalizes"
     note: "Thm. A for the maximal p-extensions, and the remark on p.2 extending it to the absolute Galois groups."
+  - title: "A counterexample for the local analogy of a theorem by Iwasawa and Uchida"
+    authors: ["Shuji Yamagata"]
+    id: "Proc. Japan Acad. 52 (1976), no. 6, 276–278"
+    type: "article"
+    location: "Thm."
+    relationship: "formalizes"
+    note: "Non-isomorphic finite extensions of Q_p with isomorphic absolute Galois groups."
+  - title: "On the characterization of local fields by their absolute Galois groups"
+    authors: ["Moshe Jarden", "Jürgen Ritter"]
+    id: "J. Number Theory 11 (1979), no. 1, 1–13"
+    type: "article"
+    location: "p.10"
+    relationship: "formalizes"
+    note: "Further examples of the same; cited with Yamagata's."
 
 classification:
   arxiv: ["math.NT"]
@@ -41,7 +56,7 @@ classification:
 
 status:
   scope: "Draft: the targets are stated in Challenge.lean; two are proved, Abrashkin's theorem in positive characteristic for the absolute Galois groups and for the maximal pro-p quotients."
-  sorry_count: 18
+  sorry_count: 8
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
