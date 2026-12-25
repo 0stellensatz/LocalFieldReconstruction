@@ -1,3 +1,4 @@
-import LocalFieldReconstruction.Basic
-import LocalFieldReconstruction.Main
-import LocalFieldReconstruction.Shifts
+module
+
+public import LocalFieldReconstruction.Basic
+public import LocalFieldReconstruction.Main
