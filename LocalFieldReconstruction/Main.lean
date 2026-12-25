@@ -7,7 +7,7 @@ public import LocalFieldReconstruction.Basic
 /-!
 # Anabelian reconstruction of nonarchimedean local fields
 
-The targets of the repository, documented, to be proved, in four parts:
+The targets of the repository, documented, to be proved, in three parts:
 
 * *Reconstruction from the absolute Galois group*: the published theorems of Mochizuki in mixed
   characteristic and of Abrashkin in equal characteristic, for `Field.absoluteGaloisGroup K`, and
@@ -18,8 +18,6 @@ The targets of the repository, documented, to be proved, in four parts:
   `SolvableQuotient K m`, the determination of an equicharacteristic local field by its
   abelianization, the published theorems of Hyeon in mixed characteristic, and the reconstruction
   with a loss of two levels in equal characteristic.
-* *The surjectivity of ηᵐ*: its failure for η² and η³ and its return from η⁴ on, with the filtered
-  automorphisms of `SolvableQuotient K 3` that witness the failure for η³.
 
 ## References
 
@@ -76,19 +74,17 @@ Implementation notes:
   has ℤ_p-rank [K : ℚ_p] + 1 in characteristic zero and is not finitely generated in characteristic
   p ([Neukirch–Schmidt–Wingberg 2008, (7.5.9)–(7.5.11)][NeukirchEtAl2008];
   [Mochizuki 1997, §1][Mochizuki1997]).
-* Only the surjectivity is stated. The injectivity is that of ηᵐ with no quotient taken, so follows
-  from `EtaInjective K₀ K₁ m` at any level `m`, which is not a target here either
-  (`LocalFieldReconstruction.EtaSurjectivity`, below). It holds for any two local fields, by the
-  slimness of the absolute Galois group ([Hoshi 2021, Lem. 1.8, Prop. 2.1][Hoshi2021]).
+* Only the surjectivity is stated. The injectivity holds for any two local fields, by the slimness
+  of the absolute Galois group ([Hoshi 2021, Lem. 1.8, Prop. 2.1][Hoshi2021]), but is not a target
+  here.
 * The isomorphisms of the source are the ℚ_p-algebra isomorphisms, which are all the field
   isomorphisms: every field isomorphism fixes ℚ and is continuous
   (`LocalFieldReconstruction.Basic`), so fixes ℚ_p.
 * The filtration is asked to be respected at the indices `v` with `0 < (v : ℝ)`, as the source asks,
   not at `0` also: the inertia group is not required to be preserved, which the source recovers from
   the group alone [Mochizuki 1997, Cor. 1.3][Mochizuki1997].
-* Outer isomorphisms are not formed as a quotient, as for ηᵐ (`LocalFieldReconstruction.Basic`): the
-  inner automorphisms are absorbed by the choice of the extension `θ` of `f` to the algebraic
-  closures.
+* Outer isomorphisms are not formed as a quotient: the inner automorphisms are absorbed by the
+  choice of the extension `θ` of `f` to the algebraic closures.
 -/
 
 namespace LocalFieldReconstruction.Galois
@@ -550,18 +546,15 @@ Implementation notes:
   `_of_ringChar_ne_zero`; the conventions recorded there apply.
 * The source's isomorphism `θ_{m+1}` of the maximal `(m + 1)`-step solvable extensions is stated as
   for the absolute Galois group: an isomorphism `θ` of algebraic closures extending a field
-  isomorphism `f : K₀ ≃+* K₁`. The two agree, as for ηᵐ (`LocalFieldReconstruction.Basic`): such a
-  `θ` maps the maximal `(m + 1)`-step solvable extension of `K₀`, which the field alone determines,
-  onto that of `K₁`, and restricts there to such a `θ_{m+1}`; every such `θ_{m+1}` extends to the
-  algebraic closures; and the image of `conjugate hθ σ` at level `m + 1` is determined by the
-  restriction.
-* The isomorphism `α` induces at level `m + 1` is not formed, as in `InducesIdentityAt`
-  (`LocalFieldReconstruction.Basic`): `conjugate hθ σ` and `τ` are asked to have the same image at
-  level `m + 1` whenever `α` maps the image of `σ` to that of `τ`.
+  isomorphism `f : K₀ ≃+* K₁`. The two agree: such a `θ` maps the maximal `(m + 1)`-step solvable
+  extension of `K₀`, which the field alone determines, onto that of `K₁`, and restricts there to
+  such a `θ_{m+1}`; every such `θ_{m+1}` extends to the algebraic closures; and the image of
+  `conjugate hθ σ` at level `m + 1` is determined by the restriction.
+* The isomorphism `α` induces at level `m + 1` is not formed: `conjugate hθ σ` and `τ` are asked
+  to have the same image at level `m + 1` whenever `α` maps the image of `σ` to that of `τ`.
 * Only the existence is stated. In this form the uniqueness of the source asks nothing of `α`
-  but that two extensions `θ`, `θ'` induce the same isomorphism at level `m + 1`, an injectivity of
-  the kind of ηᵐ's: part (ii), for `m = 0`, is `EtaInjective K₀ K₁ 1`. Like that of ηᵐ, it is not a
-  target here (`LocalFieldReconstruction.EtaSurjectivity`, below).
+  but that two extensions `θ`, `θ'` induce the same isomorphism at level `m + 1`, and is not a
+  target here.
 -/
 
 namespace LocalFieldReconstruction.StrongMStepSolvable
@@ -670,200 +663,3 @@ theorem exists_ringEquiv_eq_conjugate_of_isFiltered
 end LocalFieldReconstruction.StrongMStepSolvable
 
 end MStepSolvable
-
-/-! ## The surjectivity of ηᵐ -/
-
-section EtaSurjectivity
-
-/-!
-### The levels at which ηᵐ is surjective
-
-For a nonarchimedean local field `K` and a level `m`, ηᵐ goes from the field automorphisms of `K`
-to the filtered automorphisms of `SolvableQuotient K m` modulo inner ones. It is not surjective at
-the levels `2` and `3`, and surjective from the level `4` on, for odd residue characteristic. At the
-level `2` this answers in the negative the question left open in [Hyeon 2025, p.5][Hyeon2025],
-whether a filtered isomorphism of the metabelian quotients need be geometric.
-
-Main statements:
-
-* `not_etaSurjective_two`: η² is not surjective, for every `K`.
-* `not_etaSurjective_three`: η³ is not surjective, for every `K` of odd residue characteristic.
-* `etaSurjective_of_four_le_of_ringChar_eq_zero`, `etaSurjective_of_four_le_of_ringChar_ne_zero`: ηᵐ
-  is surjective for every `m ≥ 4`, in mixed and in equal characteristic, p odd.
-* `etaSurjective_of_four_le`: the two cases together, proved from them.
-
-Implementation notes:
-
-* Each statement is made for one field, `K₀ = K₁ = K`: between fields that are not isomorphic, ηᵐ
-  has an empty domain, and its failure to be surjective says nothing of interest.
-* η² is stated in no characteristic in particular: the automorphism is built on the tame quotient
-  of `Field.absoluteGaloisGroup K` alike in both.
-* η³ is stated for odd residue characteristic, written
-  `ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))) ≠ 2` in both
-  characteristics. The statement follows from `exists_isFiltered_not_isInner_inducesIdentityAt_one`
-  in `LocalFieldReconstruction.FilteredWitnessEqualChar` and
-  `LocalFieldReconstruction.FilteredWitnessMixedChar`, since a class that is not inner and induces
-  the identity on `SolvableQuotient K 1` is not geometric.
-* Only the surjectivity is stated. The injectivity of ηᵐ holds at every level, from local class
-  field theory, but is not a target here.
--/
-
-namespace LocalFieldReconstruction.EtaSurjectivity
-
-open LocalFieldReconstruction
-
-variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
-
-/-- η², from the field automorphisms of `K` to the filtered automorphisms of `SolvableQuotient K 2`
-modulo inner ones, is not surjective, for every nonarchimedean local field `K`. -/
-theorem not_etaSurjective_two : ¬ EtaSurjective K K 2 :=
-  sorry
-
-/-- η³, from the field automorphisms of `K` to the filtered automorphisms of `SolvableQuotient K 3`
-modulo inner ones, is not surjective, for every nonarchimedean local field `K` of odd residue
-characteristic. -/
-theorem not_etaSurjective_three
-    (h₂ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))) ≠ 2) :
-    ¬ EtaSurjective K K 3 :=
-  sorry
-
-/-- For `4 ≤ m`, ηᵐ is surjective for every finite extension `K` of ℚ_p with p odd: every filtered
-automorphism of `SolvableQuotient K m` has a geometric class. -/
-theorem etaSurjective_of_four_le_of_ringChar_eq_zero (m : ℕ) (hm : 4 ≤ m) (h₀ : ringChar K = 0)
-    (h₂ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))) ≠ 2) :
-    EtaSurjective K K m :=
-  sorry
-
-/-- For `4 ≤ m`, ηᵐ is surjective for every equicharacteristic local field `K` of odd
-characteristic: every filtered automorphism of `SolvableQuotient K m` has a geometric class. -/
-theorem etaSurjective_of_four_le_of_ringChar_ne_zero (m : ℕ) (hm : 4 ≤ m) (h₀ : ringChar K ≠ 0)
-    (h₂ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))) ≠ 2) :
-    EtaSurjective K K m :=
-  sorry
-
-/-- For `4 ≤ m`, ηᵐ is surjective for every nonarchimedean local field `K` of odd residue
-characteristic: the cases `etaSurjective_of_four_le_of_ringChar_eq_zero` and
-`etaSurjective_of_four_le_of_ringChar_ne_zero` together. -/
-theorem etaSurjective_of_four_le (m : ℕ) (hm : 4 ≤ m)
-    (h₂ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))) ≠ 2) :
-    EtaSurjective K K m := by
-  by_cases h₀ : ringChar K = 0
-  · exact etaSurjective_of_four_le_of_ringChar_eq_zero K m hm h₀ h₂
-  · exact etaSurjective_of_four_le_of_ringChar_ne_zero K m hm h₀ h₂
-
-end LocalFieldReconstruction.EtaSurjectivity
-
-/-!
-### A filtered witness on `SolvableQuotient K 3` in equal characteristic
-
-For every equicharacteristic local field `K` of odd characteristic, the map sending a
-filtration-preserving outer automorphism of `SolvableQuotient K 3` to the one it induces on
-`SolvableQuotient K r` has a nontrivial kernel for `r = 1` and `r = 2`.
-
-Main statements:
-
-* `exists_isFiltered_not_isInner_inducesIdentityAt_one`: the kernel at level `1`.
-* `exists_isFiltered_not_isInner_inducesIdentityAt_two`: the kernel at level `2`.
-
-Implementation notes:
-
-* An equicharacteristic local field of odd characteristic is a field `K` with `[ValuativeRel K]`,
-  `[TopologicalSpace K]` and `[IsNonarchimedeanLocalField K]`, `ringChar K ≠ 0` and
-  `ringChar K ≠ 2`.
-* The nontriviality of the kernel at level `r` is stated as the existence of a filtration-preserving
-  automorphism of `SolvableQuotient K 3` that is not inner and induces the identity on
-  `SolvableQuotient K r`. For `r = 1`, an automorphism of the abelian `SolvableQuotient K 1` is
-  trivial in the outer automorphism group exactly when it is the identity. For `r = 2`, "induces the
-  identity" and "induces an inner automorphism" agree: an inner automorphism of
-  `SolvableQuotient K 2` lifts to an inner automorphism of `SolvableQuotient K 3`, by a lift of the
-  conjugating element, and composing `α` with its inverse keeps `α` filtered (each
-  `solvableFiltration K 3 v` is normal) and not inner.
--/
-
-namespace LocalFieldReconstruction.FilteredWitnessEqualChar
-
-open LocalFieldReconstruction
-
-variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
-
-/-- For every equicharacteristic local field `K` of odd characteristic, `SolvableQuotient K 3`
-carries a filtration-preserving automorphism that is not inner and induces the identity on the
-abelianization `SolvableQuotient K 1`. -/
-theorem exists_isFiltered_not_isInner_inducesIdentityAt_one (h₀ : ringChar K ≠ 0)
-    (h₂ : ringChar K ≠ 2) :
-    ∃ α : SolvableQuotient K 3 ≃ₜ* SolvableQuotient K 3,
-      (∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 ≤ (v : ℝ) →
-        (solvableFiltration K 3 v).map (α : SolvableQuotient K 3 →* SolvableQuotient K 3) =
-          solvableFiltration K 3 v) ∧
-      ¬ IsInner α ∧ InducesIdentityAt α 1 :=
-  sorry
-
-/-- For every equicharacteristic local field `K` of odd characteristic, `SolvableQuotient K 3`
-carries a filtration-preserving automorphism that is not inner and induces the identity on
-`SolvableQuotient K 2`. -/
-theorem exists_isFiltered_not_isInner_inducesIdentityAt_two (h₀ : ringChar K ≠ 0)
-    (h₂ : ringChar K ≠ 2) :
-    ∃ α : SolvableQuotient K 3 ≃ₜ* SolvableQuotient K 3,
-      (∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 ≤ (v : ℝ) →
-        (solvableFiltration K 3 v).map (α : SolvableQuotient K 3 →* SolvableQuotient K 3) =
-          solvableFiltration K 3 v) ∧
-      ¬ IsInner α ∧ InducesIdentityAt α 2 :=
-  sorry
-
-end LocalFieldReconstruction.FilteredWitnessEqualChar
-
-/-!
-### A filtered witness on `SolvableQuotient K 3` in mixed characteristic
-
-For every finite extension `K` of ℚ_p with p odd, the map sending a filtration-preserving outer
-automorphism of `SolvableQuotient K 3` to the one it induces on `SolvableQuotient K r` has a
-nontrivial kernel for `r = 1` and `r = 2`.
-
-Main statements:
-
-* `exists_isFiltered_not_isInner_inducesIdentityAt_one`: the kernel at level `1`.
-* `exists_isFiltered_not_isInner_inducesIdentityAt_two`: the kernel at level `2`.
-
-Implementation notes:
-
-* A finite extension of ℚ_p with p odd is a field `K` with `[ValuativeRel K]`,
-  `[TopologicalSpace K]` and `[IsNonarchimedeanLocalField K]`, `ringChar K = 0`, and odd residue
-  characteristic. The residue field is written out as
-  `IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))`.
-* The nontriviality of the kernel at level `r` is stated as in
-  `LocalFieldReconstruction.FilteredWitnessEqualChar`, above, and for the same reasons.
--/
-
-namespace LocalFieldReconstruction.FilteredWitnessMixedChar
-
-open LocalFieldReconstruction
-
-variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
-
-/-- For every finite extension `K` of ℚ_p with p odd, `SolvableQuotient K 3` carries a
-filtration-preserving automorphism that is not inner and induces the identity on the abelianization
-`SolvableQuotient K 1`. -/
-theorem exists_isFiltered_not_isInner_inducesIdentityAt_one (h₀ : ringChar K = 0)
-    (h₂ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))) ≠ 2) :
-    ∃ α : SolvableQuotient K 3 ≃ₜ* SolvableQuotient K 3,
-      (∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 ≤ (v : ℝ) →
-        (solvableFiltration K 3 v).map (α : SolvableQuotient K 3 →* SolvableQuotient K 3) =
-          solvableFiltration K 3 v) ∧
-      ¬ IsInner α ∧ InducesIdentityAt α 1 :=
-  sorry
-
-/-- For every finite extension `K` of ℚ_p with p odd, `SolvableQuotient K 3` carries a
-filtration-preserving automorphism that is not inner and induces the identity on
-`SolvableQuotient K 2`. -/
-theorem exists_isFiltered_not_isInner_inducesIdentityAt_two (h₀ : ringChar K = 0)
-    (h₂ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K))) ≠ 2) :
-    ∃ α : SolvableQuotient K 3 ≃ₜ* SolvableQuotient K 3,
-      (∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 ≤ (v : ℝ) →
-        (solvableFiltration K 3 v).map (α : SolvableQuotient K 3 →* SolvableQuotient K 3) =
-          solvableFiltration K 3 v) ∧
-      ¬ IsInner α ∧ InducesIdentityAt α 2 :=
-  sorry
-
-end LocalFieldReconstruction.FilteredWitnessMixedChar
-
-end EtaSurjectivity
