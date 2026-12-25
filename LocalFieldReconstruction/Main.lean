@@ -12,8 +12,8 @@ The targets of the repository, documented, to be proved, in three parts:
 * *Reconstruction from the absolute Galois group*: the published theorems of Mochizuki in mixed
   characteristic and of Abrashkin in equal characteristic, for `Field.absoluteGaloisGroup K`, and
   the weak bi-anabelian theorems they give.
-* *Reconstruction from the maximal pro-`p` quotient*: Abrashkin's theorem for
-  `ProPQuotient K p`, and the weak bi-anabelian theorem it gives.
+* *Reconstruction from the maximal pro-`p` quotient*: Abrashkin's theorem for `ProPQuotient K p`,
+  and the weak bi-anabelian theorem it gives.
 * *The `m`-step solvable theory*: for the maximal `m`-step solvable quotients
   `SolvableQuotient K m`, the determination of an equicharacteristic local field by its
   abelianization, the published theorems of Hyeon in mixed characteristic, and the reconstruction
@@ -28,7 +28,7 @@ The targets of the repository, documented, to be proved, in three parts:
 * [Hoshi2021] Y. Hoshi, *Introduction to mono-anabelian geometry*, Publ. Math. Besançon Algèbre
   Théorie Nr. (2021), 5–44.
 * [Hyeon2025] S.-H. Hyeon, *The m-step solvable anabelian geometry of mixed-characteristic local
-  fields*, J. Lond. Math. Soc. (2) **112** (2025), no. 6.
+  fields*, J. Lond. Math. Soc. (2) **112** (2025), no. 6, e70402.
 * [JardenRitter1979] M. Jarden, J. Ritter, *On the characterization of local fields by their
   absolute Galois groups*, J. Number Theory **11** (1979), no. 1, 1–13.
 * [Mochizuki1997] S. Mochizuki, *A version of the Grothendieck conjecture for p-adic local fields*,
@@ -74,9 +74,8 @@ Implementation notes:
   has ℤ_p-rank [K : ℚ_p] + 1 in characteristic zero and is not finitely generated in characteristic
   p ([Neukirch–Schmidt–Wingberg 2008, (7.5.9)–(7.5.11)][NeukirchEtAl2008];
   [Mochizuki 1997, §1][Mochizuki1997]).
-* Only the surjectivity is stated. The injectivity holds for any two local fields, by the slimness
-  of the absolute Galois group ([Hoshi 2021, Lem. 1.8, Prop. 2.1][Hoshi2021]), but is not a target
-  here.
+* Only the surjectivity is stated. The injectivity holds, by the slimness of the absolute Galois
+  group ([Hoshi 2021, Lem. 1.8, Prop. 2.1][Hoshi2021]), but is not a target here.
 * The isomorphisms of the source are the ℚ_p-algebra isomorphisms, which are all the field
   isomorphisms: every field isomorphism fixes ℚ and is continuous
   (`LocalFieldReconstruction.Basic`), so fixes ℚ_p.
@@ -126,8 +125,8 @@ Main statements:
 
 * `exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero`: every filtered isomorphism is induced by a
   field isomorphism.
-* `exists_ringEquiv_eq_conjugate`: the same for any two local fields, with this case and
-  Mochizuki's together, proved from them.
+* `exists_ringEquiv_eq_conjugate`: the same for any two local fields, with this case and Mochizuki's
+  together, proved from them.
 
 Implementation notes:
 
@@ -136,10 +135,10 @@ Implementation notes:
   the source, being `ringChar K`. Only `K₀` is asked to be one: that `K₁` is one too, of the same
   characteristic, as the source has it, is read off the absolute Galois group, as in Mochizuki's
   theorem above.
-* The filtration is asked to be respected at the indices `v` with `0 < (v : ℝ)`, not at `0` also,
-  as the source asks: the inertia group is recovered from the group alone, by the argument of
-  [Mochizuki 1997, Cor. 1.3][Mochizuki1997], which holds in characteristic p as well, the
-  prime-to-p torsion of the abelianization `Ẑ × 𝔽_qˣ × U¹` being `𝔽_qˣ`, of order q - 1.
+* The filtration is asked to be respected only at the indices `v` with `0 < (v : ℝ)`, while the
+  source asks it at `0` as well: the inertia group is recovered from the group alone, by the
+  argument of [Mochizuki 1997, Cor. 1.3][Mochizuki1997], which holds in characteristic p as well,
+  the prime-to-p torsion of the abelianization Ẑ × 𝔽_qˣ × U¹ being 𝔽_qˣ, of order q - 1.
 * The source asks the field isomorphism to be continuous, which every field isomorphism is
   (`LocalFieldReconstruction.Basic`).
 * Only the existence is stated, as the source states it; the uniqueness of `f` is not.
@@ -174,9 +173,8 @@ theorem exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero (h₀ : ringChar K₀ 
 the upper ramification groups of positive index, between local fields `K₀`, `K₁`, is conjugation by
 an isomorphism `θ` of algebraic closures extending a field isomorphism `f : K₀ ≃+* K₁`: the two
 cases `exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero`
-([Mochizuki 1997, Thm. 4.2][Mochizuki1997]) and
-`exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero` ([Abrashkin 2010, p.2][Abrashkin2010])
-together. -/
+([Mochizuki 1997, Thm. 4.2][Mochizuki1997]) and `exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero`
+([Abrashkin 2010, p.2][Abrashkin2010]) together. -/
 theorem exists_ringEquiv_eq_conjugate
     (α : Field.absoluteGaloisGroup K₀ ≃ₜ* Field.absoluteGaloisGroup K₁)
     (hα : ∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 < (v : ℝ) →
@@ -251,7 +249,8 @@ Implementation notes:
   such fields over ℚ_p for every prime p. Jarden and Ritter show that, for a finite extension `K` of
   ℚ_p containing the pth roots of unity (the 4th for p = 2), a finite extension `L` of ℚ_p has
   absolute Galois group isomorphic to that of `K` exactly when it has the same degree and the same
-  maximal abelian subextension over ℚ_p, and give further examples.
+  maximal abelian subextension over ℚ_p ([Jarden–Ritter 1979, Thm., p.9][JardenRitter1979]), and
+  give further examples ([Jarden–Ritter 1979, p.10][JardenRitter1979]).
 * The source states that the fields are not conjugate over ℚ_p. That is that they are not
   isomorphic: every field isomorphism fixes ℚ and is continuous (`LocalFieldReconstruction.Basic`),
   so is an isomorphism over ℚ_p.
@@ -288,16 +287,16 @@ section ProP
 
 For local fields `K₀`, `K₁` of the same residue characteristic `p`, in any characteristic, every
 isomorphism `ProPQuotient K₀ p ≃ₜ* ProPQuotient K₁ p` of the Galois groups of the maximal
-`p`-extensions that respects the upper ramification filtrations is induced by an isomorphism of
-the maximal `p`-extensions mapping `K₀` onto `K₁` ([Abrashkin 2010, Thm. A][Abrashkin2010]).
+`p`-extensions that respects the upper ramification filtrations is induced by an isomorphism of the
+maximal `p`-extensions mapping `K₀` onto `K₁` ([Abrashkin 2010, Thm. A][Abrashkin2010]).
 
 Main statements:
 
 * `exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero`: every filtered isomorphism is induced by an
   isomorphism of algebraic closures extending a field isomorphism, for `K₀` of characteristic zero,
   proved through the field-of-norms functor [Abrashkin 2010, §7][Abrashkin2010].
-* `exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero`: the same for `K₀` of positive
-  characteristic [Abrashkin 2010, §6][Abrashkin2010].
+* `exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero`: the same for `K₀` of positive characteristic
+  [Abrashkin 2010, §6][Abrashkin2010].
 * `exists_ringEquiv_eq_conjugate`: the two cases together, proved from them.
 * `nonempty_ringEquiv`: the weak bi-anabelian theorem, that `K₀` and `K₁` are isomorphic, proved
   from `exists_ringEquiv_eq_conjugate`.
@@ -311,20 +310,20 @@ Implementation notes:
 * Only `K₀` is asked to have residue characteristic `p`, and the two cases restrict the
   characteristic of `K₀` alone, as the source's §6 and §7 do. That `K₁` has the same residue
   characteristic and the same characteristic is read off the abelianizations, which have ℤ_p-rank 1
-  for residue characteristic other than `p`, `[K : ℚ_p] + 1` in characteristic zero, and are not
+  for residue characteristic other than `p`, [K : ℚ_p] + 1 in characteristic zero, and are not
   finitely generated in characteristic `p`
   ([Neukirch–Schmidt–Wingberg 2008, (7.5.9)–(7.5.11)][NeukirchEtAl2008]).
-* The filtration is asked to be respected at the indices `v` with `0 < (v : ℝ)`, not at `0` also,
-  as the source asks: the image of the inertia group in `ProPQuotient K p` is that of the wild
-  inertia group, the tame quotient being of order prime to `p`, so it is the closure of the union of
-  the `proPFiltration K p v` with `0 < (v : ℝ)`, which `g` respects.
+* The filtration is asked to be respected at the indices `v` with `0 < (v : ℝ)`, not at `0` also, as
+  the source asks: the image of the inertia group in `ProPQuotient K p` is that of the wild inertia
+  group, the tame quotient being of order prime to `p`, so it is the closure of the union of the
+  `proPFiltration K p v` with `0 < (v : ℝ)`, which `g` respects.
 * The source's isomorphism `μ` of the maximal `p`-extensions, mapping `K₀` onto `K₁` and inducing
   `g`, is stated as for the absolute Galois group: an isomorphism `θ` of algebraic closures
   extending a field isomorphism `f : K₀ ≃+* K₁`, with `g` mapping the image of each `σ` to that of
   `conjugate hθ σ`. The two agree. Such a `θ` maps the maximal `p`-extension of `K₀` onto that of
   `K₁`, which the field alone determines, and restricts there to such a `μ`; every such `μ` extends
-  to the algebraic closures; and the image of an element in `ProPQuotient K₁ p` is determined by
-  its restriction to the maximal `p`-extension.
+  to the algebraic closures; and the image of an element in `ProPQuotient K₁ p` is determined by its
+  restriction to the maximal `p`-extension.
 * The source asks `μ` to be continuous, which it is: `f` is (`LocalFieldReconstruction.Basic`), and
   the valuation of `K₀` extends uniquely to its algebraic extensions.
 * Only the existence is stated, as the source states it.
@@ -340,8 +339,8 @@ variable (K₀ K₁ : Type)
 
 /-- Every isomorphism `g : ProPQuotient K₀ p ≃ₜ* ProPQuotient K₁ p` respecting the upper
 ramification filtrations, between local fields `K₀`, `K₁` with `K₀` of residue characteristic `p`
-and of characteristic zero, is induced by an isomorphism `θ` of algebraic closures extending a
-field isomorphism `f : K₀ ≃+* K₁`: `g` maps the image of each `σ` to that of `conjugate hθ σ`
+and of characteristic zero, is induced by an isomorphism `θ` of algebraic closures extending a field
+isomorphism `f : K₀ ≃+* K₁`: `g` maps the image of each `σ` to that of `conjugate hθ σ`
 ([Abrashkin 2010, Thm. A, §7][Abrashkin2010]). -/
 theorem exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero (p : ℕ) (hK : ringChar K₀ = 0)
     (h₀ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K₀))) = p)
@@ -356,8 +355,8 @@ theorem exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero (p : ℕ) (hK : ringCh
 
 /-- Every isomorphism `g : ProPQuotient K₀ p ≃ₜ* ProPQuotient K₁ p` respecting the upper
 ramification filtrations, between local fields `K₀`, `K₁` with `K₀` of residue characteristic `p`
-and of positive characteristic, is induced by an isomorphism `θ` of algebraic closures extending
-a field isomorphism `f : K₀ ≃+* K₁`: `g` maps the image of each `σ` to that of `conjugate hθ σ`
+and of positive characteristic, is induced by an isomorphism `θ` of algebraic closures extending a
+field isomorphism `f : K₀ ≃+* K₁`: `g` maps the image of each `σ` to that of `conjugate hθ σ`
 ([Abrashkin 2010, Thm. A, §6][Abrashkin2010]). -/
 theorem exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero (p : ℕ) (hK : ringChar K₀ ≠ 0)
     (h₀ : ringChar (IsLocalRing.ResidueField (Valuation.integer (ValuativeRel.valuation K₀))) = p)
@@ -458,8 +457,8 @@ Implementation notes:
   abelianizations, Ẑ × 𝔽_pˣ × U¹ through a choice of uniformizer, are isomorphic as filtered groups;
   they are not isomorphic.
 * The filtered isomorphisms of the source respect the upper ramification groups of every index
-  `v ≥ 0`, which `hα` asks. In equal characteristic the filtration is not used, and `α` enters
-  only through the isomorphism `SolvableQuotient.lowerEquiv α` it induces at level `1`.
+  `v ≥ 0`, which `hα` asks. In equal characteristic the filtration is not used, and `α` enters only
+  through the isomorphism `SolvableQuotient.lowerEquiv α` it induces at level `1`.
 * Only the existence of an isomorphism `K₀ ≃+* K₁` is stated, with no relation to `α`, as the source
   asserts it.
 -/
@@ -541,20 +540,20 @@ Main statements:
 Implementation notes:
 
 * The statement shares the namespace `LocalFieldReconstruction.StrongMStepSolvable` with its
-  equal-characteristic counterpart, stated below, and is the one with `ringChar K = 0` in place of
-  `ringChar K ≠ 0`, the two told apart by the suffixes `_of_ringChar_eq_zero` and
+  equal-characteristic counterpart, stated below, and is the one with `ringChar K₀ = 0` in place of
+  `ringChar K₀ ≠ 0`, the two told apart by the suffixes `_of_ringChar_eq_zero` and
   `_of_ringChar_ne_zero`; the conventions recorded there apply.
-* The source's isomorphism `θ_{m+1}` of the maximal `(m + 1)`-step solvable extensions is stated as
-  for the absolute Galois group: an isomorphism `θ` of algebraic closures extending a field
-  isomorphism `f : K₀ ≃+* K₁`. The two agree: such a `θ` maps the maximal `(m + 1)`-step solvable
-  extension of `K₀`, which the field alone determines, onto that of `K₁`, and restricts there to
-  such a `θ_{m+1}`; every such `θ_{m+1}` extends to the algebraic closures; and the image of
-  `conjugate hθ σ` at level `m + 1` is determined by the restriction.
-* The isomorphism `α` induces at level `m + 1` is not formed: `conjugate hθ σ` and `τ` are asked
-  to have the same image at level `m + 1` whenever `α` maps the image of `σ` to that of `τ`.
-* Only the existence is stated. In this form the uniqueness of the source asks nothing of `α`
-  but that two extensions `θ`, `θ'` induce the same isomorphism at level `m + 1`, and is not a
-  target here.
+* The source's isomorphism θₘ₊₁ of the maximal `(m + 1)`-step solvable extensions is stated as for
+  the absolute Galois group: an isomorphism `θ` of algebraic closures extending a field isomorphism
+  `f : K₀ ≃+* K₁`. The two agree: such a `θ` maps the maximal `(m + 1)`-step solvable extension of
+  `K₀`, which the field alone determines, onto that of `K₁`, and restricts there to such a θₘ₊₁;
+  every such θₘ₊₁ extends to the algebraic closures; and the image of `conjugate hθ σ` at level
+  `m + 1` is determined by the restriction.
+* The isomorphism `α` induces at level `m + 1` is not formed: `conjugate hθ σ` and `τ` are asked to
+  have the same image at level `m + 1` whenever `α` maps the image of `σ` to that of `τ`.
+* Only the existence is stated. In this form the uniqueness of the source asks nothing of `α` but
+  that two extensions `θ`, `θ'` induce the same isomorphism at level `m + 1`, and is not a target
+  here.
 -/
 
 namespace LocalFieldReconstruction.StrongMStepSolvable

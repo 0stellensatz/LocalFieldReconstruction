@@ -9,8 +9,8 @@ public import TauCeti.NumberTheory.LocalField.Herbrand.AbsoluteFiltration
 The objects the statements of this repository are made over: the maximal `m`-step solvable quotient
 `SolvableQuotient K m` of the absolute Galois group `Field.absoluteGaloisGroup K` of a
 nonarchimedean local field `K`, with the image `solvableFiltration K m v` of the upper ramification
-filtration; the isomorphisms between two of them that preserve it; and the maximal pro-`p`
-quotient `ProPQuotient K p`, with its filtration `proPFiltration K p v`.
+filtration; the isomorphisms between two of them that preserve it; and the maximal pro-`p` quotient
+`ProPQuotient K p`, with its filtration `proPFiltration K p v`.
 
 ## Main definitions
 
@@ -22,13 +22,13 @@ quotient `ProPQuotient K p`, with its filtration `proPFiltration K p v`.
 * `solvableFiltration K m v`: the image in `SolvableQuotient K m` of
   `TauCeti.localAbsoluteUpperRamificationGroup K v`, in Serre's normalization. An isomorphism
   `α : SolvableQuotient K₀ m ≃ₜ* SolvableQuotient K₁ m` is filtered when it maps
-  `solvableFiltration K₀ m v` onto `solvableFiltration K₁ m v` for every `v` with `0 ≤ (v : ℝ)`,
-  the same `v` on both sides; the statements spell this condition out where they ask it.
+  `solvableFiltration K₀ m v` onto `solvableFiltration K₁ m v` for every `v` with `0 ≤ (v : ℝ)`, the
+  same `v` on both sides; the statements spell this condition out where they ask it.
 * `conjugate hθ σ`: the conjugate of `σ` by an isomorphism `θ` of algebraic closures extending a
   field isomorphism `f`, as `hθ` says.
 * `proPKernel K p`, `ProPQuotient K p`, `proPFiltration K p v`: the kernel of the maximal pro-`p`
-  quotient of the absolute Galois group, the quotient, the Galois group of the maximal
-  `p`-extension of `K`, and the image of the upper ramification filtration in it.
+  quotient of the absolute Galois group, the quotient, the Galois group of the maximal `p`-extension
+  of `K`, and the image of the upper ramification filtration in it.
 
 ## Implementation notes
 
@@ -58,9 +58,9 @@ quotient `ProPQuotient K p`, with its filtration `proPFiltration K p v`.
   inverse.
 * That `θ` maps `K₀` onto `K₁` is stated as the existence of `f : K₀ ≃+* K₁` with
   `θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a)` for every `a`.
-* No field isomorphism `f : K₀ ≃+* K₁` is asked to be continuous, though some of the sources ask
-  it: every one is. A field that is not separably closed is henselian for at most one rank-one
-  valuation up to equivalence, by F. K. Schmidt's theorem
+* No field isomorphism `f : K₀ ≃+* K₁` is asked to be continuous, though some of the sources ask it:
+  every one is. A field that is not separably closed is henselian for at most one rank-one valuation
+  up to equivalence, by F. K. Schmidt's theorem
   ([Engler–Prestel 2005, Thm. 4.4.1][EnglerPrestel2005]), so `f` carries the valuation ring of `K₀`
   onto that of `K₁`.
 * `proPKernel K p` is the intersection of the open normal subgroups `N` with `IsPGroup p` on the
@@ -69,12 +69,12 @@ quotient `ProPQuotient K p`, with its filtration `proPFiltration K p v`.
 * `proPFiltration K p v` is the image of the upper ramification filtration, as
   `solvableFiltration K m v` is. It is the upper ramification filtration of the Galois group of the
   maximal `p`-extension, since the upper numbering passes to quotients
-  [Serre 1979, Chap. IV, §3, Prop. 14][Serre1979].
+  [Serre 1979, Chap. IV, §3, Prop. 14, Rem. 1][Serre1979].
 
 ## References
 
-* [EnglerPrestel2005] A. J. Engler, A. Prestel, *Valued Fields*, Springer Monographs in
-  Mathematics, Springer, Berlin (2005).
+* [EnglerPrestel2005] A. J. Engler, A. Prestel, *Valued Fields*, Springer Monographs in Mathematics,
+  Springer, Berlin (2005).
 * [Serre1979] J.-P. Serre, *Local Fields*, translated by M. J. Greenberg, Graduate Texts in
   Mathematics **67**, Springer, New York (1979).
 -/
@@ -203,8 +203,8 @@ noncomputable def conjugate {K₀ K₁ : Type*} [Field K₀] [Field K₁] {f : K
     simp only [RingEquiv.trans_apply, AlgEquiv.coe_toRingEquiv]
     rw [← h, RingEquiv.symm_apply_apply, AlgEquiv.commutes]
 
-/-- The kernel of the maximal pro-`p` quotient of `Field.absoluteGaloisGroup K`: the intersection
-of its open normal subgroups with quotient a `p`-group. -/
+/-- The kernel of the maximal pro-`p` quotient of `Field.absoluteGaloisGroup K`: the intersection of
+its open normal subgroups with quotient a `p`-group. -/
 noncomputable def proPKernel (K : Type*) [Field K] (p : ℕ) :
     Subgroup (Field.absoluteGaloisGroup K) :=
   ⨅ (N : OpenNormalSubgroup (Field.absoluteGaloisGroup K))

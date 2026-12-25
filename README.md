@@ -12,7 +12,6 @@ nonarchimedean local fields.
   each `sorry`, without documentation. This is the file to read against the literature.
 - `LocalFieldReconstruction/Main.lean`: the targets, documented, to be proved.
 - `LocalFieldReconstruction/Basic.lean`: the definitions the targets are stated over.
-- `LocalFieldReconstruction/Shifts.lean`: an arithmetic lemma, proved.
 - `docs/`: the conventions the repository is written to: `convention-formalization-project.md`
   for the layout, the Challenge and Main pair, imports, naming, and building;
   `convention-documentation.md` for docstrings and citations; `convention-comments.md` for the
