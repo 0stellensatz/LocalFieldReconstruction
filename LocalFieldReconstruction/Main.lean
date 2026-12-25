@@ -3,12 +3,12 @@ module
 public import Mathlib
 public import TauCeti.NumberTheory.LocalField.Herbrand.AbsoluteFiltration
 public import LocalFieldReconstruction.Basic
-public import LocalFieldReconstruction.ProPTheorem
+public import LocalFieldReconstruction.EqualChar.ProP.Theorem
 
 /-!
 # Anabelian reconstruction of nonarchimedean local fields
 
-The targets of the repository, documented, to be proved, in three parts:
+The targets of the repository, documented, in three parts:
 
 * *Reconstruction from the absolute Galois group*: the published theorems of Mochizuki in mixed
   characteristic and of Abrashkin in equal characteristic, for `Field.absoluteGaloisGroup K`, and

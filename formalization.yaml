@@ -77,7 +77,7 @@ automation:
       models: ["claude-opus-5-5"]
       framework: "Claude Code"
       tool_setup: "lean-lsp-mcp"
-      prompting_notes: "Statements drafted by an agent from questions posed by the author."
+      prompting_notes: "Statements drafted by an agent from questions posed by the author. The proof of Abrashkin's theorem in positive characteristic written by agents from a blueprint of Abrashkin 2010, each file implemented, reviewed, and checked for faithfulness to the paper by separate agents; gaps in the paper were repaired on paper before they were formalized."
 
 review:
   status: unchecked
