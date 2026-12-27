@@ -175,7 +175,7 @@ theorem artinSchreierCharacter_add (x x' : F) :
     (zmodCast_injective p (AlgebraicClosure F) ?_)
   have h := galoisAut_apply_eq_add p hzz σ
   rw [map_add, galoisAut_apply_eq_add p hz σ, galoisAut_apply_eq_add p hz' σ] at h
-  rw [MonoidHom.mul_apply, toAdd_mul, ZMod.cast_add']
+  rw [mul_apply, toAdd_mul, ZMod.cast_add']
   linear_combination -h
 
 /-- The Artin–Schreier character of `y ^ p - y` is trivial: every `σ` fixes the solution
