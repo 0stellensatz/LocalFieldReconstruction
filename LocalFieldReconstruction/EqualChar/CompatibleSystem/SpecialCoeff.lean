@@ -203,7 +203,7 @@ theorem sigmaPoly_single (n : ℤ) (a x : κ) :
 exponent `n : ℤ` are linearly independent over `κ`: a combination `sigmaPoly p c` of them vanishes
 at every `x` if and only if `c = 0`. -/
 theorem sigmaPoly_eq_zero_iff [Infinite κ] (c : ℤ →₀ κ) : (∀ x, sigmaPoly p c x = 0) ↔ c = 0 := by
-  refine ⟨fun h ↦ ?_, fun h x ↦ by rw [h, sigmaPoly_zero, AddMonoidHom.zero_apply]⟩
+  refine ⟨fun h ↦ ?_, fun h x ↦ by rw [h, sigmaPoly_zero, zero_apply]⟩
   have hli := (linearIndependent_monoidHom κ κ).comp
     (fun n : ℤ ↦ ((frobeniusZPow κ p n : κ →+* κ) : κ →* κ))
     fun m n hmn ↦ frobeniusZPow_injective p (RingEquiv.ext fun x ↦ DFunLike.congr_fun hmn x)
@@ -629,7 +629,7 @@ theorem evalPolar_mk (D : SpecialCoeff p κ) (z : κ⸨X⸩) :
 theorem evalPolar_add (D E : SpecialCoeff p κ) (v : V°) :
     evalPolar p (D + E) v = evalPolar p D v + evalPolar p E v := by
   rw [evalPolar_apply, evalPolar_apply, evalPolar_apply, ← Finsupp.sum_add]
-  simp only [Pi.add_apply, sigmaPoly_add, AddMonoidHom.add_apply]
+  simp only [Pi.add_apply, sigmaPoly_add, add_apply]
 
 /-- `evalPolar p D v` is subtractive in `D`. -/
 theorem evalPolar_sub (D E : SpecialCoeff p κ) (v : V°) :
@@ -666,7 +666,7 @@ power series. -/
 theorem evalPolar_injective [Infinite κ] {D D' : SpecialCoeff p κ}
     (h : ∀ v, evalPolar p D v = evalPolar p D' v) : D = D' :=
   funext fun b ↦ sub_eq_zero.1 ((sigmaPoly_eq_zero_iff p _).1 fun x ↦ by
-    rw [sigmaPoly_sub, AddMonoidHom.sub_apply, ← evalPolar_monomial, ← evalPolar_monomial, h,
+    rw [sigmaPoly_sub, sub_apply, ← evalPolar_monomial, ← evalPolar_monomial, h,
       sub_self])
 
 end Arrays

@@ -375,7 +375,7 @@ theorem eq_of_forall_evalPolar_levelToInf {D D' : SpecialCoeff p kp}
   refine funext fun b ↦ sub_eq_zero.1 ?_
   obtain ⟨s, hs⟩ := (exists_level_injOn p N0 (D b - D' b)).exists
   refine eq_zero_of_forall_sigmaPoly_inclusion p N0 kp hkp s _ hs fun x ↦ ?_
-  rw [sigmaPoly_sub, AddMonoidHom.sub_apply, ← evalPolar_monomial, ← evalPolar_monomial,
+  rw [sigmaPoly_sub, sub_apply, ← evalPolar_monomial, ← evalPolar_monomial,
     ← levelToInf_monomial p N0 kp hkp s, h, sub_self]
 
 /-- Let `Ω` be algebraically closed, `N0 ≠ 0`, let `kp` be a perfect subfield of `Ω` that contains
