@@ -61,9 +61,10 @@ Main statements:
 
 * `exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero`: the surjectivity, every filtered isomorphism
   being induced by a field isomorphism, by Mochizuki's proof through Hodge–Tate theory.
-* `exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero_of_fieldOfNorms`: the same statement, by
-  Abrashkin's proof, which reduces it through the field of norms to the equal-characteristic case
-  ([Abrashkin 2010, Thm. A, §7][Abrashkin2010]).
+* `exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero'`: the same statement, deduced from the theorem
+  for the maximal pro-`p` quotients below, which is proved through the field of norms
+  ([Abrashkin 2010, Thm. A, §7][Abrashkin2010]), by the passage to absolute Galois groups remarked
+  in [Abrashkin 2010, p.2][Abrashkin2010].
 
 The namespace `LocalFieldReconstruction.Galois` is shared with the equal-characteristic statement,
 below, and with `exists_ringEquiv_eq_conjugate`, the two cases together.
@@ -114,10 +115,13 @@ theorem exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero (h₀ : ringChar K₀ 
   sorry
 
 /-- The statement of
-`LocalFieldReconstruction.Galois.exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero`, proved a
-second time, by reduction through the field of norms to the equal-characteristic theorem
-([Abrashkin 2010, Thm. A, §7, p.2][Abrashkin2010]). -/
-theorem exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero_of_fieldOfNorms :
+`LocalFieldReconstruction.Galois.exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero`, proved a second
+time: it follows from
+`LocalFieldReconstruction.GaloisProP.exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero`, the theorem
+for the maximal pro-`p` quotients, which is proved through the field of norms
+([Abrashkin 2010, Thm. A, §7][Abrashkin2010]), by the passage to absolute Galois groups remarked in
+[Abrashkin 2010, p.2][Abrashkin2010]. -/
+theorem exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero' :
     type_of% @exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero :=
   sorry
 
