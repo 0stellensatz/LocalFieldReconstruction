@@ -47,6 +47,8 @@ Comparator—`lake comparator`, part of Lake since Lean v4.35, which superseded 
 
 `theorem_names` lists, fully qualified, the targets `Main.lean` proves; a target still `sorry` there is left out until it is proved, so the file is updated with the proof.
 
+A target proved by a second route keeps its first proof under its own name. The second is a target of its own, stated in both files as `theorem <target>_of_<route> : type_of% @<target>`, so that its statement is the first one's by construction and the Challenge line needs no review beyond that, and listed in `theorem_names` once proved. The suffix names the route (`_of_fieldOfNorms`), the one exception to naming by what is stated. Comparator checks its statement and axioms, not that the two proofs differ.
+
 ## Import discipline
 
 `Challenge.lean` and `Main.lean` declare the same names in the same namespaces, so **no environment may hold both**. Lean rejects a co-imported `def`, but merges two `theorem`s of syntactically equal type without a word, so a `sorry`ed Challenge target could silently replace its proved twin. Hence:

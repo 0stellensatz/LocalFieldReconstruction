@@ -56,7 +56,7 @@ classification:
 
 status:
   scope: "Draft: the targets are stated in Challenge.lean; two are proved, Abrashkin's theorem in positive characteristic for the absolute Galois groups and for the maximal pro-p quotients."
-  sorry_count: 8
+  sorry_count: 9
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:

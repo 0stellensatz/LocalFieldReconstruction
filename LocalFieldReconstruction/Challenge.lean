@@ -76,6 +76,10 @@ theorem exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero (h₀ : ringChar K₀ 
         ∀ σ, α σ = conjugate hθ σ :=
   sorry
 
+theorem exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero_of_fieldOfNorms :
+    type_of% @exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero :=
+  sorry
+
 end LocalFieldReconstruction.Galois
 
 namespace LocalFieldReconstruction.Galois
