@@ -391,12 +391,15 @@ theorem toTilt_preTiltEquivOfNorm (e : tiltField p ℂ_[p] ≃+* tiltField p ℂ
 
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [FinitePadicExtension K p]
+  {K' : Type*} [Field K'] [ValuativeRel K'] [TopologicalSpace K']
+  [IsNonarchimedeanLocalField K'] [FinitePadicExtension K' p]
 
-/-- If `e` intertwines the actions `tiltGalois K p τ` and `tiltGalois K p τ'` on the tilt field,
+/-- If `e` intertwines the actions `tiltGalois K p τ` and `tiltGalois K' p τ'` on the tilt field,
 its restriction to the tilt intertwines the actions of `τ` and `τ'` on the tilt. -/
 theorem preTiltEquivOfNorm_smul (e : tiltField p ℂ_[p] ≃+* tiltField p ℂ_[p])
-    (he : ∀ z, ‖e z‖ ≤ 1 ↔ ‖z‖ ≤ 1) {τ τ' : PadicAlgCl p ≃ₐ[padicImage K p] PadicAlgCl p}
-    (h : ∀ z, e (tiltGalois K p τ z) = tiltGalois K p τ' (e z)) (x : PreTilt 𝓞_ℂ_[p] p) :
+    (he : ∀ z, ‖e z‖ ≤ 1 ↔ ‖z‖ ≤ 1) {τ : PadicAlgCl p ≃ₐ[padicImage K p] PadicAlgCl p}
+    {τ' : PadicAlgCl p ≃ₐ[padicImage K' p] PadicAlgCl p}
+    (h : ∀ z, e (tiltGalois K p τ z) = tiltGalois K' p τ' (e z)) (x : PreTilt 𝓞_ℂ_[p] p) :
     preTiltEquivOfNorm e he (τ • x) = τ' • preTiltEquivOfNorm e he x :=
   toTilt_injective <| by
     rw [toTilt_preTiltEquivOfNorm, ← tiltGalois_toTilt, h, ← toTilt_preTiltEquivOfNorm,
@@ -426,12 +429,13 @@ theorem toTilt_extendPreTilt (x : PreTilt 𝓞_ℂ_[p] p) :
     toTilt p (extendPreTilt p θ hθ hϖ hd₀ hd₁ x) = extendTilt p θ hθ hϖ hd₀ hd₁ (toTilt p x) :=
   toTilt_preTiltEquivOfNorm _ _ x
 
-/-- If `θ` intertwines `tiltGalois K p τ` and `tiltGalois K p τ'` on `S₀`, then
+/-- If `θ` intertwines `tiltGalois K p τ` and `tiltGalois K' p τ'` on `S₀`, then
 `extendPreTilt p θ hθ hϖ hd₀ hd₁` intertwines the actions of `τ` and `τ'` on the tilt. -/
-theorem extendPreTilt_smul {τ τ' : PadicAlgCl p ≃ₐ[padicImage K p] PadicAlgCl p}
+theorem extendPreTilt_smul {τ : PadicAlgCl p ≃ₐ[padicImage K p] PadicAlgCl p}
+    {τ' : PadicAlgCl p ≃ₐ[padicImage K' p] PadicAlgCl p}
     (hS : ∀ x ∈ S₀, tiltGalois K p τ x ∈ S₀)
     (hθτ : ∀ x : S₀,
-      (θ ⟨tiltGalois K p τ x, hS x x.property⟩ : tiltField p ℂ_[p]) = tiltGalois K p τ' (θ x))
+      (θ ⟨tiltGalois K p τ x, hS x x.property⟩ : tiltField p ℂ_[p]) = tiltGalois K' p τ' (θ x))
     (x : PreTilt 𝓞_ℂ_[p] p) :
     extendPreTilt p θ hθ hϖ hd₀ hd₁ (τ • x) = τ' • extendPreTilt p θ hθ hϖ hd₀ hd₁ x :=
   preTiltEquivOfNorm_smul _ _ (extendTilt_apply_comm θ hθ hϖ hd₀ hd₁
