@@ -1,8 +1,9 @@
-# Comparator's verdict is only as good as what it trusts: `Challenge.lean`, the Lake configuration
-# and manifest, and its own configuration. A pull request that changes any of these fails this
-# check until it carries the label `challenge-change`, set once the change is reviewed. Adding a
-# newly proved target to `theorem_names` in `comparator.json` needs no label; removing one, or
-# changing anything else in the file, does.
+# Comparator's verdict is only as good as what it trusts: `Challenge.lean`, the Lake configuration,
+# manifest and toolchain, its own configuration, and the workflows that run it and this check. A
+# pull request that changes any of these fails this check until it carries the label
+# `challenge-change`, set once the change is reviewed. Adding a newly proved target to
+# `theorem_names` in `comparator.json` needs no label; removing one, or changing anything else in
+# the file, does.
 #
 # A workflow of its own, so that setting the label reruns this check alone and not Comparator.
 name: Challenge guard
@@ -30,7 +31,8 @@ jobs:
         run: |
           status=0
           changed=$(git diff --name-only "$BASE" HEAD -- \
-            LocalFieldReconstruction/Challenge.lean lakefile.toml lake-manifest.json lean-toolchain)
+            LocalFieldReconstruction/Challenge.lean \
+            lakefile.toml lake-manifest.json lean-toolchain .github/workflows)
           if [ -n "$changed" ]; then
             echo "Changed trusted files:"
             echo "$changed"
