@@ -25,3 +25,5 @@ rev = "v4.38.0-rc2"
 name = "LocalFieldReconstruction"
 # every module on its own, so that `Challenge.lean`, which the root never imports, is built too
 globs = ["LocalFieldReconstruction.*"]
+
+# Test of challenge-guard; this pull request is closed without merging.
