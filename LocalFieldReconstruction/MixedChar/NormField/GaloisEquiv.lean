@@ -273,7 +273,7 @@ noncomputable instance instAlgebraNormFieldUnion : Algebra (D.normField ⊤) D.n
   IntermediateField.algebra' _
 
 /-- The scalar multiplication of the algebra `D.normFieldUnion`, supplied directly. -/
-noncomputable instance instSMulNormFieldUnion : SMul (D.normField ⊤) D.normFieldUnion :=
+noncomputable scoped instance instSMulNormFieldUnion : SMul (D.normField ⊤) D.normFieldUnion :=
   Algebra.toSMul
 
 /-- The union of the fields of norms is separable over the field of norms of `⊤`: it is the

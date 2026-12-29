@@ -14,30 +14,31 @@ public import LocalFieldReconstruction.MixedChar.NormField.Ramification
 # The upper ramification filtration of the field of norms
 
 Let `D : LocalFieldReconstruction.MixedChar.NormFieldData K p` be an upper tower of `K`, with group
-`⨅ n, D.H n` and field of norms `D.normField ⊤`, and let `φ` be the Herbrand function
-`D.isUpperTower.towerHerbrand` of the tower. This file computes the upper ramification filtration
-of the absolute Galois group of the field of norms, and of its maximal pro-`p` quotient, in terms
-of those of `K` ([Wintenberger 1983, Cor. 3.3.6][Wintenberger1983]), and transports a filtered
-isomorphism of maximal pro-`p` quotients of two local fields to their fields of norms.
+`⨅ n, D.H n`, field of norms `D.normField ⊤` and Herbrand function `D.isUpperTower.towerHerbrand`.
+This file computes the upper ramification filtration of the absolute Galois group of the field of
+norms, and of its maximal pro-`p` quotient, in terms of those of `K`
+([Wintenberger 1983, Cor. 3.3.6][Wintenberger1983]), and transports a filtered isomorphism of
+maximal pro-`p` quotients of two local fields to their fields of norms.
 
 The isomorphism `D.galoisNormEquiv` of `⨅ n, D.H n` with the absolute Galois group of the field of
 norms maps `σ` into the upper ramification group at `u` exactly when `σ` lies in the upper
-ramification group of `K` at `φ(u)`. The upper group of the field of norms is cut out by the finite
-Galois extensions inside its algebraic closure, each of which lies in the image of the field of
-norms `D.normExt U` of some open normal subgroup `U` (by a primitive element), and upper groups
-pass to Galois subextensions. On the image of `D.normExt U` the restriction of `D.galoisNormEquiv σ`
-is the action of `σ` on `D.normExt U`, transported, where the comparison at finite level
-`NormFieldData.exists_forall_galoisHom_mem_upperRamificationGroup_iff` applies: `σ` lies in the
-upper group of `K` at `φ(u)` up to `U ⊓ D.H m`. The upper group of `K` is closed, so the
-intersection over `U` of these conditions is membership in it.
+ramification group of `K` at `D.isUpperTower.towerHerbrand u`. The upper group of the field of norms
+is cut out by the finite Galois extensions inside its algebraic closure, each of which lies in the
+image of the field of norms `D.normExt U` of some open normal subgroup `U` (by a primitive element),
+and upper groups pass to Galois subextensions. On the image of `D.normExt U` the restriction of
+`D.galoisNormEquiv σ` is the action of `σ` on `D.normExt U`, transported, where the comparison at
+finite level `NormFieldData.exists_forall_galoisHom_mem_upperRamificationGroup_iff` applies: `σ`
+lies in the upper group of `K` at `D.isUpperTower.towerHerbrand u` up to `U ⊓ D.H m`. The upper
+group of `K` is closed, so the intersection over `U` of these conditions is membership in it.
 
 The kernel of the maximal pro-`p` quotient of `K` lies in `⨅ n, D.H n`, whose quotients are
 `p`-groups, and `D.galoisNormEquiv` maps it onto that of the field of norms. So the maximal pro-`p`
 quotient of the field of norms is the image of `⨅ n, D.H n` in that of `K`, and its filtration is
-read there at `φ(u)`. For a filtered isomorphism `g` of maximal pro-`p` quotients of `K₀` and
-`K₁`, and the transport along `g` of an upper tower of `K₀`, `g` maps the image of the first tower
-onto that of the second, the two towers have the same Herbrand function, and the restriction of `g`
-is a filtered isomorphism of the maximal pro-`p` quotients of the fields of norms.
+read there at `D.isUpperTower.towerHerbrand u`. For a filtered isomorphism `g` of maximal pro-`p`
+quotients of `K₀` and `K₁`, and the transport along `g` of an upper tower of `K₀`, `g` maps the
+image of the first tower onto that of the second, the two towers have the same Herbrand function,
+and the restriction of `g` is a filtered isomorphism of the maximal pro-`p` quotients of the fields
+of norms.
 
 ## Main definitions
 
@@ -241,12 +242,12 @@ noncomputable def normExtAlgebraicClosureEquiv :
 
 /-- The module structure of `D.normExtAlgebraicClosure U` over the field of norms of `⊤`, supplied
 directly: instance search for it through the subfield times out. -/
-noncomputable instance instModuleNormExtAlgebraicClosure :
+noncomputable scoped instance instModuleNormExtAlgebraicClosure :
     Module (D.normField ⊤) (D.normExtAlgebraicClosure U) :=
   Algebra.toModule
 
 /-- The scalar multiplication of `D.normExtAlgebraicClosure U`, supplied directly. -/
-noncomputable instance instSMulNormExtAlgebraicClosure :
+noncomputable scoped instance instSMulNormExtAlgebraicClosure :
     SMul (D.normField ⊤) (D.normExtAlgebraicClosure U) :=
   Algebra.toSMul
 
@@ -323,9 +324,10 @@ theorem exists_le_normExtAlgebraicClosure
 
 /-- **The upper ramification filtration of the field of norms.** Under the isomorphism
 `D.galoisNormEquiv` of the group `⨅ n, D.H n` of the tower with the absolute Galois group of the
-field of norms of `⊤`, the upper ramification group at `u` of the field of norms is the part of
-the group of the tower lying in the upper ramification group of `K` at `φ(u)`, where `φ` is the
-Herbrand function of the tower ([Wintenberger 1983, Cor. 3.3.6][Wintenberger1983]). -/
+field of norms of `⊤`, the upper ramification group at `u` of the field of norms is the part of the
+group of the tower lying in the upper ramification group of `K` at `D.isUpperTower.towerHerbrand u`,
+the value at `u` of the Herbrand function of the tower
+([Wintenberger 1983, Cor. 3.3.6][Wintenberger1983]). -/
 theorem galoisNormEquiv_mem_localAbsoluteUpperRamificationGroup_iff [PerfectField K]
     [IsNonarchimedeanLocalField (D.normField ⊤)] (σ : ↥(⨅ n, D.H n))
     (u : RamificationIndexDomain) :
@@ -471,10 +473,10 @@ theorem coe_proPNormEquiv_mk (σ : ↥(⨅ n, D.H n)) :
   change (D.proPNormHom (D.galoisNormEquiv σ) : ProPQuotient K p) = _
   rw [coe_proPNormHom_apply, ContinuousMulEquiv.symm_apply_apply]
 
-/-- **The pro-`p` filtration of the field of norms.** An element `x` of the maximal pro-`p`
-quotient of the field of norms of `⊤` lies in its filtration at `u` exactly when its image under
-`D.proPNormEquiv` lies in the filtration of the maximal pro-`p` quotient of `K` at `φ(u)`, where
-`φ` is the Herbrand function of the tower
+/-- **The pro-`p` filtration of the field of norms.** An element `x` of the maximal pro-`p` quotient
+of the field of norms of `⊤` lies in its filtration at `u` exactly when its image under
+`D.proPNormEquiv` lies in the filtration of the maximal pro-`p` quotient of `K` at
+`D.isUpperTower.towerHerbrand u`, the value at `u` of the Herbrand function of the tower
 (`NormFieldData.galoisNormEquiv_mem_localAbsoluteUpperRamificationGroup_iff`). -/
 theorem mem_proPFiltration_iff [PerfectField K] [IsNonarchimedeanLocalField (D.normField ⊤)]
     (x : ProPQuotient (D.normField ⊤) p) (u : RamificationIndexDomain) :
@@ -502,10 +504,10 @@ theorem mem_proPFiltration_iff [PerfectField K] [IsNonarchimedeanLocalField (D.n
       D.galoisNormEquiv_mem_proPKernel_iff]
     simpa using he
 
-/-- The image under `D.proPNormEquiv` of the filtration of the maximal pro-`p` quotient of the
-field of norms of `⊤` at `u` is, inside the maximal pro-`p` quotient of `K`, the part of the image
-of the group `⨅ n, D.H n` of the tower lying in the filtration at `φ(u)`, where `φ` is the Herbrand
-function of the tower. -/
+/-- The image under `D.proPNormEquiv` of the filtration of the maximal pro-`p` quotient of the field
+of norms of `⊤` at `u` is, inside the maximal pro-`p` quotient of `K`, the part of the image of the
+group `⨅ n, D.H n` of the tower lying in the filtration at `D.isUpperTower.towerHerbrand u`, the
+value at `u` of the Herbrand function of the tower. -/
 theorem map_proPFiltration_proPNormEquiv [PerfectField K]
     [IsNonarchimedeanLocalField (D.normField ⊤)] (u : RamificationIndexDomain) :
     ((proPFiltration (D.normField ⊤) p u).map
@@ -611,12 +613,13 @@ theorem proPNormQuotientEquiv_mk
   rw [coe_proPNormEquiv_proPNormQuotientEquiv, NormFieldData.coe_proPNormEquiv_mk,
     NormFieldData.coe_proPNormEquiv_mk, h]
 
-/-- **The induced isomorphism respects the filtrations.** If `g` maps `proPFiltration K₀ p v`
-onto `proPFiltration K₁ p v` for every `0 < (v : ℝ)`, and the towers have the same degree, then
-`proPNormQuotientEquiv D₀ D₁ g hA` maps the filtration of the maximal pro-`p` quotient of the
-field of norms of `D₀` onto that of `D₁` at every `0 < (v : ℝ)`: by
-`NormFieldData.mem_proPFiltration_iff`, both are read at `φ(v)` in the maximal pro-`p` quotients
-of `K₀` and `K₁`, where `φ` is the common Herbrand function of the towers, and `0 < (φ v : ℝ)`. -/
+/-- **The induced isomorphism respects the filtrations.** If `g` maps `proPFiltration K₀ p v` onto
+`proPFiltration K₁ p v` for every `0 < (v : ℝ)`, and the towers have the same degree, then
+`proPNormQuotientEquiv D₀ D₁ g hA` maps the filtration of the maximal pro-`p` quotient of the field
+of norms of `D₀` onto that of `D₁` at every `0 < (v : ℝ)`: by
+`NormFieldData.mem_proPFiltration_iff`, both are read at `D₀.isUpperTower.towerHerbrand v` in the
+maximal pro-`p` quotients of `K₀` and `K₁`, the Herbrand function being common to the two towers,
+and this index is positive. -/
 theorem map_proPFiltration_proPNormQuotientEquiv [PerfectField K₀] [PerfectField K₁]
     [IsNonarchimedeanLocalField (D₀.normField ⊤)] [IsNonarchimedeanLocalField (D₁.normField ⊤)]
     (hg : ∀ v : RamificationIndexDomain, 0 < (v : ℝ) →
@@ -635,7 +638,7 @@ theorem map_proPFiltration_proPNormQuotientEquiv [PerfectField K₀] [PerfectFie
     IsUpperTower.towerHerbrand_eq_towerHerbrand_of_eq hd _ _
   have hΦv : 0 < (D₀.isUpperTower.towerHerbrand v : ℝ) :=
     D₀.isUpperTower.coe_towerHerbrand_pos_iff.2 hv
-  -- step 1: `g` preserves membership in the filtration at `φ(v)`
+  -- step 1: `g` preserves membership in the filtration at `D₀.isUpperTower.towerHerbrand v`
   have hgmem (z : ProPQuotient K₀ p) :
       g z ∈ proPFiltration K₁ p (D₀.isUpperTower.towerHerbrand v) ↔
         z ∈ proPFiltration K₀ p (D₀.isUpperTower.towerHerbrand v) := by

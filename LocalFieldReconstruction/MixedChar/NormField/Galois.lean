@@ -55,7 +55,7 @@ Galois and the action is onto.
   residue degrees of the finite levels with those of the fields of norms, and comes out as an
   equality, not only a bound.
 * Instance search for `Module (D.normField ⊤) (D.normExt U)` through the intermediate field times
-  out; the instances `LocalFieldReconstruction.MixedChar.NormFieldData.instModuleNormExt` and
+  out; the scoped instances `LocalFieldReconstruction.MixedChar.NormFieldData.instModuleNormExt` and
   `LocalFieldReconstruction.MixedChar.NormFieldData.instSMulNormExt` supply it directly.
 * The structures of nonarchimedean local field on the finite levels `D.field U m` are installed
   inside proofs, from `TauCeti.finiteIntermediateFieldValuativeRel` and its companions, by a
@@ -436,11 +436,11 @@ noncomputable def normExt : IntermediateField (D.normField ⊤) (tiltField p ℂ
 
 /-- The module structure of the algebra `D.normExt U`, supplied directly: instance search for it
 through the intermediate field times out. -/
-noncomputable instance instModuleNormExt : Module (D.normField ⊤) (D.normExt U) :=
+noncomputable scoped instance instModuleNormExt : Module (D.normField ⊤) (D.normExt U) :=
   Algebra.toModule
 
 /-- The scalar multiplication of the algebra `D.normExt U`, supplied directly. -/
-noncomputable instance instSMulNormExt : SMul (D.normField ⊤) (D.normExt U) :=
+noncomputable scoped instance instSMulNormExt : SMul (D.normField ⊤) (D.normExt U) :=
   Algebra.toSMul
 
 theorem mem_normExt {z : tiltField p ℂ_[p]} : z ∈ D.normExt U ↔ z ∈ D.normField U :=

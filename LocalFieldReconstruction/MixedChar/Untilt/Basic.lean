@@ -90,7 +90,7 @@ theorem exists_ringEquiv_padicComplexInt
     ∃ h : 𝓞_ℂ_[p] ≃+* 𝓞_ℂ_[p], ∀ σ a, h (σ • a) = α σ • h a := by
   obtain ⟨ε, hε⟩ := exists_isPrimitiveRootSystem (A := 𝓞_ℂ_[p]) (p := p)
   obtain ⟨M, N, hMN⟩ := exists_isPrimitiveRootSystem_frobenius α hχ J hJ hε
-  -- `g = φ⁻ᴺ ∘ φᴹ ∘ J` and its inverse `g'`
+  -- `g`, which is `J` followed by `φ^[M]` and then by `(φ).symm^[N]`, and its inverse `g'`
   let g : PreTilt 𝓞_ℂ_[p] p →+* PreTilt 𝓞_ℂ_[p] p :=
     ((φ).symm.toRingHom ^ N).comp (((φ).toRingHom ^ M).comp J.toRingHom)
   let g' : PreTilt 𝓞_ℂ_[p] p →+* PreTilt 𝓞_ℂ_[p] p :=

@@ -5,7 +5,8 @@ public import TauCeti.NumberTheory.Padics.Complex.Basic
 public import TauCeti.NumberTheory.Padics.Complex.MaximalIdeal
 public import TauCeti.RingTheory.Perfectoid.Untilt
 public import TauCeti.RingTheory.Perfection
-public import LocalFieldReconstruction.LocalField.PadicStructure.Norm
+public import LocalFieldReconstruction.MixedChar.Tower.PadicComplex
+public import LocalFieldReconstruction.MixedChar.Untilt.Coefficient
 
 /-!
 # The projections of the tilt of `𝓞_ℂ_[p]` attached to an upper tower
@@ -92,20 +93,6 @@ structure NormFieldData (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace
   /-- A uniformizer of `K`. -/
   π : 𝒪[K]
   irreducible : Irreducible π
-
-/-- In `𝓞_ℂ_[p]`, `a` divides `b` as soon as `‖b‖ ≤ ‖a‖`. -/
-private theorem dvd_of_norm_le_norm {p : ℕ} [Fact p.Prime] {a b : 𝓞_ℂ_[p]}
-    (h : ‖(b : ℂ_[p])‖ ≤ ‖(a : ℂ_[p])‖) : a ∣ b := by
-  rcases eq_or_ne (a : ℂ_[p]) 0 with ha | ha
-  · rw [ha, norm_zero] at h
-    have hb : b = 0 := Subtype.ext (norm_le_zero_iff.mp h)
-    rw [hb]
-    exact dvd_zero a
-  have hc : ‖(b : ℂ_[p]) / a‖ ≤ 1 := by
-    rw [norm_div]
-    exact div_le_one_of_le₀ h (norm_nonneg _)
-  exact ⟨⟨(b : ℂ_[p]) / a, PadicComplexInt.mem_iff_norm_le_one.mpr hc⟩,
-    Subtype.ext (by simp [mul_div_cancel₀ _ ha])⟩
 
 /-- The `(m + k)`-th coordinate of an element of the tilt, raised to the `p ^ k`-th power, is its
 `m`-th coordinate. -/
@@ -242,7 +229,7 @@ theorem exists_mk_pow_eq : ∃ k, ∀ u v : 𝓞_ℂ_[p], u - v ∈ D.ideal → 
     (inferInstance : CharP (ModP 𝓞_ℂ_[p] p) p)
   rw [← sub_eq_zero, map_pow, map_pow, ← sub_pow_char_pow, ← map_sub, ← map_pow,
     Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton]
-  refine dvd_of_norm_le_norm ?_
+  refine dvd_of_norm_le ?_
   rw [SubmonoidClass.coe_pow, norm_pow]
   push_cast
   rw [PadicComplex.norm_p]

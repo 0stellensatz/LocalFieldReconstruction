@@ -137,6 +137,7 @@ public import LocalFieldReconstruction.MixedChar.Tilt.Extend
 public import LocalFieldReconstruction.MixedChar.Tower.Compositum
 public import LocalFieldReconstruction.MixedChar.Tower.Herbrand
 public import LocalFieldReconstruction.MixedChar.Tower.Layer
+public import LocalFieldReconstruction.MixedChar.Tower.PadicComplex
 public import LocalFieldReconstruction.MixedChar.Tower.ProPKernel
 public import LocalFieldReconstruction.MixedChar.Tower.Transport
 public import LocalFieldReconstruction.MixedChar.Tower.Upper

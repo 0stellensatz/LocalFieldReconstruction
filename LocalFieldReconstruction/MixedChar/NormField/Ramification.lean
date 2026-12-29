@@ -621,12 +621,12 @@ theorem galoisHom_mem_upperRamificationGroup_iff_of_le [PerfectField K]
     hH.herbrand_eq_towerHerbrand hL hum]
   exact Subgroup.mem_comap.symm.trans (SetLike.ext_iff.1 hc _)
 
-/-- **Ramification of the fields of norms at finite level.** For `U` open and normal, at every
-large enough level `m`, an element `σ` of the group `⨅ n, D.H n` of the tower acts on the field of
-norms of `U` through the upper ramification group at `u` (over the field of norms of `⊤`) if and
-only if `σ` lies in the upper ramification group of `K` at `φ(u)`, up to `U ⊓ D.H m`, where `φ` is
-the Herbrand function of the tower
-(a finite-level form of [Wintenberger 1983, Cor. 3.3.6][Wintenberger1983]). -/
+/-- **Ramification of the fields of norms at finite level.** For `U` open and normal, at every large
+enough level `m`, an element `σ` of the group `⨅ n, D.H n` of the tower acts on the field of norms
+of `U` through the upper ramification group at `u` (over the field of norms of `⊤`) if and only if
+`σ` lies in the upper ramification group of `K` at `D.isUpperTower.towerHerbrand u`, the value at
+`u` of the Herbrand function of the tower, up to `U ⊓ D.H m` (a finite-level form of
+[Wintenberger 1983, Cor. 3.3.6][Wintenberger1983]). -/
 theorem exists_forall_galoisHom_mem_upperRamificationGroup_iff [PerfectField K]
     (hU : IsOpen (U : Set (Field.absoluteGaloisGroup K))) [U.Normal]
     [IsNonarchimedeanLocalField (D.normField ⊤)] [IsNonarchimedeanLocalField (D.normExt U)]
