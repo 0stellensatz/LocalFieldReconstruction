@@ -62,8 +62,12 @@ closed subspace of the space of maps from `D.algClosure` to the tilt field.
   (`LocalFieldReconstruction.MixedChar.norm_le_one_iff_exists_monic`), and specialised: instance
   search on the subfield `D.normField ⊤` of the tilt field is slow, and the algebra structure of
   `D.algClosure` over it is supplied directly.
-* `D.algClosureEquiv` is `IsAlgClosure.equivOfEquiv` applied to `IsSepClosure.equiv`, made linear
-  over `D.normField ⊤`; it is noncanonical, and only statements through it are meaningful.
+* `D.algClosureEquiv` is chosen, by `Classical.choose`, from
+  `LocalFieldReconstruction.MixedChar.exists_algEquiv_algebraicClosure`, whose witness is
+  `IsAlgClosure.equivOfEquiv` applied to `IsSepClosure.equiv`; it is noncanonical, and all that is
+  known of it is that it extends `IsSepClosure.equiv`
+  (`LocalFieldReconstruction.MixedChar.algClosureEquivOfSepClosure_coe`,
+  `LocalFieldReconstruction.MixedChar.NormFieldData.algClosureEquiv_coe`).
 * Two ring homomorphisms out of `AlgebraicClosure F` agreeing on `SeparableClosure F` are equal
   (`IsPurelyInseparable.injective_comp_algebraMap`), which is how the action `D.algClosureAct` is
   compared with the action through `D.galoisNormEquiv`.

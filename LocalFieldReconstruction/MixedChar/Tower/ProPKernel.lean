@@ -112,7 +112,7 @@ section Tower
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
   [ZeroDimensionalSpace G] {p : ℕ} [Fact p.Prime] {H : ℕ → Subgroup G}
 
-/-- The step of `LocalFieldReconstruction.groupProPKernel_eq_map_iInf` that needs the tower: an
+/-- The step of `LocalFieldReconstruction.groupProPKernel_eq_map` that needs the tower: an
 element `x` of the kernel of the maximal pro-`p` quotient of `G` lies in every open normal subgroup
 `N'` of `A = ⨅ n, H n` with quotient a `p`-group. -/
 theorem mem_of_mem_groupProPKernel (hH : Antitone H) (hopen : ∀ n, IsOpen (H n : Set G))

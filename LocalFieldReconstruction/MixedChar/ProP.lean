@@ -49,10 +49,10 @@ The proof assembles the steps of `LocalFieldReconstruction/MixedChar/`:
 
 ## References
 
-* [V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck conjecture*,
-  J. Théor. Nombres Bordeaux 22 (2010), no. 1, 1–50][Abrashkin2010]
-* [J.-P. Wintenberger, *Le corps des normes de certaines extensions infinies de corps locaux;
-  applications*, Ann. Sci. École Norm. Sup. (4) 16 (1983), no. 1, 59–89][Wintenberger1983]
+* [Abrashkin2010] V. A. Abrashkin, *Modified proof of a local analogue of the Grothendieck
+  conjecture*, J. Théor. Nombres Bordeaux **22** (2010), no. 1, 1–50.
+* [Wintenberger1983] J.-P. Wintenberger, *Le corps des normes de certaines extensions infinies de
+  corps locaux; applications*, Ann. Sci. École Norm. Sup. (4) **16** (1983), no. 1, 59–89.
 -/
 
 @[expose] public section

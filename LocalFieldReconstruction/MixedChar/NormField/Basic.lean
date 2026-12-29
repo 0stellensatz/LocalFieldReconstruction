@@ -159,7 +159,7 @@ theorem inv_natCast_le_r : (p : ℝ)⁻¹ ≤ D.r := by
   have h := (Valuation.integer.integers (valuation K)).dvd_iff_le.1 hp
   have h' := (norm_padicComplexEmbedding_algebraMap_le_iff (p := p) _ _).2 h
   rw [map_natCast, map_natCast, map_natCast, PadicComplex.norm_p] at h'
-  exact h' 
+  exact h'
 
 theorem ρ_nonneg : 0 ≤ D.ρ := Real.rpow_nonneg D.r_pos.le _
 
