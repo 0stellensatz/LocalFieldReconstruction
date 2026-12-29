@@ -20,14 +20,13 @@ and `M'` are finite Galois extensions of `K` in `AlgebraicClosure K` with fixing
 of local field compatible with that of `K`, and with an algebra structure of `M'` over `M`
 compatible with their inclusions in `AlgebraicClosure K`.
 
-The upper ramification groups of `M` over `K` past `n` are trivial, and the image in
-`M' ≃ₐ[K] M'` of the upper ramification group of `K` at `n + 1` is the whole group of `M'` over
-`M`. By Herbrand's subgroup law
-(`TauCeti.LocalFieldsRamification.comap_restrictScalarsHom_upperRamificationGroup`), the upper
-ramification group of `M'` over `M` at `ψ(n + 1)` is then everything, where `ψ` is the inverse
-Herbrand function of `M` over `K`; and `ψ(n + 1) = ψ(n) + e`, with `e` the ramification index of
-`M` over `K`, since past `n` the upper filtration of `M` over `K` is trivial. Three estimates
-follow, which are what the norm ring of the tower uses:
+The upper ramification groups of `M` over `K` past `n` are trivial, and the image in `M' ≃ₐ[K] M'`
+of the upper ramification group of `K` at `n + 1` is the whole group of `M'` over `M`. By Herbrand's
+subgroup law (`TauCeti.LocalFieldsRamification.comap_restrictScalarsHom_upperRamificationGroup`),
+the upper ramification group of `M'` over `M` at `psiNat K M (n + 1)` is then everything, where
+`psiNat K M` is the inverse Herbrand function of `M` over `K` at natural numbers; and
+`psiNat K M (n + 1) = psiNat K M n + ramificationIndex K M`, since past `n` the upper filtration of
+`M` over `K` is trivial. Three estimates follow, which are what the norm ring of the tower uses:
 
 * (E1) every automorphism of `M'` over `M` moves an integer `y` of `M'` by an element whose
   `d`-th power has valuation smaller than that of a uniformizer `π` of `K`: it lies in the lower
@@ -135,7 +134,8 @@ theorem psiNat_succ_eq_add_ramificationIndex (hH : IsUpperTower K d H)
     (hn : b ≤ n) (hM : M.fixingSubgroup = U ⊓ H n) :
     psiNat K M (n + 1) = psiNat K M n + ramificationIndex K M := by
   set m := psiNat K M n
-  -- `φ(m) = n`, so the lower ramification groups past `m` are upper ones past `n`, trivial
+  -- the Herbrand function of `M` over `K` sends `m` to `n`, so the lower ramification groups past
+  -- `m` are upper ones past `n`, trivial
   have h₁ : inverseHerbrand K M ⟨n, Nat.cast_mem_ramificationIndexDomain n⟩ =
       ⟨m, Nat.cast_mem_ramificationIndexDomain m⟩ :=
     Subtype.ext (coe_psiNat K M n).symm
@@ -212,8 +212,8 @@ theorem restrictScalars_mem_upperRamificationGroup (hH : IsUpperTower K d H)
   change φ g = _
   rw [← hgh, map_mul, hh1, mul_one]
 
-/-- The upper ramification group of `M'` over `M` at `ψ(n + 1)` is everything, `ψ` being the
-inverse Herbrand function of `M` over `K`, by Herbrand's subgroup law
+/-- The upper ramification group of `M'` over `M` at the value at `n + 1` of the inverse Herbrand
+function `inverseHerbrand K M` of `M` over `K` is everything, by Herbrand's subgroup law
 (`TauCeti.LocalFieldsRamification.comap_restrictScalarsHom_upperRamificationGroup`). -/
 theorem upperRamificationGroup_inverseHerbrand_eq_top [ValuativeExtension M M']
     [Module.Finite M M'] [IsGalois M M'] (hH : IsUpperTower K d H)
@@ -228,7 +228,7 @@ theorem upperRamificationGroup_inverseHerbrand_eq_top [ValuativeExtension M M']
   exact hH.restrictScalars_mem_upperRamificationGroup hb hn hM hM' τ
 
 /-- The lower ramification group of `M'` over `M` of index `ramificationIndex K M` is everything:
-the upper one at `ψ(n + 1) = psiNat K M n + ramificationIndex K M` is. -/
+the upper one at `psiNat K M (n + 1)`, which is `psiNat K M n + ramificationIndex K M`, is. -/
 theorem lowerRamificationGroup_ramificationIndex_eq_top [ValuativeExtension M M']
     [Module.Finite M M'] (hH : IsUpperTower K d H)
     (hb : ∀ v : RamificationIndexDomain, (b : ℝ) < v →
