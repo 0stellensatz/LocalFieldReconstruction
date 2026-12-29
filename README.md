@@ -88,7 +88,7 @@ CI runs it daily on `main` (`.github/workflows/comparator.yml`), skipping a day 
 not changed since its last check, and by hand from the Actions tab, on any branch. Pull requests
 are built (`.github/workflows/build.yml`), and a pull request that changes `Challenge.lean`, the
 Lake files, the workflows, or `comparator.json` beyond adding targets fails `challenge-guard` until
-it carries the label `challenge-change`.
+it carries the label `challenge-change`; a later push that changes them again removes the label.
 
 ## License
 
