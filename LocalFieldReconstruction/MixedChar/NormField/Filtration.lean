@@ -246,6 +246,11 @@ noncomputable scoped instance instModuleNormExtAlgebraicClosure :
     Module (D.normField ⊤) (D.normExtAlgebraicClosure U) :=
   Algebra.toModule
 
+/-- The scalar multiplication of `D.normExtAlgebraicClosure U`, supplied directly. -/
+noncomputable scoped instance instSMulNormExtAlgebraicClosure :
+    SMul (D.normField ⊤) (D.normExtAlgebraicClosure U) :=
+  Algebra.toSMul
+
 /-- The scalar tower of `D.normExtAlgebraicClosure U` in `AlgebraicClosure (D.normField ⊤)`,
 supplied directly. -/
 instance isScalarTower_normExtAlgebraicClosure :

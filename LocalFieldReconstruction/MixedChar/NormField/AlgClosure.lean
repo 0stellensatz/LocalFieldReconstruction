@@ -367,6 +367,10 @@ instance search for it through the subfield times out. -/
 noncomputable instance instAlgebraAlgClosure : Algebra (D.normField ⊤) D.algClosure :=
   IntermediateField.algebra' _
 
+/-- The scalar multiplication of the algebra `D.algClosure`, supplied directly. -/
+noncomputable scoped instance instSMulAlgClosure : SMul (D.normField ⊤) D.algClosure :=
+  Algebra.toSMul
+
 /-- The module structure of `D.algClosure` over the field of norms of `⊤`, supplied directly. -/
 noncomputable scoped instance instModuleAlgClosure : Module (D.normField ⊤) D.algClosure :=
   Algebra.toModule
