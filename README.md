@@ -4,7 +4,10 @@ Lean 4 statements, over [Mathlib](https://github.com/leanprover-community/mathli
 [Tau Ceti](https://github.com/TauCetiProject/TauCeti), on the anabelian reconstruction of
 nonarchimedean local fields.
 
-**Status: draft.** The targets are stated; two are proved.
+**Status: draft.** The targets are stated; six have proofs, not yet checked by Comparator (see
+*Checking with Comparator*), which is to run in CI: Abrashkin's theorem, for absolute Galois groups
+and for maximal pro-`p` quotients, in both characteristics, and, for maximal pro-`p` quotients, the
+theorem in either characteristic and the isomorphism of the fields it gives.
 
 ## Layout
 
@@ -14,7 +17,8 @@ nonarchimedean local fields.
 - `LocalFieldReconstruction/Basic.lean`: the definitions the targets are stated over.
 - Subjects shared by the targets, under `LocalFieldReconstruction/`:
   - `LocalField/`: local fields of characteristic `p` as Laurent series fields, `p`-bases, the
-    field of constants, and field isomorphisms of local fields;
+    field of constants, field isomorphisms of local fields, and local fields of characteristic `0`
+    as finite extensions of `ℚ_[p]` inside its algebraic closure;
   - `AbsoluteGaloisGroup/`: subextensions of an algebraic closure and their absolute Galois groups,
     the maximal `p`-extension, Artin–Schreier extensions, and the restriction of an isomorphism of
     absolute Galois groups to a subextension;
@@ -39,6 +43,19 @@ nonarchimedean local fields.
   - `RamificationIdeal/`: the explicit description of the ramification ideals, Theorem B (§4);
   - `MagnusAutomorphism/`: automorphisms of Abrashkin's algebra preserving the explicit ideals (§5);
   - `ProP/`: the theorem for maximal pro-`p` quotients (§6).
+- `LocalFieldReconstruction/MixedChar/`: the proof of Abrashkin's theorem in characteristic `0`
+  (§7), through the field of norms of Wintenberger, *Le corps des normes de certaines extensions
+  infinies de corps locaux; applications* (1983):
+  - `Characteristic.lean`: the characteristic and residue characteristic of the second field;
+  - `ClassFieldTower.lean`, `ClassFieldTower/` and `Tower/`: an upper tower of `p`-extensions from
+    local class field theory, its transport along the isomorphism, and its Herbrand function;
+  - `NormField/`: the fields of norms of the tower inside the tilt of `ℂ_[p]`, their Galois groups
+    and upper filtrations, and the lift of an isomorphism of norm fields to the base fields;
+  - `RigidityCharP.lean` and `Rigidity.lean`: rigidity of the maximal `p`-extension;
+  - `CyclotomicCharacter.lean`, `Tilt/`, `Untilt/` and `Descent.lean`: from an equivariant
+    automorphism of the tilt back to the fields, through the cyclotomic character;
+  - `ProP.lean` and `ProP/`: the theorem for maximal pro-`p` quotients;
+  - `Reduction.lean` and `Reduction/`: the theorem for absolute Galois groups from it.
 - `docs/`: the conventions the repository is written to: `convention-formalization-project.md`
   for the layout, the Challenge and Main pair, imports, naming, and building;
   `convention-documentation.md` for docstrings and citations; `convention-comments.md` for the

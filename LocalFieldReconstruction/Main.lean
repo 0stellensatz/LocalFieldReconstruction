@@ -4,6 +4,7 @@ public import Mathlib
 public import TauCeti.NumberTheory.LocalField.Herbrand.AbsoluteFiltration
 public import LocalFieldReconstruction.Basic
 public import LocalFieldReconstruction.EqualChar.ProP.Theorem
+public import LocalFieldReconstruction.MixedChar.ProP
 
 /-!
 # Anabelian reconstruction of nonarchimedean local fields
@@ -123,7 +124,8 @@ for the maximal pro-`p` quotients, which is proved through the field of norms
 [Abrashkin 2010, p.2][Abrashkin2010]. -/
 theorem exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero' :
     type_of% @exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero :=
-  sorry
+  fun K₀ K₁ _ _ _ _ _ _ _ _ ↦
+    MixedChar.exists_ringEquiv_eq_conjugate_of_proPTheorem₀ MixedChar.proPTheorem₀ K₀ K₁
 
 end LocalFieldReconstruction.Galois
 
@@ -367,7 +369,7 @@ theorem exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero (p : ℕ) (hK : ringCh
     ∃ f : K₀ ≃+* K₁, ∃ θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁,
       ∃ hθ : ∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a),
         ∀ σ, g (QuotientGroup.mk σ) = QuotientGroup.mk (conjugate hθ σ) :=
-  sorry
+  MixedChar.proPTheorem₀ K₀ K₁ p hK h₀ g hg
 
 /-- Every isomorphism `g : ProPQuotient K₀ p ≃ₜ* ProPQuotient K₁ p` respecting the upper
 ramification filtrations, between local fields `K₀`, `K₁` with `K₀` of residue characteristic `p`
