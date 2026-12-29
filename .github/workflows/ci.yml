@@ -1,0 +1,59 @@
+# Builds every module, then checks with Comparator that `Main.lean` proves what `Challenge.lean`
+# states, for the targets in `comparator.json`, with no axiom beyond the three it permits.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v7
+
+      # Mathlib's and Tau Ceti's build outputs, with this project's, need more than the runner's
+      # free space; the preinstalled SDKs below are not used here.
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      # Comparator sandboxes the build with bubblewrap, which needs unprivileged user namespaces;
+      # Ubuntu 24.04 restricts them through AppArmor by default.
+      - name: Install bubblewrap
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Get the Mathlib and Tau Ceti caches
+        run: |
+          lake exe cache get
+          lake cache get --package=TauCeti
+
+      - name: Build
+        run: lake build
+
+      # The build outputs of this package are removed, so that Comparator builds `Challenge.lean`
+      # and `Main.lean` itself, in its sandbox; only the dependencies' outputs are reused.
+      - name: Comparator
+        run: |
+          rm -rf .lake/build
+          lake comparator
