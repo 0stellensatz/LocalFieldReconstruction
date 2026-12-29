@@ -1,6 +1,11 @@
 # Two checks, run side by side: `build` builds every module, the Challenge included; `comparator`
 # checks that `Main.lean` proves what `Challenge.lean` states, for the targets in
 # `comparator.json`, with no axiom beyond the three it permits.
+#
+# Comparator takes over an hour, so a pull request runs it only when it touches a Lean or Lake
+# file: the proofs, and the definitions the statements use, live in every subject module, not only
+# in `Main.lean`. The filter is the `changes` job, not `on.pull_request.paths`, so that a skipped
+# `comparator` still counts as passing where branch protection requires it.
 name: CI
 
 on:
@@ -17,6 +22,31 @@ permissions:
   contents: read
 
 jobs:
+  changes:
+    runs-on: ubuntu-24.04
+    outputs:
+      lean: ${{ steps.diff.outputs.lean }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - id: diff
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ "${{ github.event_name }}" != pull_request ]; then
+            echo "lean=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          changed=$(git diff --name-only "$BASE" HEAD)
+          echo "$changed"
+          if echo "$changed" | grep -qE '\.lean$|^lakefile\.toml$|^lake-manifest\.json$|^lean-toolchain$|^comparator\.json$|^\.github/workflows/ci\.yml$'; then
+            echo "lean=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "lean=false" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
@@ -47,6 +77,8 @@ jobs:
         run: lake build
 
   comparator:
+    needs: changes
+    if: needs.changes.outputs.lean == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     steps:
@@ -83,5 +115,20 @@ jobs:
           lake cache get --package=TauCeti
           lake build TauCeti
 
+      # The kernel replays every declaration the targets depend on, much of Mathlib among them,
+      # in one process: swap keeps it from exhausting the runner's 16 GB, and the memory it uses
+      # is logged every two minutes.
+      - name: Add swap
+        run: |
+          sudo fallocate -l 24G /swapfile
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          free -h
+
       - name: Comparator
-        run: lake comparator
+        run: |
+          (while sleep 120; do
+            free -m | awk '/^Mem:/ {m = $3} /^Swap:/ {s = $3} END {print "memory: " m " MiB, swap: " s " MiB"}'
+          done) &
+          lake comparator
