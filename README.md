@@ -84,6 +84,12 @@ with `bwrap`:
 lake comparator
 ```
 
+CI runs it daily on `main` (`.github/workflows/comparator.yml`), skipping a day when `main` has
+not changed since its last check, and by hand from the Actions tab, on any branch. Pull requests
+are built (`.github/workflows/build.yml`), and a pull request that changes `Challenge.lean`, the
+Lake files, or `comparator.json` beyond adding targets fails `challenge-guard` until it carries
+the label `challenge-change`.
+
 ## License
 
 Apache-2.0, as Mathlib uses.
