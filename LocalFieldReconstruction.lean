@@ -98,6 +98,8 @@ public import LocalFieldReconstruction.EqualChar.Reduction.MaximalPExtensionTran
 public import LocalFieldReconstruction.EqualChar.Reduction.Rigidity
 public import LocalFieldReconstruction.EqualChar.Solvable.ClassTwoQuotient
 public import LocalFieldReconstruction.EqualChar.Solvable.ClassTwoRealization
+public import LocalFieldReconstruction.EqualChar.Solvable.Compactness
+public import LocalFieldReconstruction.EqualChar.Solvable.Correspondence
 public import LocalFieldReconstruction.LaurentSeries.ArtinSchreierRigidity
 public import LocalFieldReconstruction.LaurentSeries.CartierIdentity
 public import LocalFieldReconstruction.LaurentSeries.ResidueTrace
