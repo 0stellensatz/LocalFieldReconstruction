@@ -1,6 +1,13 @@
 {
     "challenge_module": "LocalFieldReconstruction.Challenge",
     "solution_module": "LocalFieldReconstruction.Main",
-    "theorem_names": [],
+    "theorem_names": [
+        "LocalFieldReconstruction.Galois.exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero'",
+        "LocalFieldReconstruction.Galois.exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero",
+        "LocalFieldReconstruction.GaloisProP.exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero",
+        "LocalFieldReconstruction.GaloisProP.exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero",
+        "LocalFieldReconstruction.GaloisProP.exists_ringEquiv_eq_conjugate",
+        "LocalFieldReconstruction.GaloisProP.nonempty_ringEquiv"
+    ],
     "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
 }

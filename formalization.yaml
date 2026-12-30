@@ -49,17 +49,54 @@ sources:
     location: "p.10"
     relationship: "formalizes"
     note: "Further examples of the same; cited with Yamagata's."
+  - title: "Le corps des normes de certaines extensions infinies de corps locaux; applications"
+    authors: ["Jean-Pierre Wintenberger"]
+    id: "Ann. Sci. École Norm. Sup. (4) 16 (1983), no. 1, 59–89"
+    type: "article"
+    location: "§§2–3"
+    relationship: "background"
+    note: "The field of norms, through which Abrashkin's theorem in characteristic 0 is reduced to the one in positive characteristic."
 
 classification:
   arxiv: ["math.NT"]
   msc2020: ["11S20", "11S15"]
 
 status:
-  scope: "Draft: the targets are stated in Challenge.lean; none is proved yet."
-  sorry_count: 20
+  scope: "Draft: the targets are stated in Challenge.lean; six have proofs, not yet checked by Comparator, which is to run in CI: Abrashkin's theorem for the absolute Galois groups and for the maximal pro-p quotients, in positive characteristic and in characteristic 0, the latter through the field of norms, and, for the maximal pro-p quotients, the theorem in either characteristic and the isomorphism of the fields it gives."
+  sorry_count: 17
   sorry_in_definitions: 0
-  axioms: []
-  main_results: []
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "LocalFieldReconstruction.Galois.exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero'"
+      file: "LocalFieldReconstruction/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LocalFieldReconstruction.Galois.exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero"
+      file: "LocalFieldReconstruction/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LocalFieldReconstruction.GaloisProP.exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero"
+      file: "LocalFieldReconstruction/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LocalFieldReconstruction.GaloisProP.exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero"
+      file: "LocalFieldReconstruction/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LocalFieldReconstruction.GaloisProP.exists_ringEquiv_eq_conjugate"
+      file: "LocalFieldReconstruction/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LocalFieldReconstruction.GaloisProP.nonempty_ringEquiv"
+      file: "LocalFieldReconstruction/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
 
 automation:
   methods:
@@ -67,7 +104,7 @@ automation:
       models: ["claude-opus-5-5"]
       framework: "Claude Code"
       tool_setup: "lean-lsp-mcp"
-      prompting_notes: "Statements drafted by an agent from questions posed by the author."
+      prompting_notes: "Statements drafted by an agent from questions posed by the author. The proof of Abrashkin's theorem in positive characteristic written by agents from a blueprint of Abrashkin 2010, each file implemented, reviewed, and checked for faithfulness to the paper by separate agents; gaps in the paper were repaired on paper before they were formalized. The proof in characteristic 0 written the same way, from a blueprint reducing it to the one in positive characteristic through Wintenberger's field of norms, realized inside the tilt of the completed algebraic closure of Q_p."
 
 review:
   status: unchecked

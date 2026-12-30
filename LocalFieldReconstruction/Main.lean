@@ -3,11 +3,13 @@ module
 public import Mathlib
 public import TauCeti.NumberTheory.LocalField.Herbrand.AbsoluteFiltration
 public import LocalFieldReconstruction.Basic
+public import LocalFieldReconstruction.EqualChar.ProP.Theorem
+public import LocalFieldReconstruction.MixedChar.ProP
 
 /-!
 # Anabelian reconstruction of nonarchimedean local fields
 
-The targets of the repository, documented, to be proved, in five parts:
+The targets of the repository, documented, in five parts:
 
 * *Reconstruction from the absolute Galois group*: the published theorems of Mochizuki in mixed
   characteristic and of Abrashkin in equal characteristic, for `Field.absoluteGaloisGroup K`, and
@@ -65,7 +67,11 @@ upper ramification groups of positive index is a bijection
 Main statements:
 
 * `exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero`: the surjectivity, every filtered isomorphism
-  being induced by a field isomorphism.
+  being induced by a field isomorphism, by Mochizuki's proof through Hodge–Tate theory.
+* `exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero'`: the same statement, deduced from the theorem
+  for the maximal pro-`p` quotients below, which is proved through the field of norms
+  ([Abrashkin 2010, Thm. A, §7][Abrashkin2010]), by the passage to absolute Galois groups remarked
+  in [Abrashkin 2010, p.2][Abrashkin2010].
 
 The namespace `LocalFieldReconstruction.Galois` is shared with the equal-characteristic statement,
 below, and with `exists_ringEquiv_eq_conjugate`, the two cases together.
@@ -119,6 +125,18 @@ theorem exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero (h₀ : ringChar K₀ 
       ∃ hθ : ∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a),
         ∀ σ, α σ = conjugate hθ σ :=
   sorry
+
+/-- The statement of
+`LocalFieldReconstruction.Galois.exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero`, proved a second
+time: it follows from
+`LocalFieldReconstruction.GaloisProP.exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero`, the theorem
+for the maximal pro-`p` quotients, which is proved through the field of norms
+([Abrashkin 2010, Thm. A, §7][Abrashkin2010]), by the passage to absolute Galois groups remarked in
+[Abrashkin 2010, p.2][Abrashkin2010]. -/
+theorem exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero' :
+    type_of% @exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero :=
+  fun K₀ K₁ _ _ _ _ _ _ _ _ ↦
+    MixedChar.exists_ringEquiv_eq_conjugate_of_proPTheorem₀ MixedChar.proPTheorem₀ K₀ K₁
 
 end LocalFieldReconstruction.Galois
 
@@ -178,7 +196,7 @@ theorem exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero (h₀ : ringChar K₀ 
     ∃ f : K₀ ≃+* K₁, ∃ θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁,
       ∃ hθ : ∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a),
         ∀ σ, α σ = conjugate hθ σ :=
-  sorry
+  exists_ringEquiv_eq_conjugate_of_proPTheorem proPTheorem K₀ K₁ h₀ α hα
 
 /-- Every isomorphism `α : Field.absoluteGaloisGroup K₀ ≃ₜ* Field.absoluteGaloisGroup K₁` respecting
 the upper ramification groups of positive index, between local fields `K₀`, `K₁`, is conjugation by
@@ -362,7 +380,7 @@ theorem exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero (p : ℕ) (hK : ringCh
     ∃ f : K₀ ≃+* K₁, ∃ θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁,
       ∃ hθ : ∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a),
         ∀ σ, g (QuotientGroup.mk σ) = QuotientGroup.mk (conjugate hθ σ) :=
-  sorry
+  MixedChar.proPTheorem₀ K₀ K₁ p hK h₀ g hg
 
 /-- Every isomorphism `g : ProPQuotient K₀ p ≃ₜ* ProPQuotient K₁ p` respecting the upper
 ramification filtrations, between local fields `K₀`, `K₁` with `K₀` of residue characteristic `p`
@@ -378,7 +396,7 @@ theorem exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero (p : ℕ) (hK : ringCh
     ∃ f : K₀ ≃+* K₁, ∃ θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁,
       ∃ hθ : ∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a),
         ∀ σ, g (QuotientGroup.mk σ) = QuotientGroup.mk (conjugate hθ σ) :=
-  sorry
+  proPTheorem K₀ K₁ p hK h₀ g hg
 
 /-- Every isomorphism `g : ProPQuotient K₀ p ≃ₜ* ProPQuotient K₁ p` respecting the upper
 ramification filtrations, between local fields `K₀`, `K₁` with `K₀` of residue characteristic `p`,

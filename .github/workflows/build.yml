@@ -1,0 +1,46 @@
+# Builds every module, the Challenge included. Comparator runs apart from this, on the same events
+# (`comparator.yml`).
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+
+      # Mathlib's and Tau Ceti's build outputs, with this project's, need more than the runner's
+      # free space; the preinstalled SDKs below are not used here.
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      # elan and the Mathlib cache only: Tau Ceti's cache must come before the build.
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+          test: false
+          lint: false
+          use-github-cache: true
+
+      - name: Get the Tau Ceti cache
+        run: lake cache get --package=TauCeti
+
+      - name: Build
+        run: lake build

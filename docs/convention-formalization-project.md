@@ -47,6 +47,8 @@ Comparator—`lake comparator`, part of Lake since Lean v4.35, which superseded 
 
 `theorem_names` lists, fully qualified, the targets `Main.lean` proves; a target still `sorry` there is left out until it is proved, so the file is updated with the proof.
 
+A target proved by a second route keeps its first proof under the target's name. The second proof is a target of its own, named as Mathlib names a variant of a statement, with a prime (`<target>'`, then `<target>''`), its docstring saying which route it takes. It is stated in both files as `theorem <target>' : type_of% @<target>`, so its statement is the target's by construction and its Challenge line needs no further review. It is listed in `theorem_names` once proved; Comparator then checks its statement and axioms, not that the two proofs differ.
+
 ## Import discipline
 
 `Challenge.lean` and `Main.lean` declare the same names in the same namespaces, so **no environment may hold both**. Lean rejects a co-imported `def`, but merges two `theorem`s of syntactically equal type without a word, so a `sorry`ed Challenge target could silently replace its proved twin. Hence:
@@ -60,8 +62,9 @@ Comparator—`lake comparator`, part of Lake since Lean v4.35, which superseded 
 Every topic repo requires two libraries, Mathlib and Tau Ceti (https://github.com/TauCetiProject/TauCeti), **at one pin shared by all the repos**, since each `.lake` costs several GB. Tau Ceti carries what Mathlib lacks for these subjects: the upper ramification filtration on the absolute Galois group of a local field (`TauCeti.localAbsoluteUpperRamificationGroup`), local class field theory, Herbrand's functions. It is written and reviewed by AI agents to Mathlib's design, so a Tau Ceti definition a Challenge rests on is read, against the source the statement cites, before the Challenge is accepted.
 
 - **Tau Ceti is pinned to a release tag**, `vX.Y.Z` or `vX.Y.Z-rcN`, never a branch: `rev` in `lakefile.toml`, which `lake-manifest.json` resolves to a commit. **Mathlib and the toolchain are the ones that tag pins**: `lean-toolchain` is Tau Ceti's at the tag, and Mathlib's commit in `lake-manifest.json` is the one in Tau Ceti's own manifest there. The package requires nothing else.
-- **Tau Ceti is never compiled locally.** Its build outputs come from the cache its own `lakefile.toml` declares (`downloadCacheService`), which Lake reads with no configuration here: `lake cache get --package=TauCeti` downloads every output of the pinned commit, about 3 GB, into Lake's artifact cache in the toolchain's directory, shared by every repo on that toolchain; then `LAKE_ARTIFACT_CACHE=true lake build` takes each imported module from there instead of compiling it, including modules a file starts importing later. A transfer can hang with no timeout; stopping the command and running it again fetches only what is missing.
-- **A bump moves both pins at once, in every repo**, in a branch of each: set both `rev`s to the new tag and `lean-toolchain` to Tau Ceti's, `lake update`, `lake exe cache get`, `lake cache get --package=TauCeti`, `LAKE_ARTIFACT_CACHE=true lake build`, and repair what the new libraries break. A bump that must touch `Challenge.lean` changes the specification, and is reviewed again like any other change to it; a definition whose meaning changes behind its name is a finding, which for a question is a sharpening.
+- **Tau Ceti is never compiled locally.** Its build outputs come from the cache its own `lakefile.toml` declares (`downloadCacheService`), which Lake reads with no configuration here: `lake cache get --package=TauCeti` downloads every output of the pinned commit, about 3 GB, into Lake's artifact cache in the toolchain's directory, shared by every repo on that toolchain; `lake build` then restores each imported module from there instead of compiling it, including modules a file starts importing later. A transfer can hang with no timeout; stopping the command and running it again fetches only what is missing.
+- **For now, this repo pins a fork of Tau Ceti's `v4.38.0-rc2` instead**: https://github.com/0stellensatz/TauCeti at tag `v4.38.0-rc2+lfr2`, the release with one proof changed, so that Comparator's kernel check fits on a 16 GB runner (https://github.com/TauCetiProject/TauCeti/issues/75050). It departs from the two rules above: the pin is not a Tau Ceti tag, and since the cache holds only the release's outputs, `lake build` compiles the Tau Ceti modules that depend on the changed file, about 20 of those imported here. The pin goes back to TauCetiProject/TauCeti at the first release that fixes the issue.
+- **A bump moves both pins at once, in every repo**, in a branch of each: set both `rev`s to the new tag and `lean-toolchain` to Tau Ceti's, `lake update`, `lake exe cache get`, `lake cache get --package=TauCeti`, `lake build`, and repair what the new libraries break. A bump that must touch `Challenge.lean` changes the specification, and is reviewed again like any other change to it; a definition whose meaning changes behind its name is a finding, which for a question is a sharpening.
 
 ## Namespaces and naming
 
@@ -112,10 +115,10 @@ From the repo's root:
 ```bash
 lake exe cache get                                # once on a fresh clone, before the first build
 lake cache get --package=TauCeti                  # Tau Ceti's outputs, once per pin
-LAKE_ARTIFACT_CACHE=true lake build               # every module, Challenge included; Tau Ceti's from the cache
+lake build                                        # every module, Challenge included; Tau Ceti's from the cache
 lake env lean <Repo>/Challenge.lean               # type-check a single file
 ```
 
-Without `lake exe cache get`, Lean compiles Mathlib from source, which takes hours, and without `lake cache get --package=TauCeti` and `LAKE_ARTIFACT_CACHE=true` it compiles Tau Ceti. A file importing Mathlib takes 2 to 3 GB of memory to elaborate.
+Without `lake exe cache get`, Lean compiles Mathlib from source, which takes hours, and without `lake cache get --package=TauCeti` it compiles Tau Ceti. A file importing Mathlib takes 2 to 3 GB of memory to elaborate.
 
-Comparator runs on Linux only (it sandboxes the build with `bwrap`, which needs Linux namespaces), so `lake comparator` is run by hand from the repo's root, not in CI and not on every change: before a target is counted as proved, and before a repo goes public or is posted to a registry. It builds the Challenge and Main itself.
+Comparator runs on Linux only (it sandboxes the build with `bwrap`, which needs Linux namespaces). CI runs `lake comparator` on every push to `main` and every pull request (`.github/workflows/comparator.yml`), as a check of its own beside the build, so a change that breaks a target or brings in an axiom shows on its pull request. On Linux it can also be run by hand from the repo's root. It builds the Challenge and Main itself.

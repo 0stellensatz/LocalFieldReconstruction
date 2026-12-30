@@ -4,15 +4,59 @@ Lean 4 statements, over [Mathlib](https://github.com/leanprover-community/mathli
 [Tau Ceti](https://github.com/TauCetiProject/TauCeti), on the anabelian reconstruction of
 nonarchimedean local fields.
 
-**Status: draft.** The targets are stated; none is proved yet.
+**Status: draft.** The targets are stated; six have proofs, not yet checked by Comparator (see
+*Checking with Comparator*), which is to run in CI: Abrashkin's theorem, for absolute Galois groups
+and for maximal pro-`p` quotients, in both characteristics, and, for maximal pro-`p` quotients, the
+theorem in either characteristic and the isomorphism of the fields it gives.
 
 ## Layout
 
 - `LocalFieldReconstruction/Challenge.lean`: every target, stated over Mathlib and Tau Ceti alone,
   each `sorry`, without documentation. This is the file to read against the literature.
-- `LocalFieldReconstruction/Main.lean`: the targets, documented, to be proved.
+- `LocalFieldReconstruction/Main.lean`: the targets, documented; those not yet proved are `sorry`.
 - `LocalFieldReconstruction/Basic.lean`: the definitions the targets are stated over.
 - `LocalFieldReconstruction/Shifts.lean`: an arithmetic lemma, proved.
+- Subjects shared by the targets, under `LocalFieldReconstruction/`:
+  - `LocalField/`: local fields of characteristic `p` as Laurent series fields, `p`-bases, the
+    field of constants, field isomorphisms of local fields, and local fields of characteristic `0`
+    as finite extensions of `ℚ_[p]` inside its algebraic closure;
+  - `AbsoluteGaloisGroup/`: subextensions of an algebraic closure and their absolute Galois groups,
+    the maximal `p`-extension, Artin–Schreier extensions, and the restriction of an isomorphism of
+    absolute Galois groups to a subextension;
+  - `Ramification/`: upper ramification groups inside the absolute Galois group, inertia, Herbrand
+    functions, and the ramification of Artin–Schreier extensions;
+  - `LaurentSeries/`: Artin–Schreier rigidity of Laurent series fields, substitution charts,
+    Cartier's identity and the residue of a trace;
+  - `WittVector/`: Witt vectors over rings of characteristic `p` and over finite fields;
+  - `WordSeries/`: word series, their topology and level ideals, and their evaluation in completed
+    group algebras.
+- `LocalFieldReconstruction/EqualChar/`: the proof of Abrashkin's theorem in positive
+  characteristic, after Abrashkin, *Modified proof of a local analogue of the Grothendieck
+  conjecture* (2010):
+  - `Reduction.lean` and `Reduction/`: the theorem for absolute Galois groups from the one for
+    maximal pro-`p` quotients;
+  - `ArtinSchreier/`: Artin–Schreier theory of local fields and the arrays of endomorphisms of the
+    Artin–Schreier quotient;
+  - `Lifting/`: the liftings to the Witt vectors;
+  - `Magnus/`: Abrashkin's algebra and the Magnus embedding (§1);
+  - `Analytic/`: analytic coefficients of formal coordinates (§2);
+  - `CompatibleSystem/`: compatible systems on the unramified `p`-tower (§3);
+  - `RamificationIdeal/`: the explicit description of the ramification ideals, Theorem B (§4);
+  - `MagnusAutomorphism/`: automorphisms of Abrashkin's algebra preserving the explicit ideals (§5);
+  - `ProP/`: the theorem for maximal pro-`p` quotients (§6).
+- `LocalFieldReconstruction/MixedChar/`: the proof of Abrashkin's theorem in characteristic `0`
+  (§7), through the field of norms of Wintenberger, *Le corps des normes de certaines extensions
+  infinies de corps locaux; applications* (1983):
+  - `Characteristic.lean`: the characteristic and residue characteristic of the second field;
+  - `ClassFieldTower.lean`, `ClassFieldTower/` and `Tower/`: an upper tower of `p`-extensions from
+    local class field theory, its transport along the isomorphism, and its Herbrand function;
+  - `NormField/`: the fields of norms of the tower inside the tilt of `ℂ_[p]`, their Galois groups
+    and upper filtrations, and the lift of an isomorphism of norm fields to the base fields;
+  - `RigidityCharP.lean` and `Rigidity.lean`: rigidity of the maximal `p`-extension;
+  - `CyclotomicCharacter.lean`, `Tilt/`, `Untilt/` and `Descent.lean`: from an equivariant
+    automorphism of the tilt back to the fields, through the cyclotomic character;
+  - `ProP.lean` and `ProP/`: the theorem for maximal pro-`p` quotients;
+  - `Reduction.lean` and `Reduction/`: the theorem for absolute Galois groups from it.
 - `docs/`: the conventions the repository is written to: `convention-formalization-project.md`
   for the layout, the Challenge and Main pair, imports, naming, and building;
   `convention-documentation.md` for docstrings and citations; `convention-comments.md` for the
@@ -23,23 +67,32 @@ nonarchimedean local fields.
 ```bash
 lake exe cache get                     # Mathlib's build outputs
 lake cache get --package=TauCeti       # Tau Ceti's, once per pin
-LAKE_ARTIFACT_CACHE=true lake build    # every module, the Challenge included
+lake build                             # every module, the Challenge included
 ```
 
 Without the first two steps, `lake build` compiles Mathlib and the Tau Ceti modules imported here
 from source, which takes hours.
+
+For now Tau Ceti comes from a fork of its `v4.38.0-rc2` release with one proof changed, so that
+Comparator's kernel check fits on a standard runner (see `lakefile.toml`). The cache holds only the
+release's outputs, so `lake build` compiles the Tau Ceti modules that depend on the changed file,
+about 20 of those imported here.
 
 ## Checking with Comparator
 
 `lake comparator`, part of Lake since Lean v4.35, checks that `LocalFieldReconstruction/Main.lean`
 proves exactly what `LocalFieldReconstruction/Challenge.lean` states, using no axioms beyond
 `propext`, `Classical.choice`, and `Quot.sound`. Its configuration is `comparator.json`, whose
-`theorem_names` lists the targets proved so far; none is yet. It runs on Linux only, since it
-sandboxes the build with `bwrap`:
+`theorem_names` lists the targets proved so far. It runs on Linux only, since it sandboxes the build
+with `bwrap`:
 
 ```bash
 lake comparator
 ```
+
+CI runs it on every push to `main` and every pull request (`.github/workflows/comparator.yml`), in
+about half an hour, as a check apart from the build (`.github/workflows/build.yml`). Both can also
+be run by hand from the Actions tab, on any branch.
 
 ## License
 

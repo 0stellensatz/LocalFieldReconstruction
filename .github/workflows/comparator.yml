@@ -1,0 +1,63 @@
+# Checks with Comparator that `Main.lean` proves what `Challenge.lean` states, for the targets in
+# `comparator.json`, with no axiom beyond the three it permits. It runs on the same events as the
+# build (`build.yml`), as a check of its own, and takes about half an hour.
+name: Comparator
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  comparator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      # Comparator sandboxes the build with bubblewrap, which needs unprivileged user namespaces;
+      # Ubuntu 24.04 restricts them through AppArmor by default.
+      - name: Install bubblewrap
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      # elan and the Mathlib cache only, and no `.lake` from the GitHub cache: nothing of this
+      # package comes from outside the sandbox.
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+
+      # The sandboxed build reads no download cache, so Tau Ceti's outputs are restored into its
+      # package first, for the modules imported here and what they import. Nothing of this package
+      # is built outside the sandbox. Before the Tau Ceti fork pin, the whole library was restored,
+      # which with the fork would compile all 375 modules downstream of its changed file:
+      #   lake build TauCeti
+      - name: Get the Tau Ceti outputs
+        run: |
+          lake cache get --package=TauCeti
+          mods=$(grep -rhoE --include='*.lean' '^(public )?(meta )?import (all )?TauCeti(\.[^ ]+)*' \
+            LocalFieldReconstruction | awk '{print "+" $NF}' | sort -u)
+          lake build $mods
+
+      - name: Comparator
+        run: lake comparator
