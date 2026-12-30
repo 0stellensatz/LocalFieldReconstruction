@@ -15,6 +15,7 @@ A topic repo is a standalone Lake package in a git repository with a remote, one
 ├── LICENSE              Apache-2.0, as Mathlib uses, so anything here can be upstreamed without relicensing
 ├── formalization.yaml   https://github.com/mathlib-initiative/formalization.yaml
 ├── comparator.json      Comparator's configuration (*Comparator*)
+├── .github/workflows/   CI: `build.yml` builds every module, `comparator.yml` runs Comparator (*Building*)
 ├── docs/                the conventions the repo is written to, this file among them
 ├── lakefile.toml        builds every module on its own, Challenge included
 ├── lean-toolchain
@@ -121,4 +122,4 @@ lake env lean <Repo>/Challenge.lean               # type-check a single file
 
 Without `lake exe cache get`, Lean compiles Mathlib from source, which takes hours, and without `lake cache get --package=TauCeti` it compiles Tau Ceti. A file importing Mathlib takes 2 to 3 GB of memory to elaborate.
 
-Comparator runs on Linux only (it sandboxes the build with `bwrap`, which needs Linux namespaces). CI runs `lake comparator` on every push to `main` and every pull request (`.github/workflows/comparator.yml`), as a check of its own beside the build, so a change that breaks a target or brings in an axiom shows on its pull request. On Linux it can also be run by hand from the repo's root. It builds the Challenge and Main itself.
+Comparator runs on Linux only (it sandboxes the build with `bwrap`, which needs Linux namespaces). CI runs `lake comparator` on every push to `main` and every pull request (`.github/workflows/comparator.yml`), as a check of its own beside the build, so a change that breaks a target or brings in an axiom shows on its pull request. On Linux it can also be run by hand from the repo's root. It builds the Challenge and Main itself. What Comparator trusts, `Challenge.lean`, `comparator.json`, the Lake files and the workflows, CI does not check: a pull request changing one of them is read by hand.
