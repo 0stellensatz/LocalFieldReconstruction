@@ -34,6 +34,8 @@ public import LocalFieldReconstruction.EqualChar.CompatibleSystem.ResidueMap
 public import LocalFieldReconstruction.EqualChar.CompatibleSystem.RestrictionCoeff
 public import LocalFieldReconstruction.EqualChar.CompatibleSystem.SpecialCoeff
 public import LocalFieldReconstruction.EqualChar.CompatibleSystem.SpecialSystems
+public import LocalFieldReconstruction.EqualChar.CompatibleSystem.TowerAutomorphism
+public import LocalFieldReconstruction.EqualChar.CompatibleSystem.TowerFamily
 public import LocalFieldReconstruction.EqualChar.CompatibleSystem.TraceCompatibility
 public import LocalFieldReconstruction.EqualChar.CompatibleSystem.TwistRigidity
 public import LocalFieldReconstruction.EqualChar.CompatibleSystem.UnramifiedTower
@@ -99,6 +101,7 @@ public import LocalFieldReconstruction.EqualChar.Reduction.MaximalPExtensionTran
 public import LocalFieldReconstruction.EqualChar.Reduction.Rigidity
 public import LocalFieldReconstruction.EqualChar.Solvable.ClassTwoQuotient
 public import LocalFieldReconstruction.EqualChar.Solvable.ClassTwoRealization
+public import LocalFieldReconstruction.EqualChar.Solvable.ClassTwoRestriction
 public import LocalFieldReconstruction.EqualChar.Solvable.ClassTwoSystem
 public import LocalFieldReconstruction.EqualChar.Solvable.Compactness
 public import LocalFieldReconstruction.EqualChar.Solvable.Correspondence
