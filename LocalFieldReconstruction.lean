@@ -53,6 +53,7 @@ public import LocalFieldReconstruction.EqualChar.Magnus.Embedding
 public import LocalFieldReconstruction.EqualChar.Magnus.Generators
 public import LocalFieldReconstruction.EqualChar.Magnus.LocalField
 public import LocalFieldReconstruction.EqualChar.Magnus.QuotientCoefficients
+public import LocalFieldReconstruction.EqualChar.Magnus.QuotientRealization
 public import LocalFieldReconstruction.EqualChar.Magnus.Solution
 public import LocalFieldReconstruction.EqualChar.MagnusAutomorphism.Admissible
 public import LocalFieldReconstruction.EqualChar.MagnusAutomorphism.Array
