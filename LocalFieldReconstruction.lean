@@ -29,6 +29,7 @@ public import LocalFieldReconstruction.EqualChar.CompatibleSystem.Chart
 public import LocalFieldReconstruction.EqualChar.CompatibleSystem.FrobeniusTwistDual
 public import LocalFieldReconstruction.EqualChar.CompatibleSystem.GaloisType
 public import LocalFieldReconstruction.EqualChar.CompatibleSystem.LocallyAnalytic
+public import LocalFieldReconstruction.EqualChar.CompatibleSystem.Normalized
 public import LocalFieldReconstruction.EqualChar.CompatibleSystem.ResidueMap
 public import LocalFieldReconstruction.EqualChar.CompatibleSystem.RestrictionCoeff
 public import LocalFieldReconstruction.EqualChar.CompatibleSystem.SpecialCoeff
