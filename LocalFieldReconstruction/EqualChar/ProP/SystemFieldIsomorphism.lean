@@ -138,8 +138,7 @@ with `N0 ≠ 0`, and `π`, `π'` be uniformizers of `K` and of `proPCorrespondin
 `hπ'`). Then `twistedSystem` is special: eventually admissible and filtered
 ([Abrashkin 2010, §6][Abrashkin2010]). -/
 theorem isSpecial_twistedSystem : (twistedSystem E p g hg K hK hN hπ hπ').IsSpecial :=
-  ⟨eventuallyAdmissible_twistedSystem E p g hg K hK hN hπ hπ',
-    isFiltered_twistedSystem E p g hg K hK hN hπ hπ'⟩
+  (isGaloisType_galoisSystem E p g hg K hK hN hπ hπ').isSpecial_twistedSystem
 
 /-- Under the hypotheses of `LocalFieldReconstruction.isSpecial_twistedSystem`, `twistedSystem` is
 locally analytic. Below a given bound, its limit coefficients of index `0` are its coefficients of
@@ -151,27 +150,8 @@ systems, the bounds are `fun s : ℕ ↦ p ^ (N0 * p ^ s - 3)` at every level fr
 Prop. 5.9 at that level; the paper derives local analyticity from Props. 3.3 and 5.9
 ([Abrashkin 2010, §3.6, Prop. 5.9 and §6][Abrashkin2010]). -/
 theorem locallyAnalytic_twistedSystem :
-    (twistedSystem E p g hg K hK hN hπ hπ').LocallyAnalytic := by
-  intro B
-  have hφ := eventuallyAdmissible_twistedSystem E p g hg K hK hN hπ hπ'
-  have hcoeff : ∀ᶠ s in atTop, ∀ ab ∈ PrimeToPNat.finsetLE p B ×ˢ PrimeToPNat.finsetLE p B,
-      (twistedSystem E p g hg K hK hN hπ hπ').coeff s ab.1 ab.2 0 =
-        (twistedSystem E p g hg K hK hN hπ hπ').infCoeff ab.1 ab.2 0 :=
-    (Filter.eventually_all_finset _).2 fun ab _ ↦ by
-      simpa using hφ.eventually_coeff_eq_infCoeff ab.1 ab.2 0
-  obtain ⟨s, hs, hsB⟩ := (hcoeff.and (eventually_ge_atTop (B + 3))).exists
-  have h1 : s < p ^ s := Nat.lt_pow_self hp.out.one_lt
-  have h2 : p ^ s ≤ N0 * p ^ s := Nat.le_mul_of_pos_left _ (NeZero.pos N0)
-  have h3 : N0 * p ^ s - 3 < p ^ (N0 * p ^ s - 3) := Nat.lt_pow_self hp.out.one_lt
-  obtain ⟨ψ, hψ⟩ :=
-    exists_coeff_twistedSystem_eq_analyticCoeff E p g hg K hK hN hπ hπ' s (by omega)
-  refine ⟨s, ψ, fun a b hb ↦ ?_⟩
-  rcases le_or_gt (a : ℕ) b with hab | hab
-  · rw [← hs (a, b) (Finset.mem_product.2 ⟨PrimeToPNat.mem_finsetLE.2 (show (a : ℕ) ≤ B by omega),
-      PrimeToPNat.mem_finsetLE.2 hb.le⟩)]
-    exact hψ a b hab (by omega)
-  · rw [hφ.infCoeff_eq_zero_of_gt hab, analyticCoeff_of_lt ψ.constantCoeff_toPowerSeries hab,
-      ZeroMemClass.coe_zero]
+    (twistedSystem E p g hg K hK hN hπ hπ').LocallyAnalytic :=
+  (isGaloisType_galoisSystem E p g hg K hK hN hπ hπ').locallyAnalytic_twistedSystem
 
 /-! ## The limit map and the formal coordinate -/
 
@@ -196,8 +176,7 @@ coordinate over `powFixedSubfield (AlgebraicClosure E) p (N0 * p ^ 0)` whose ana
 are the limit coefficients of index `0` of `twistedSystem`: the paper's coordinate of ηKK′
 ([Abrashkin 2010, Prop. 3.4][Abrashkin2010]). -/
 def coordinate : TauCeti.FormalCoordinate (powFixedSubfield (AlgebraicClosure E) p (N0 * p ^ 0)) :=
-  ((locallyAnalytic_twistedSystem E p g hg K hK hN hπ hπ').existsUnique_formalCoordinate
-    (eventuallyAdmissible_twistedSystem E p g hg K hK hN hπ hπ')).exists.choose
+  (isGaloisType_galoisSystem E p g hg K hK hN hπ hπ').coordinate
 
 /-- Under the hypotheses of `LocalFieldReconstruction.isSpecial_twistedSystem`, the limit
 coefficient of indices `a`, `b` and `0` of `twistedSystem` is the analytic coefficient of indices
@@ -206,8 +185,7 @@ theorem infCoeff_twistedSystem_eq (a b : PrimeToPNat p) :
     (twistedSystem E p g hg K hK hN hπ hπ').infCoeff a b 0 =
       ((analyticCoeff (coordinate E p g hg K hK hN hπ hπ').toPowerSeries a b :
         powFixedSubfield (AlgebraicClosure E) p (N0 * p ^ 0)) : AlgebraicClosure E) :=
-  ((locallyAnalytic_twistedSystem E p g hg K hK hN hπ hπ').existsUnique_formalCoordinate
-    (eventuallyAdmissible_twistedSystem E p g hg K hK hN hπ hπ')).exists.choose_spec a b
+  (isGaloisType_galoisSystem E p g hg K hK hN hπ hπ').infCoeff_twistedSystem_eq a b
 
 /-- Under the hypotheses of `LocalFieldReconstruction.isSpecial_twistedSystem`, a formal coordinate
 `ψ` whose analytic coefficients are the limit coefficients of index `0` of `twistedSystem` (`hψ`) is
@@ -219,9 +197,7 @@ theorem coordinate_unique
       ((analyticCoeff ψ.toPowerSeries a b : powFixedSubfield (AlgebraicClosure E) p (N0 * p ^ 0)) :
         AlgebraicClosure E)) :
     ψ = coordinate E p g hg K hK hN hπ hπ' :=
-  ((locallyAnalytic_twistedSystem E p g hg K hK hN hπ hπ').existsUnique_formalCoordinate
-    (eventuallyAdmissible_twistedSystem E p g hg K hK hN hπ hπ')).unique hψ
-      (infCoeff_twistedSystem_eq E p g hg K hK hN hπ hπ')
+  (isGaloisType_galoisSystem E p g hg K hK hN hπ hπ').coordinate_unique hψ
 
 /-- Under the hypotheses of `LocalFieldReconstruction.isSpecial_twistedSystem`, `coordinate` with
 its coefficients moved to `maximalPExtensionConstantField E p`. -/

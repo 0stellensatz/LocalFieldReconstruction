@@ -27,6 +27,7 @@ public import LocalFieldReconstruction.EqualChar.CompatibleSystem.AnalyticSystem
 public import LocalFieldReconstruction.EqualChar.CompatibleSystem.Basic
 public import LocalFieldReconstruction.EqualChar.CompatibleSystem.Chart
 public import LocalFieldReconstruction.EqualChar.CompatibleSystem.FrobeniusTwistDual
+public import LocalFieldReconstruction.EqualChar.CompatibleSystem.GaloisType
 public import LocalFieldReconstruction.EqualChar.CompatibleSystem.LocallyAnalytic
 public import LocalFieldReconstruction.EqualChar.CompatibleSystem.ResidueMap
 public import LocalFieldReconstruction.EqualChar.CompatibleSystem.RestrictionCoeff

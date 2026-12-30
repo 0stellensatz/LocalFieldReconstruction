@@ -3,6 +3,7 @@ module
 public import Mathlib
 public import LocalFieldReconstruction.EqualChar.ProP.TowerSystem
 public import LocalFieldReconstruction.EqualChar.ProP.ArrayBridge
+public import LocalFieldReconstruction.EqualChar.CompatibleSystem.GaloisType
 
 /-!
 # The Frobenius twist index of the compatible system of an automorphism of the pro-`p` group
@@ -40,8 +41,8 @@ powers of the Frobenius they define form the automorphism `twistAut` of the resi
   `K`, is the endomorphism of level `s` of the system composed with the Frobenius system of `x`.
 * `LocalFieldReconstruction.existsUnique_coeff_one_one`: at a level with `3 ≤ N0 * p ^ s`, exactly
   one coefficient of indices `1`, `1` of the system is nonzero.
-* `LocalFieldReconstruction.CompatibleSystem.existsUnique_coeff_ne_zero_of_le`: such uniqueness
-  descends from a level to the lower ones.
+* `LocalFieldReconstruction.isGaloisType_galoisSystem`: `galoisSystem` is of Galois type, so the
+  twist of `LocalFieldReconstruction.CompatibleSystem.IsGaloisType` applies to it.
 * `LocalFieldReconstruction.levelRed_twistIndex`: the indices are compatible.
 * `LocalFieldReconstruction.eventuallyAdmissible_twistedSystem`,
   `LocalFieldReconstruction.isFiltered_twistedSystem`: the twisted system is special.
@@ -59,10 +60,10 @@ powers of the Frobenius they define form the automorphism `twistAut` of the resi
   `LocalFieldReconstruction.unramifiedTowerChart`. The arrays of the transposes of `levelAut` read
   in the chart `laurentSeriesEquiv` of the level are moved to the chart `unramifiedTowerChart` of
   the system by `LocalFieldReconstruction.artinSchreierCoeff_polarConj_constantsChart`.
-* The paper obtains the uniqueness of the index at every level from its Prop. 5.6, which assumes
-  `3 ≤ N0`; at the level `s` this is `3 ≤ N0 * p ^ s`, which fails at the first levels when
-  `N0 * p ^ s ≤ 2`. Here uniqueness at those levels comes from the level `max s 2` through the
-  compatibility of the arrays of two levels.
+* The only inputs from the Galois groups are the outputs of the results on one field at the levels,
+  collected in `LocalFieldReconstruction.isGaloisType_galoisSystem`. The index, the twisted system
+  and their properties are those of `LocalFieldReconstruction.CompatibleSystem.IsGaloisType`,
+  restated here for `galoisSystem`.
 * The paper's limit of the indices in the inverse limit of the `ZMod (N0 * p ^ s)` is not built as a
   type: the family `twistIndex` and the automorphism `twistAut` are the two forms used.
 
@@ -80,53 +81,6 @@ open Filter
 open scoped ValuativeRel
 
 namespace LocalFieldReconstruction
-
-/-- For `p` prime, `N0 ≠ 0` and `2 ≤ s`, `3 ≤ N0 * p ^ s`. -/
-private theorem three_le_mul_pow (p N0 : ℕ) [hp : Fact p.Prime] [NeZero N0] {s : ℕ}
-    (hs : 2 ≤ s) : 3 ≤ N0 * p ^ s :=
-  calc 3 ≤ 2 ^ 2 := by norm_num
-    _ ≤ p ^ 2 := Nat.pow_le_pow_left hp.out.two_le 2
-    _ ≤ p ^ s := Nat.pow_le_pow_right hp.out.pos hs
-    _ ≤ N0 * p ^ s := Nat.le_mul_of_pos_left _ (NeZero.pos N0)
-
-/-! ## Uniqueness of a nonzero coefficient descends along the levels -/
-
-namespace CompatibleSystem
-
-variable {Ω : Type*} [Field Ω] [IsAlgClosed Ω] {p : ℕ} [Fact p.Prime] [CharP Ω p] {N0 : ℕ}
-  [NeZero N0] (φ : CompatibleSystem Ω p N0)
-
-/-- For an algebraically closed field `Ω`, `N0 ≠ 0` and `s ≤ s'`, if the coefficient of indices `a`,
-`b`, `n'` of level `s'` of a compatible system `φ` is nonzero (`hn'`) and is the only nonzero one of
-indices `a`, `b` at that level (`huniq`), then the coefficient of indices `a`, `b` and the reduction
-of `n'` of level `s` is nonzero: it is the sum of the coefficients of level `s'` over the classes
-that reduce to it, among which only the one of `n'` is nonzero. This is the congruence between the
-indices of two levels ([Abrashkin 2010, §6][Abrashkin2010]). -/
-theorem coeff_levelRed_ne_zero {s s' : ℕ} (h : s ≤ s') {a b : PrimeToPNat p}
-    {n' : ZMod (N0 * p ^ s')} (hn' : φ.coeff s' a b n' ≠ 0)
-    (huniq : ∀ m, φ.coeff s' a b m ≠ 0 → m = n') :
-    φ.coeff s a b (levelRed p N0 h n') ≠ 0 := by
-  rw [φ.coeff_eq_sum_of_le h, Finset.sum_eq_single n' (fun m _ hm ↦ ?_) fun hn ↦ ?_]
-  · exact hn'
-  · by_contra hne
-    exact hm (huniq m hne)
-  · exact (hn (Finset.mem_filter.2 ⟨Finset.mem_univ n', rfl⟩)).elim
-
-/-- For an algebraically closed field `Ω`, `N0 ≠ 0` and `s ≤ s'`, if exactly one coefficient of
-indices `a`, `b` of level `s'` of a compatible system `φ` is nonzero (`hs'`), then exactly one
-coefficient of indices `a`, `b` of level `s` is nonzero, at the reduction of the index of the first
-one. -/
-theorem existsUnique_coeff_ne_zero_of_le {s s' : ℕ} (h : s ≤ s') {a b : PrimeToPNat p}
-    (hs' : ∃! n' : ZMod (N0 * p ^ s'), φ.coeff s' a b n' ≠ 0) :
-    ∃! n : ZMod (N0 * p ^ s), φ.coeff s a b n ≠ 0 := by
-  obtain ⟨n', hn', hu⟩ := hs'
-  refine ⟨levelRed p N0 h n', φ.coeff_levelRed_ne_zero h hn' hu,
-    fun n (hn : φ.coeff s a b n ≠ 0) ↦ ?_⟩
-  rw [φ.coeff_eq_sum_of_le h] at hn
-  obtain ⟨m, hm, hm0⟩ := Finset.exists_ne_zero_of_sum_ne_zero hn
-  rw [← (Finset.mem_filter.1 hm).2, hu m hm0]
-
-end CompatibleSystem
 
 /-! ## Transposes of composites -/
 
@@ -476,9 +430,21 @@ private theorem levelAut_spec (s x : ℕ) (hs : 3 ≤ N0 * p ^ s)
 /-- Let `K` be finite Galois over `E` inside `maximalPExtension E p` (`hK`), `g` respect the
 filtrations at the positive indices (`hg`), the residue field of `K` have `p ^ N0` elements (`hN`),
 with `N0 ≠ 0`, and `π`, `π'` be uniformizers of `K` and of `proPCorrespondingField g K` (`hπ`,
-`hπ'`). At a level `s` with `3 ≤ N0 * p ^ s` (`hs`), exactly one coefficient of indices `1`, `1` of
-level `s` of `galoisSystem` is nonzero. The paper chooses an index with a nonzero coefficient, and
-derives its uniqueness from its Prop. 5.6 applied to the automorphism `levelAut` of the level
+`hπ'`). Then `galoisSystem` is of Galois type: it is filtered, and at a level `s` with
+`3 ≤ N0 * p ^ s`, its composite with the Frobenius system of `x` has the transpose of
+`levelAut E p g hg K hK hN hπ hπ' s x` as endomorphism of level `s`, to which the paper's results
+on one field apply ([Abrashkin 2010, Props. 5.6, 5.9 and §6][Abrashkin2010]). -/
+theorem isGaloisType_galoisSystem :
+    (galoisSystem E p g hg K hK hN hπ
+      (natCard_residueField_proPCorrespondingField_eq_pow E p g hg K hK hN) hπ').IsGaloisType :=
+  ⟨isFiltered_galoisSystem E p g hg K hK hN hπ _ hπ', fun s x hs ↦
+    levelAut_spec E p g hg K hK hN hπ hπ' s x hs _
+      (polarConj_levelAut E p g hg K hK hN hπ hπ' s x).symm⟩
+
+/-- Under the hypotheses of `LocalFieldReconstruction.isGaloisType_galoisSystem`, at a level `s`
+with `3 ≤ N0 * p ^ s` (`hs`), exactly one coefficient of indices `1`, `1` of level `s` of
+`galoisSystem` is nonzero. The paper chooses an index with a nonzero coefficient, and derives its
+uniqueness from its Prop. 5.6 applied to the automorphism `levelAut` of the level
 ([Abrashkin 2010, §6][Abrashkin2010]). -/
 theorem existsUnique_coeff_one_one (s : ℕ) (hs : 3 ≤ N0 * p ^ s) :
     ∃! n : ZMod (N0 * p ^ s), (galoisSystem E p g hg K hK hN hπ
@@ -493,56 +459,47 @@ theorem existsUnique_coeff_one_one_all (s : ℕ) :
     ∃! n : ZMod (N0 * p ^ s), (galoisSystem E p g hg K hK hN hπ
       (natCard_residueField_proPCorrespondingField_eq_pow E p g hg K hK hN) hπ').coeff s
         PrimeToPNat.one PrimeToPNat.one n ≠ 0 :=
-  CompatibleSystem.existsUnique_coeff_ne_zero_of_le _ (le_max_left s 2)
-    (existsUnique_coeff_one_one E p g hg K hK hN hπ hπ' (max s 2)
-      (three_le_mul_pow p N0 (le_max_right s 2)))
+  (isGaloisType_galoisSystem E p g hg K hK hN hπ hπ').existsUnique_coeff_one_one s
 
-/-- Under the hypotheses of `LocalFieldReconstruction.existsUnique_coeff_one_one`, but at any level
-`s`, the index of the unique nonzero coefficient of indices `1`, `1` of level `s` of `galoisSystem`:
-the paper's index nₛ. The paper obtains its uniqueness from its Prop. 5.6, which needs
-`3 ≤ N0 * p ^ s` at the level `s`; this fails at the first levels when `N0 * p ^ s ≤ 2`, and
-uniqueness there comes from the level `max s 2` by
-`LocalFieldReconstruction.CompatibleSystem.existsUnique_coeff_ne_zero_of_le`
+/-- Under the hypotheses of `LocalFieldReconstruction.isGaloisType_galoisSystem`, the index of the
+unique nonzero coefficient of indices `1`, `1` of level `s` of `galoisSystem`: the paper's index nₛ,
+the index `LocalFieldReconstruction.CompatibleSystem.IsGaloisType.twistIndex` of the system. The
+paper obtains its uniqueness from its Prop. 5.6, which needs `3 ≤ N0 * p ^ s` at the level `s`; this
+fails at the first levels when `N0 * p ^ s ≤ 2`, and uniqueness there comes from the level `max s 2`
+by `LocalFieldReconstruction.CompatibleSystem.existsUnique_coeff_ne_zero_of_le`
 ([Abrashkin 2010, §6][Abrashkin2010]). -/
 def twistIndex (s : ℕ) : ZMod (N0 * p ^ s) :=
-  (existsUnique_coeff_one_one_all E p g hg K hK hN hπ hπ' s).exists.choose
+  (isGaloisType_galoisSystem E p g hg K hK hN hπ hπ').twistIndex s
 
-/-- Under the hypotheses of `LocalFieldReconstruction.existsUnique_coeff_one_one`, but at any level
-`s`, the coefficient of indices `1`, `1` and `twistIndex E p g hg K hK hN hπ hπ' s` of level `s` of
-`galoisSystem` is nonzero ([Abrashkin 2010, §6][Abrashkin2010]). -/
+/-- Under the hypotheses of `LocalFieldReconstruction.isGaloisType_galoisSystem`, the coefficient of
+indices `1`, `1` and `twistIndex E p g hg K hK hN hπ hπ' s` of level `s` of `galoisSystem` is
+nonzero ([Abrashkin 2010, §6][Abrashkin2010]). -/
 theorem coeff_twistIndex_ne_zero (s : ℕ) :
     (galoisSystem E p g hg K hK hN hπ
       (natCard_residueField_proPCorrespondingField_eq_pow E p g hg K hK hN) hπ').coeff s
         PrimeToPNat.one PrimeToPNat.one (twistIndex E p g hg K hK hN hπ hπ' s) ≠ 0 :=
-  (existsUnique_coeff_one_one_all E p g hg K hK hN hπ hπ' s).exists.choose_spec
+  (isGaloisType_galoisSystem E p g hg K hK hN hπ hπ').coeff_twistIndex_ne_zero s
 
-/-- Under the hypotheses of `LocalFieldReconstruction.existsUnique_coeff_one_one`, but at any level
-`s`, the coefficients of indices `1`, `1` and `n ≠ twistIndex E p g hg K hK hN hπ hπ' s` (`hn`) of
-level `s` of `galoisSystem` vanish ([Abrashkin 2010, §6][Abrashkin2010]). -/
+/-- Under the hypotheses of `LocalFieldReconstruction.isGaloisType_galoisSystem`, the coefficients
+of indices `1`, `1` and `n ≠ twistIndex E p g hg K hK hN hπ hπ' s` (`hn`) of level `s` of
+`galoisSystem` vanish ([Abrashkin 2010, §6][Abrashkin2010]). -/
 theorem coeff_eq_zero_of_ne_twistIndex (s : ℕ) {n : ZMod (N0 * p ^ s)}
     (hn : n ≠ twistIndex E p g hg K hK hN hπ hπ' s) :
     (galoisSystem E p g hg K hK hN hπ
       (natCard_residueField_proPCorrespondingField_eq_pow E p g hg K hK hN) hπ').coeff s
-        PrimeToPNat.one PrimeToPNat.one n = 0 := by
-  by_contra h
-  exact hn ((existsUnique_coeff_one_one_all E p g hg K hK hN hπ hπ' s).unique h
-    (coeff_twistIndex_ne_zero E p g hg K hK hN hπ hπ' s))
+        PrimeToPNat.one PrimeToPNat.one n = 0 :=
+  (isGaloisType_galoisSystem E p g hg K hK hN hπ hπ').coeff_eq_zero_of_ne_twistIndex s hn
 
-/-- Under the hypotheses of `LocalFieldReconstruction.existsUnique_coeff_one_one`, the indices
+/-- Under the hypotheses of `LocalFieldReconstruction.isGaloisType_galoisSystem`, the indices
 `twistIndex E p g hg K hK hN hπ hπ' s` are compatible: the reduction of the index of level `s + 1`
 is the index of level `s`, the paper's congruence of nₛ₊₁ and nₛ modulo `N0 * p ^ s`
 ([Abrashkin 2010, §6][Abrashkin2010]). -/
 theorem levelRed_twistIndex (s : ℕ) :
     levelRed p N0 (Nat.le_succ s) (twistIndex E p g hg K hK hN hπ hπ' (s + 1)) =
       twistIndex E p g hg K hK hN hπ hπ' s :=
-  (existsUnique_coeff_one_one_all E p g hg K hK hN hπ hπ' s).unique
-    (CompatibleSystem.coeff_levelRed_ne_zero _ (Nat.le_succ s)
-      (coeff_twistIndex_ne_zero E p g hg K hK hN hπ hπ' (s + 1)) fun _ hm ↦
-        (existsUnique_coeff_one_one_all E p g hg K hK hN hπ hπ' (s + 1)).unique hm
-          (coeff_twistIndex_ne_zero E p g hg K hK hN hπ hπ' (s + 1)))
-    (coeff_twistIndex_ne_zero E p g hg K hK hN hπ hπ' s)
+  (isGaloisType_galoisSystem E p g hg K hK hN hπ hπ').levelRed_twistIndex s
 
-/-- Under the hypotheses of `LocalFieldReconstruction.existsUnique_coeff_one_one`, `galoisSystem`
+/-- Under the hypotheses of `LocalFieldReconstruction.isGaloisType_galoisSystem`, `galoisSystem`
 composed with the Frobenius system of the compatible family `twistIndex`. It is the paper's system
 $h_{K K'}$, the system $g'_{K K'}$ read in the chart of `K`
 ([Abrashkin 2010, §6][Abrashkin2010]). -/
@@ -552,7 +509,7 @@ def twistedSystem : CompatibleSystem (AlgebraicClosure E) p N0 :=
     (CompatibleSystem.frobeniusSystem (twistIndex E p g hg K hK hN hπ hπ')
       (levelRed_twistIndex E p g hg K hK hN hπ hπ'))
 
-/-- Under the hypotheses of `LocalFieldReconstruction.existsUnique_coeff_one_one`, the endomorphism
+/-- Under the hypotheses of `LocalFieldReconstruction.isGaloisType_galoisSystem`, the endomorphism
 of level `s` of `twistedSystem` is the transpose of
 `levelAut E p g hg K hK hN hπ hπ' s (twistIndex E p g hg K hK hN hπ hπ' s).val`, read in the chart
 of the level `s` of the tower of `K` ([Abrashkin 2010, §6][Abrashkin2010]). -/
@@ -566,7 +523,7 @@ theorem twistedSystem_toLinearMap (s : ℕ) :
     CompatibleSystem.frobeniusSystemNat_toLinearMap, ZMod.natCast_zmod_val]
   rfl
 
-/-- Under the hypotheses of `LocalFieldReconstruction.existsUnique_coeff_one_one`, the coefficient
+/-- Under the hypotheses of `LocalFieldReconstruction.isGaloisType_galoisSystem`, the coefficient
 of indices `a`, `b`, `n` of level `s` of `twistedSystem` is the coefficient of indices `a`, `b`,
 `n + twistIndex E p g hg K hK hN hπ hπ' s` of level `s` of `galoisSystem`
 ([Abrashkin 2010, Prop. 2.1 and §6][Abrashkin2010]). -/
@@ -574,62 +531,38 @@ theorem coeff_twistedSystem (s : ℕ) (a b : PrimeToPNat p) (n : ZMod (N0 * p ^ 
     (twistedSystem E p g hg K hK hN hπ hπ').coeff s a b n =
       (galoisSystem E p g hg K hK hN hπ
         (natCard_residueField_proPCorrespondingField_eq_pow E p g hg K hK hN) hπ').coeff s a b
-          (n + twistIndex E p g hg K hK hN hπ hπ' s) := by
-  let := ZMod.algebra (powFixedSubfield (AlgebraicClosure E) p (N0 * p ^ s)) p
-  have h := artinSchreierCoeff_comp_frobeniusDual p (natCard_powFixedSubfield p (N0 * p ^ s))
-    ((galoisSystem E p g hg K hK hN hπ
-      (natCard_residueField_proPCorrespondingField_eq_pow E p g hg K hK hN) hπ').toLinearMap s)
-    (twistIndex E p g hg K hK hN hπ hπ' s).val a b n
-  rw [ZMod.natCast_zmod_val] at h
-  exact congrArg Subtype.val h
+          (n + twistIndex E p g hg K hK hN hπ hπ' s) :=
+  (isGaloisType_galoisSystem E p g hg K hK hN hπ hπ').coeff_twistedSystem s a b n
 
-/-- Under the hypotheses of `LocalFieldReconstruction.existsUnique_coeff_one_one`, the coefficient
+/-- Under the hypotheses of `LocalFieldReconstruction.isGaloisType_galoisSystem`, the coefficient
 of indices `1`, `1`, `0` of every level of `twistedSystem` is nonzero
 ([Abrashkin 2010, §6][Abrashkin2010]). -/
 theorem coeff_twistedSystem_one_one_zero (s : ℕ) :
-    (twistedSystem E p g hg K hK hN hπ hπ').coeff s PrimeToPNat.one PrimeToPNat.one 0 ≠ 0 := by
-  rw [coeff_twistedSystem, zero_add]
-  exact coeff_twistIndex_ne_zero E p g hg K hK hN hπ hπ' s
+    (twistedSystem E p g hg K hK hN hπ hπ').coeff s PrimeToPNat.one PrimeToPNat.one 0 ≠ 0 :=
+  (isGaloisType_galoisSystem E p g hg K hK hN hπ hπ').coeff_twistedSystem_one_one_zero s
 
-/-- Under the hypotheses of `LocalFieldReconstruction.existsUnique_coeff_one_one`, at a level `s`
+/-- Under the hypotheses of `LocalFieldReconstruction.isGaloisType_galoisSystem`, at a level `s`
 with `3 ≤ N0 * p ^ s` (`hs`), `twistedSystem` is admissible below `p ^ (N0 * p ^ s - 2)`
 ([Abrashkin 2010, Prop. 5.6 and §6][Abrashkin2010]). -/
 theorem admissibleBelow_twistedSystem (s : ℕ) (hs : 3 ≤ N0 * p ^ s) :
     (twistedSystem E p g hg K hK hN hπ hπ').AdmissibleBelow s (p ^ (N0 * p ^ s - 2)) :=
-  ((levelAut_spec E p g hg K hK hN hπ hπ' s _ hs _
-    (twistedSystem_toLinearMap E p g hg K hK hN hπ hπ' s)).2
-      (coeff_twistedSystem_one_one_zero E p g hg K hK hN hπ hπ' s)).1
+  (isGaloisType_galoisSystem E p g hg K hK hN hπ hπ').admissibleBelow_twistedSystem s hs
 
-/-- Under the hypotheses of `LocalFieldReconstruction.existsUnique_coeff_one_one`, `twistedSystem`
+/-- Under the hypotheses of `LocalFieldReconstruction.isGaloisType_galoisSystem`, `twistedSystem`
 is eventually admissible: at every level `s` with `3 ≤ N0 * p ^ s` it is admissible below
 `p ^ (N0 * p ^ s - 2)`, which tends to infinity with `s`
 ([Abrashkin 2010, Prop. 5.6 and §6][Abrashkin2010]). -/
 theorem eventuallyAdmissible_twistedSystem :
-    (twistedSystem E p g hg K hK hN hπ hπ').EventuallyAdmissible := by
-  refine CompatibleSystem.EventuallyAdmissible.of_tendsto
-    (fun s ↦ if 3 ≤ N0 * p ^ s then p ^ (N0 * p ^ s - 2) else 1)
-    (tendsto_atTop.2 fun B ↦ eventually_atTop.2 ⟨B + 2, fun s hs ↦ ?_⟩) fun s ↦ ?_
-  · have h1 : s < p ^ s := Nat.lt_pow_self hp.out.one_lt
-    have h2 : p ^ s ≤ N0 * p ^ s := Nat.le_mul_of_pos_left _ (NeZero.pos N0)
-    have h3 : N0 * p ^ s - 2 < p ^ (N0 * p ^ s - 2) := Nat.lt_pow_self hp.out.one_lt
-    simp only [three_le_mul_pow p N0 (show 2 ≤ s by omega), ↓reduceIte]
-    omega
-  · split_ifs with h
-    · exact admissibleBelow_twistedSystem E p g hg K hK hN hπ hπ' s h
-    · refine CompatibleSystem.admissibleBelow_iff.2 fun a _ ha ↦ ?_
-      have := a.property.1
-      omega
+    (twistedSystem E p g hg K hK hN hπ hπ').EventuallyAdmissible :=
+  (isGaloisType_galoisSystem E p g hg K hK hN hπ hπ').eventuallyAdmissible_twistedSystem
 
-/-- Under the hypotheses of `LocalFieldReconstruction.existsUnique_coeff_one_one`, `twistedSystem`
+/-- Under the hypotheses of `LocalFieldReconstruction.isGaloisType_galoisSystem`, `twistedSystem`
 is injective and preserves the pole filtration at every level, as `galoisSystem` and the Frobenius
 systems do. -/
-theorem isFiltered_twistedSystem : (twistedSystem E p g hg K hK hN hπ hπ').IsFiltered := fun s ↦
-  ⟨((isFiltered_galoisSystem E p g hg K hK hN hπ _ hπ') s).1.comp
-      ((CompatibleSystem.isFiltered_frobeniusSystem _ _) s).1,
-    ((isFiltered_galoisSystem E p g hg K hK hN hπ _ hπ') s).2.comp
-      ((CompatibleSystem.isFiltered_frobeniusSystem _ _) s).2⟩
+theorem isFiltered_twistedSystem : (twistedSystem E p g hg K hK hN hπ hπ').IsFiltered :=
+  (isGaloisType_galoisSystem E p g hg K hK hN hπ hπ').isFiltered_twistedSystem
 
-/-- Under the hypotheses of `LocalFieldReconstruction.existsUnique_coeff_one_one`, at a level `s`
+/-- Under the hypotheses of `LocalFieldReconstruction.isGaloisType_galoisSystem`, at a level `s`
 with `3 ≤ N0 * p ^ s` (`hs`), there is a formal coordinate `ψ` over the level field whose analytic
 coefficients are the coefficients of index `0` of level `s` of `twistedSystem`, at the indices
 `a ≤ b` with `b < p ^ (N0 * p ^ s - 3)`: the system is analytic at the level
@@ -640,11 +573,10 @@ theorem exists_coeff_twistedSystem_eq_analyticCoeff (s : ℕ) (hs : 3 ≤ N0 * p
         (twistedSystem E p g hg K hK hN hπ hπ').coeff s a b 0 =
           ((analyticCoeff ψ.toPowerSeries a b :
             powFixedSubfield (AlgebraicClosure E) p (N0 * p ^ s)) : AlgebraicClosure E) :=
-  ((levelAut_spec E p g hg K hK hN hπ hπ' s _ hs _
-    (twistedSystem_toLinearMap E p g hg K hK hN hπ hπ' s)).2
-      (coeff_twistedSystem_one_one_zero E p g hg K hK hN hπ hπ' s)).2
+  (isGaloisType_galoisSystem E p g hg K hK hN hπ hπ').exists_coeff_twistedSystem_eq_analyticCoeff
+    s hs
 
-/-- Under the hypotheses of `LocalFieldReconstruction.existsUnique_coeff_one_one`, the automorphism
+/-- Under the hypotheses of `LocalFieldReconstruction.isGaloisType_galoisSystem`, the automorphism
 of the residue field `maximalPExtensionConstantField E p` of the maximal `p`-extension of `E` that
 raises the elements of the level field of every level `s` to the power
 `p ^ (twistIndex E p g hg K hK hN hπ hπ' s).val`. It is the paper's limit $\bar{n}_{K K'}$ of the
@@ -654,7 +586,7 @@ def twistAut : maximalPExtensionConstantField E p ≃+* maximalPExtensionConstan
   powTwistEquiv K p hN (twistIndex E p g hg K hK hN hπ hπ')
     (levelRed_twistIndex E p g hg K hK hN hπ hπ')
 
-/-- Under the hypotheses of `LocalFieldReconstruction.existsUnique_coeff_one_one`, `twistAut` raises
+/-- Under the hypotheses of `LocalFieldReconstruction.isGaloisType_galoisSystem`, `twistAut` raises
 an element `x` of the level field of the level `s` (`hx`) to the power
 `p ^ (twistIndex E p g hg K hK hN hπ hπ' s).val`, whatever the level `s` that contains `x`. -/
 theorem twistAut_apply_of_mem (s : ℕ) {x : maximalPExtensionConstantField E p}
@@ -663,7 +595,7 @@ theorem twistAut_apply_of_mem (s : ℕ) {x : maximalPExtensionConstantField E p}
       (x : AlgebraicClosure E) ^ p ^ (twistIndex E p g hg K hK hN hπ hπ' s).val :=
   coe_powTwist K p hN (levelRed_twistIndex E p g hg K hK hN hπ hπ') x hx
 
-/-- Under the hypotheses of `LocalFieldReconstruction.existsUnique_coeff_one_one`, the inverse of
+/-- Under the hypotheses of `LocalFieldReconstruction.isGaloisType_galoisSystem`, the inverse of
 `twistAut` raises an element `x` of the level field of the level `s` (`hx`) to the power
 `p ^ (-twistIndex E p g hg K hK hN hπ hπ' s).val`. -/
 theorem twistAut_symm_apply_of_mem (s : ℕ) {x : maximalPExtensionConstantField E p}
