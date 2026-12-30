@@ -9,9 +9,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+# A new push to a pull request cancels the run it supersedes; on `main`, every merge is checked.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
