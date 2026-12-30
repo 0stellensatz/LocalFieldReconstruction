@@ -1,4 +1,4 @@
-# Builds every module, the Challenge included. Comparator runs apart from this, daily on `main`
+# Builds every module, the Challenge included. Comparator runs apart from this, on the same events
 # (`comparator.yml`).
 name: Build
 

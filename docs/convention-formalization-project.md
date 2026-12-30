@@ -121,4 +121,4 @@ lake env lean <Repo>/Challenge.lean               # type-check a single file
 
 Without `lake exe cache get`, Lean compiles Mathlib from source, which takes hours, and without `lake cache get --package=TauCeti` it compiles Tau Ceti. A file importing Mathlib takes 2 to 3 GB of memory to elaborate.
 
-Comparator runs on Linux only (it sandboxes the build with `bwrap`, which needs Linux namespaces), so `lake comparator` is run by hand from the repo's root, not in CI and not on every change: before a target is counted as proved, and before a repo goes public or is posted to a registry. It builds the Challenge and Main itself.
+Comparator runs on Linux only (it sandboxes the build with `bwrap`, which needs Linux namespaces). CI runs `lake comparator` on every push to `main` and every pull request (`.github/workflows/comparator.yml`), as a check of its own beside the build, so a change that breaks a target or brings in an axiom shows on its pull request. On Linux it can also be run by hand from the repo's root. It builds the Challenge and Main itself.
