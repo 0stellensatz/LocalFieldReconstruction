@@ -95,7 +95,9 @@ jobs:
 
       # The sandboxed build reads no download cache, so Tau Ceti's outputs are restored into its
       # package first, for the modules imported here and what they import. Nothing of this package
-      # is built outside the sandbox.
+      # is built outside the sandbox. Before the Tau Ceti fork pin, the whole library was restored,
+      # which with the fork would compile all 375 modules downstream of its changed file:
+      #   lake build TauCeti
       - name: Get the Tau Ceti outputs
         run: |
           lake cache get --package=TauCeti
