@@ -1,71 +1,25 @@
 # Checks with Comparator that `Main.lean` proves what `Challenge.lean` states, for the targets in
-# `comparator.json`, with no axiom beyond the three it permits. Comparator takes over an hour, so
-# it runs daily on `main` rather than on every pull request, and by hand from the Actions tab
-# (Run workflow), on any branch.
-#
-# A scheduled run checks only a new commit: `decide` finds the last run whose `comparator` job ran.
-# If that run checked the commit now on `main` and passed, the check is skipped; if it failed, the
-# run fails at once, so that a skipped day never shows green over a failure. A run by hand always
-# checks.
+# `comparator.json`, with no axiom beyond the three it permits. It runs on the same events as the
+# build (`build.yml`), as a check of its own, and takes about half an hour.
 name: Comparator
 
 on:
-  schedule:
-    - cron: "37 18 * * *" # daily, 18:37 UTC
+  push:
+    branches: [main]
+  pull_request:
   workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 permissions:
   contents: read
-  actions: read
 
 jobs:
-  decide:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    outputs:
-      run: ${{ steps.decide.outputs.run }}
-    steps:
-      - id: decide
-        env:
-          GH_TOKEN: ${{ github.token }}
-          EVENT: ${{ github.event_name }}
-          SHA: ${{ github.sha }}
-        run: |
-          if [ "$EVENT" != schedule ]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          last_sha= last=
-          runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/comparator.yml/runs?branch=main&status=completed&per_page=50" \
-            --jq '.workflow_runs[] | "\(.id) \(.head_sha)"')
-          while read -r id sha; do
-            [ -n "$id" ] || continue
-            c=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs" \
-              --jq '.jobs[] | select(.name == "comparator") | .conclusion')
-            case "$c" in
-              success | failure) last_sha=$sha last=$c last_id=$id; break ;;
-            esac
-          done <<< "$runs"
-          if [ "$last_sha" != "$SHA" ]; then
-            echo "main is at $SHA; last checked: ${last_sha:-none}."
-            echo "run=true" >> "$GITHUB_OUTPUT"
-          elif [ "$last" = success ]; then
-            echo "Comparator accepted $SHA in run $last_id; nothing has changed since."
-            echo "run=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "::error::Comparator rejected $SHA in run $last_id, and main has not changed since. Run this workflow by hand to check again."
-            exit 1
-          fi
-
   comparator:
-    needs: decide
-    if: needs.decide.outputs.run == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 300
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
 
@@ -103,23 +57,5 @@ jobs:
             LocalFieldReconstruction | awk '{print "+" $NF}' | sort -u)
           lake build $mods
 
-      # The kernel replays every declaration the targets depend on, much of Mathlib among them,
-      # in one process: the image's small swap file is replaced by one of 24 GB, so that it does not
-      # exhaust the runner's 16 GB, and the memory it uses is logged every two minutes.
-      - name: Add swap
-        run: |
-          free -h
-          sudo swapoff -a
-          sudo rm -f /swapfile
-          sudo fallocate -l 24G /swapfile
-          sudo chmod 600 /swapfile
-          sudo mkswap /swapfile
-          sudo swapon /swapfile
-          free -h
-
       - name: Comparator
-        run: |
-          (while sleep 120; do
-            free -m | awk '/^Mem:/ {m = $3} /^Swap:/ {s = $3} END {print "memory: " m " MiB, swap: " s " MiB"}'
-          done) &
-          lake comparator
+        run: lake comparator

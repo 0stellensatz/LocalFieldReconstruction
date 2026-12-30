@@ -89,9 +89,9 @@ with `bwrap`:
 lake comparator
 ```
 
-CI runs it daily on `main` (`.github/workflows/comparator.yml`), skipping a day when `main` has
-not changed since its last check, and by hand from the Actions tab, on any branch. Pull requests
-are built (`.github/workflows/build.yml`).
+CI runs it on every push to `main` and every pull request (`.github/workflows/comparator.yml`), in
+about half an hour, as a check apart from the build (`.github/workflows/build.yml`). Both can also
+be run by hand from the Actions tab, on any branch.
 
 ## License
 
