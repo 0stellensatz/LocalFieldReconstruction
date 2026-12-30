@@ -94,6 +94,7 @@ public import LocalFieldReconstruction.EqualChar.Reduction.Compatibility
 public import LocalFieldReconstruction.EqualChar.Reduction.Gluing
 public import LocalFieldReconstruction.EqualChar.Reduction.MaximalPExtensionTransport
 public import LocalFieldReconstruction.EqualChar.Reduction.Rigidity
+public import LocalFieldReconstruction.EqualChar.Solvable.ClassTwoQuotient
 public import LocalFieldReconstruction.LaurentSeries.ArtinSchreierRigidity
 public import LocalFieldReconstruction.LaurentSeries.CartierIdentity
 public import LocalFieldReconstruction.LaurentSeries.ResidueTrace
