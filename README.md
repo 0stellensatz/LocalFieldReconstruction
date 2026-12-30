@@ -4,10 +4,11 @@ Lean 4 statements, over [Mathlib](https://github.com/leanprover-community/mathli
 [Tau Ceti](https://github.com/TauCetiProject/TauCeti), on the anabelian reconstruction of
 nonarchimedean local fields.
 
-**Status: draft.** The targets are stated; six are proved, and checked by Comparator in CI (see
+**Status: draft.** The targets are stated; seven are proved, and checked by Comparator in CI (see
 *Checking with Comparator*): Abrashkin's theorem, for absolute Galois groups and for maximal
-pro-`p` quotients, in both characteristics, and, for maximal pro-`p` quotients, the theorem in
-either characteristic and the isomorphism of the fields it gives.
+pro-`p` quotients, in both characteristics; for maximal pro-`p` quotients, the theorem in either
+characteristic and the isomorphism of the fields it gives; and the strong `m`-step solvable theorem
+in positive characteristic, with a loss of two levels.
 
 ## Layout
 
@@ -43,6 +44,10 @@ either characteristic and the isomorphism of the fields it gives.
   - `RamificationIdeal/`: the explicit description of the ramification ideals, Theorem B (§4);
   - `MagnusAutomorphism/`: automorphisms of Abrashkin's algebra preserving the explicit ideals (§5);
   - `ProP/`: the theorem for maximal pro-`p` quotients (§6).
+  - `Solvable/`: the strong `m`-step solvable theorem, by the same method applied to the
+    class-two quotients of the finite levels: their filtrations and transposes, the realization of
+    their filtered automorphisms on Abrashkin's algebra, the normalizing family of the compatible
+    system of the levels, its equivariance, and the gluing by compactness.
 - `LocalFieldReconstruction/MixedChar/`: the proof of Abrashkin's theorem in characteristic `0`
   (§7), through the field of norms of Wintenberger, *Le corps des normes de certaines extensions
   infinies de corps locaux; applications* (1983):

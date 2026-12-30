@@ -7,7 +7,8 @@
         "LocalFieldReconstruction.GaloisProP.exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero",
         "LocalFieldReconstruction.GaloisProP.exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero",
         "LocalFieldReconstruction.GaloisProP.exists_ringEquiv_eq_conjugate",
-        "LocalFieldReconstruction.GaloisProP.nonempty_ringEquiv"
+        "LocalFieldReconstruction.GaloisProP.nonempty_ringEquiv",
+        "LocalFieldReconstruction.StrongMStepSolvable.exists_ringEquiv_eq_conjugate_of_isFiltered_of_ringChar_ne_zero"
     ],
     "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
 }

@@ -4,6 +4,7 @@ public import Mathlib
 public import TauCeti.NumberTheory.LocalField.Herbrand.AbsoluteFiltration
 public import LocalFieldReconstruction.Basic
 public import LocalFieldReconstruction.EqualChar.ProP.Theorem
+public import LocalFieldReconstruction.EqualChar.Solvable.Theorem
 public import LocalFieldReconstruction.MixedChar.ProP
 
 /-!
@@ -639,7 +640,11 @@ variable (m : ℕ) (K₀ K₁ : Type)
 filtered isomorphism `α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3)`, from an
 equicharacteristic local field `K₀`, is induced by an isomorphism `θ` of algebraic closures
 extending a field isomorphism `f : K₀ ≃+* K₁`: whenever `α` maps the image of `σ` to that of `τ`,
-`conjugate hθ σ` and `τ` have the same image at level `m + 1`. -/
+`conjugate hθ σ` and `τ` have the same image at level `m + 1`. The proof applies Abrashkin's
+method to the class-two quotients of the finite levels: the results on one field give, for each
+finite Galois extension fixed at level `m + 1`, an isomorphism onto its corresponding field that is
+equivariant with respect to `α`, and these glue by compactness
+([Abrashkin 2010, §§3, 5, 6][Abrashkin2010]). -/
 theorem exists_ringEquiv_eq_conjugate_of_isFiltered_of_ringChar_ne_zero (h₀ : ringChar K₀ ≠ 0)
     (α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3))
     (hα : ∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 ≤ (v : ℝ) →
@@ -652,7 +657,7 @@ theorem exists_ringEquiv_eq_conjugate_of_isFiltered_of_ringChar_ne_zero (h₀ : 
           α (QuotientGroup.mk σ) = QuotientGroup.mk τ →
             (QuotientGroup.mk (conjugate hθ σ) : SolvableQuotient K₁ (m + 1)) =
               QuotientGroup.mk τ :=
-  sorry
+  strongSolvableTheorem m K₀ K₁ h₀ α hα
 
 /-- The isomorphism `SolvableQuotient K₀ (m + 1) ≃ₜ* SolvableQuotient K₁ (m + 1)` induced by a
 filtered isomorphism `α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3)`, between

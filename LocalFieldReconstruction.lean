@@ -107,6 +107,7 @@ public import LocalFieldReconstruction.EqualChar.Solvable.Compactness
 public import LocalFieldReconstruction.EqualChar.Solvable.Correspondence
 public import LocalFieldReconstruction.EqualChar.Solvable.Normalizing
 public import LocalFieldReconstruction.EqualChar.Solvable.Reduction
+public import LocalFieldReconstruction.EqualChar.Solvable.Theorem
 public import LocalFieldReconstruction.LaurentSeries.ArtinSchreierRigidity
 public import LocalFieldReconstruction.LaurentSeries.CartierIdentity
 public import LocalFieldReconstruction.LaurentSeries.ResidueTrace
