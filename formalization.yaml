@@ -62,7 +62,7 @@ classification:
   msc2020: ["11S20", "11S15"]
 
 status:
-  scope: "Draft: the targets are stated in Challenge.lean; six have proofs, not yet checked by Comparator, which is to run in CI: Abrashkin's theorem for the absolute Galois groups and for the maximal pro-p quotients, in positive characteristic and in characteristic 0, the latter through the field of norms, and, for the maximal pro-p quotients, the theorem in either characteristic and the isomorphism of the fields it gives."
+  scope: "Draft: the targets are stated in Challenge.lean; six are proved, and checked by Comparator in CI: Abrashkin's theorem for the absolute Galois groups and for the maximal pro-p quotients, in positive characteristic and in characteristic 0, the latter through the field of norms, and, for the maximal pro-p quotients, the theorem in either characteristic and the isomorphism of the fields it gives."
   sorry_count: 7
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
