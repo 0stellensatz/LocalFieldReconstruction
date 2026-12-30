@@ -105,6 +105,7 @@ public import LocalFieldReconstruction.EqualChar.Solvable.ClassTwoRestriction
 public import LocalFieldReconstruction.EqualChar.Solvable.ClassTwoSystem
 public import LocalFieldReconstruction.EqualChar.Solvable.Compactness
 public import LocalFieldReconstruction.EqualChar.Solvable.Correspondence
+public import LocalFieldReconstruction.EqualChar.Solvable.Normalizing
 public import LocalFieldReconstruction.EqualChar.Solvable.Reduction
 public import LocalFieldReconstruction.LaurentSeries.ArtinSchreierRigidity
 public import LocalFieldReconstruction.LaurentSeries.CartierIdentity
