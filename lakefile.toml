@@ -23,7 +23,7 @@ rev = "v4.38.0-rc2"
 [[require]]
 name = "TauCeti"
 git = "https://github.com/0stellensatz/TauCeti"
-rev = "v4.38.0-rc2+lfr1"
+rev = "v4.38.0-rc2+lfr2"
 
 [[lean_lib]]
 name = "LocalFieldReconstruction"
