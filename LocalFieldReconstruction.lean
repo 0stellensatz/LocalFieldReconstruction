@@ -152,6 +152,7 @@ public import LocalFieldReconstruction.Ramification.HerbrandExamples
 public import LocalFieldReconstruction.Ramification.HerbrandUpper
 public import LocalFieldReconstruction.Ramification.Inertia
 public import LocalFieldReconstruction.Ramification.LowerIndex
+public import LocalFieldReconstruction.Shifts
 public import LocalFieldReconstruction.WittVector.CharP
 public import LocalFieldReconstruction.WittVector.FiniteField
 public import LocalFieldReconstruction.WittVector.LaurentSeries

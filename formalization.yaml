@@ -19,7 +19,7 @@ sources:
     type: "article"
     location: "Thms. 1.4, 1.5"
     relationship: "formalizes"
-    note: "Thm. 1.4 is stated, and Thm. 1.5 as its existence part, the uniqueness in (i) and (ii) not being a target; the reconstruction target in equal characteristic is the counterpart of Thm. 1.5."
+    note: "Thm. 1.4 is stated, and Thm. 1.5 as its existence part; its consequence that the image of eta^(m+1) is that of the filtered outer automorphisms at level m + 3 is stated for K_0 = K_1; the uniqueness in (ii) gives, for K_0 = K_1, the injectivity of eta^1, which is stated from local class field theory in both characteristics, and the uniqueness in (i) is not a target; the reconstruction target in equal characteristic is the counterpart of Thm. 1.5."
     author_endorsement: "participated"
   - title: "A version of the Grothendieck conjecture for p-adic local fields"
     authors: ["Shinichi Mochizuki"]
@@ -27,7 +27,7 @@ sources:
     type: "article"
     location: "Thm. 4.2"
     relationship: "formalizes"
-    note: "The surjectivity is stated; the injectivity is not a target."
+    note: "The surjectivity is stated, and restated as that of eta^infinity; the injectivity is stated, for K_0 = K_1, as that of eta^infinity, proved from that of eta^1."
   - title: "Modified proof of a local analogue of the Grothendieck conjecture"
     authors: ["Victor A. Abrashkin"]
     id: "J. Théor. Nombres Bordeaux 22 (2010), no. 1, 1–50"
@@ -63,7 +63,7 @@ classification:
 
 status:
   scope: "Draft: the targets are stated in Challenge.lean; six have proofs, not yet checked by Comparator, which is to run in CI: Abrashkin's theorem for the absolute Galois groups and for the maximal pro-p quotients, in positive characteristic and in characteristic 0, the latter through the field of norms, and, for the maximal pro-p quotients, the theorem in either characteristic and the isomorphism of the fields it gives."
-  sorry_count: 7
+  sorry_count: 17
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:

@@ -15,6 +15,7 @@ theorem in either characteristic and the isomorphism of the fields it gives.
   each `sorry`, without documentation. This is the file to read against the literature.
 - `LocalFieldReconstruction/Main.lean`: the targets, documented; those not yet proved are `sorry`.
 - `LocalFieldReconstruction/Basic.lean`: the definitions the targets are stated over.
+- `LocalFieldReconstruction/Shifts.lean`: an arithmetic lemma, proved.
 - Subjects shared by the targets, under `LocalFieldReconstruction/`:
   - `LocalField/`: local fields of characteristic `p` as Laurent series fields, `p`-bases, the
     field of constants, field isomorphisms of local fields, and local fields of characteristic `0`

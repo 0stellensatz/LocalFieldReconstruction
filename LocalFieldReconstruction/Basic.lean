@@ -9,8 +9,9 @@ public import TauCeti.NumberTheory.LocalField.Herbrand.AbsoluteFiltration
 The objects the statements of this repository are made over: the maximal `m`-step solvable quotient
 `SolvableQuotient K m` of the absolute Galois group `Field.absoluteGaloisGroup K` of a
 nonarchimedean local field `K`, with the image `solvableFiltration K m v` of the upper ramification
-filtration; the isomorphisms between two of them that preserve it; and the maximal pro-`p` quotient
-`ProPQuotient K p`, with its filtration `proPFiltration K p v`.
+filtration; the isomorphisms between two of them that preserve it; the map ηᵐ from field
+isomorphisms to their classes; and the maximal pro-`p` quotient `ProPQuotient K p`, with its
+filtration `proPFiltration K p v`.
 
 ## Main definitions
 
@@ -24,11 +25,26 @@ filtration; the isomorphisms between two of them that preserve it; and the maxim
   `α : SolvableQuotient K₀ m ≃ₜ* SolvableQuotient K₁ m` is filtered when it maps
   `solvableFiltration K₀ m v` onto `solvableFiltration K₁ m v` for every `v` with `0 ≤ (v : ℝ)`, the
   same `v` on both sides; the statements spell this condition out where they ask it.
-* `conjugate hθ σ`: the conjugate of `σ` by an isomorphism `θ` of algebraic closures extending a
-  field isomorphism `f`, as `hθ` says.
+* `IsInner α`: an automorphism of `SolvableQuotient K m` that is conjugation by an element.
+* `InducesIdentityAt α r`: the automorphism `α` of `SolvableQuotient K n` induces the identity on
+  `SolvableQuotient K r`.
+* `conjugate hθ σ` and `IsGeometric α`: the conjugate of `σ` by an isomorphism `θ` of algebraic
+  closures extending a field isomorphism `f`, as `hθ` says, and the statement that `α` is induced by
+  these conjugates for some `f`; that is, that the class of `α` is geometric.
+* `SolvableEtaSurjective K m` and `SolvableEtaInjective K m`: the two halves of the bijectivity of
+  ηᵐ, from the field automorphisms of `K` to the filtered automorphisms of `SolvableQuotient K m`
+  modulo inner ones.
+* `AbsoluteEtaSurjective K` and `AbsoluteEtaInjective K`: the same for η^∞, the map with no quotient
+  taken, to the filtered automorphisms of the absolute Galois group modulo inner ones.
 * `proPKernel K p`, `ProPQuotient K p`, `proPFiltration K p v`: the kernel of the maximal pro-`p`
   quotient of the absolute Galois group, the quotient, the Galois group of the maximal `p`-extension
   of `K`, and the image of the upper ramification filtration in it.
+
+## Main statements
+
+* `exists_isFiltered_eq_conjugate`: conjugation by an isomorphism of algebraic closures extending a
+  field isomorphism induces a filtered isomorphism at every level; that is, ηᵐ lands in the filtered
+  classes.
 
 ## Implementation notes
 
@@ -56,6 +72,26 @@ filtration; the isomorphisms between two of them that preserve it; and the maxim
 * A continuous group isomorphism of the profinite groups `SolvableQuotient K m` is a
   `ContinuousMulEquiv`: a continuous bijection between compact Hausdorff spaces has a continuous
   inverse.
+* `InducesIdentityAt` does not form the induced automorphism: a continuous automorphism of
+  `SolvableQuotient K n` preserves each closed derived subgroup, and the induced map is the identity
+  exactly when `σ` and `τ` have the same image whenever `α` maps the image of `σ` to that of `τ`.
+* The filtered outer isomorphisms and ηᵐ are not formed as quotients. The class ηᵐ (f) consists
+  exactly of the isomorphisms of the quotients at level `m` induced by `conjugate hθ`, for the
+  isomorphisms `θ` of algebraic closures extending `f`: two extensions differ by an element of
+  `Field.absoluteGaloisGroup K₁`, which acts on `SolvableQuotient K₁ m` as an inner automorphism,
+  and every inner automorphism arises so. An isomorphism of the maximal `m`-step solvable extensions
+  extending `f` extends in turn to the algebraic closures, and such an extension restricts to one,
+  so the question's extensions to the maximal `m`-step solvable extensions give the same class.
+  Hence the class of `α` is geometric exactly when `IsGeometric α` holds, and ηᵐ (f) = ηᵐ (f′)
+  exactly when some extensions of `f` and `f'` induce the same isomorphism of the quotients, which
+  is how `SolvableEtaInjective` reads it. η^∞ is read the same way, by `AbsoluteEtaSurjective` and
+  `AbsoluteEtaInjective`, with `conjugate hθ` itself in place of the isomorphism it induces at level
+  `m`, and the filtration asked at the same `v`, `0 ≤ (v : ℝ)`.
+* ηᵐ and η^∞ are stated for one field `K`, not for two, `K₀` and `K₁`, as the question has them.
+  Nothing of interest is lost. If `K₀` and `K₁` are not isomorphic, ηᵐ has an empty domain: it is
+  injective, and it is not surjective as soon as there is a filtered isomorphism
+  `SolvableQuotient K₀ m ≃ₜ* SolvableQuotient K₁ m`. If they are, a field isomorphism `K₀ ≃+* K₁`
+  carries the statements for `K₀` to those for `K₁`.
 * That `θ` maps `K₀` onto `K₁` is stated as the existence of `f : K₀ ≃+* K₁` with
   `θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a)` for every `a`.
 * No field isomorphism `f : K₀ ≃+* K₁` is asked to be continuous, though some of the sources ask it:
@@ -184,6 +220,19 @@ noncomputable def solvableFiltration (K : Type*) [Field K] [ValuativeRel K] [Top
     Subgroup (SolvableQuotient K m) :=
   (TauCeti.localAbsoluteUpperRamificationGroup K v).map (QuotientGroup.mk' (closedDerived K m))
 
+/-- `α` is inner: conjugation by an element `g` of `SolvableQuotient K m`. -/
+def IsInner {K : Type*} [Field K] {m : ℕ}
+    (α : SolvableQuotient K m ≃ₜ* SolvableQuotient K m) : Prop :=
+  ∃ g : SolvableQuotient K m, ∀ x, α x = g * x * g⁻¹
+
+/-- The automorphism that `α` of `SolvableQuotient K n` induces on `SolvableQuotient K r` is the
+identity: whenever `α` maps the image of `σ` to that of `τ`, `σ` and `τ` have the same image in
+`SolvableQuotient K r`. -/
+def InducesIdentityAt {K : Type*} [Field K] {n : ℕ}
+    (α : SolvableQuotient K n ≃ₜ* SolvableQuotient K n) (r : ℕ) : Prop :=
+  ∀ σ τ : Field.absoluteGaloisGroup K, α (QuotientGroup.mk σ) = QuotientGroup.mk τ →
+    (QuotientGroup.mk σ : SolvableQuotient K r) = QuotientGroup.mk τ
+
 /-- An element `σ` of `Field.absoluteGaloisGroup K`, as the automorphism of `AlgebraicClosure K`
 over `K` that it is. -/
 def galoisAut {K : Type*} [Field K] (σ : Field.absoluteGaloisGroup K) :
@@ -202,6 +251,79 @@ noncomputable def conjugate {K₀ K₁ : Type*} [Field K₀] [Field K₁] {f : K
     rw [RingEquiv.apply_symm_apply] at h
     simp only [RingEquiv.trans_apply, AlgEquiv.coe_toRingEquiv]
     rw [← h, RingEquiv.symm_apply_apply, AlgEquiv.commutes]
+
+/-- The class of `α : SolvableQuotient K₀ m ≃ₜ* SolvableQuotient K₁ m` is geometric: `α` maps the
+image of each `σ` to that of `conjugate hθ σ`, for an isomorphism `θ` of algebraic closures
+extending a field isomorphism `f : K₀ ≃+* K₁`, so that its class is ηᵐ (f). -/
+def IsGeometric {K₀ K₁ : Type*} [Field K₀] [Field K₁] {m : ℕ}
+    (α : SolvableQuotient K₀ m ≃ₜ* SolvableQuotient K₁ m) : Prop :=
+  ∃ f : K₀ ≃+* K₁, ∃ θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁,
+    ∃ hθ : ∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a),
+      ∀ σ : Field.absoluteGaloisGroup K₀,
+        α (QuotientGroup.mk σ) = QuotientGroup.mk (conjugate hθ σ)
+
+/-- Conjugation by an isomorphism `θ` of algebraic closures extending a field isomorphism
+`f : K₀ ≃+* K₁`, as `hθ` says, induces at every level `n` a filtered isomorphism
+`β : SolvableQuotient K₀ n ≃ₜ* SolvableQuotient K₁ n`, mapping the image of each `σ` to that of
+`conjugate hθ σ`. -/
+theorem exists_isFiltered_eq_conjugate {K₀ K₁ : Type*} [Field K₀] [ValuativeRel K₀]
+    [TopologicalSpace K₀] [IsNonarchimedeanLocalField K₀] [Field K₁] [ValuativeRel K₁]
+    [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁] {f : K₀ ≃+* K₁}
+    {θ : AlgebraicClosure K₀ ≃+* AlgebraicClosure K₁}
+    (hθ : ∀ a : K₀, θ (algebraMap K₀ _ a) = algebraMap K₁ _ (f a)) (n : ℕ) :
+    ∃ β : SolvableQuotient K₀ n ≃ₜ* SolvableQuotient K₁ n,
+      (∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 ≤ (v : ℝ) →
+        (solvableFiltration K₀ n v).map (β : SolvableQuotient K₀ n →* SolvableQuotient K₁ n) =
+          solvableFiltration K₁ n v) ∧
+      ∀ σ : Field.absoluteGaloisGroup K₀,
+        β (QuotientGroup.mk σ) = QuotientGroup.mk (conjugate hθ σ) :=
+  sorry
+
+/-- ηᵐ, from field automorphisms `K ≃+* K` to filtered automorphisms
+`SolvableQuotient K m ≃ₜ* SolvableQuotient K m` modulo inner ones, is surjective: every filtered
+automorphism has a geometric class. -/
+def SolvableEtaSurjective (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
+    [IsNonarchimedeanLocalField K] (m : ℕ) : Prop :=
+  ∀ α : SolvableQuotient K m ≃ₜ* SolvableQuotient K m,
+    (∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 ≤ (v : ℝ) →
+      (solvableFiltration K m v).map (α : SolvableQuotient K m →* SolvableQuotient K m) =
+        solvableFiltration K m v) →
+      IsGeometric α
+
+/-- ηᵐ is injective: field automorphisms `f f' : K ≃+* K` with the same class, that is, with
+extensions `θ`, `θ'` inducing the same automorphism of the quotient at level `m`, are equal. -/
+def SolvableEtaInjective (K : Type*) [Field K] (m : ℕ) : Prop :=
+  ∀ (f f' : K ≃+* K) (θ θ' : AlgebraicClosure K ≃+* AlgebraicClosure K)
+      (hθ : ∀ a : K, θ (algebraMap K _ a) = algebraMap K _ (f a))
+      (hθ' : ∀ a : K, θ' (algebraMap K _ a) = algebraMap K _ (f' a)),
+      (∀ σ : Field.absoluteGaloisGroup K,
+        (QuotientGroup.mk (conjugate hθ σ) : SolvableQuotient K m) =
+          QuotientGroup.mk (conjugate hθ' σ)) →
+        f = f'
+
+/-- η^∞, from field automorphisms `K ≃+* K` to filtered automorphisms
+`Field.absoluteGaloisGroup K ≃ₜ* Field.absoluteGaloisGroup K` modulo inner ones, is surjective:
+every filtered automorphism is conjugation by an automorphism `θ` of the algebraic closure extending
+a field automorphism `f : K ≃+* K`. -/
+def AbsoluteEtaSurjective (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
+    [IsNonarchimedeanLocalField K] : Prop :=
+  ∀ α : Field.absoluteGaloisGroup K ≃ₜ* Field.absoluteGaloisGroup K,
+    (∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 ≤ (v : ℝ) →
+      (TauCeti.localAbsoluteUpperRamificationGroup K v).map
+          (α : Field.absoluteGaloisGroup K →* Field.absoluteGaloisGroup K) =
+        TauCeti.localAbsoluteUpperRamificationGroup K v) →
+      ∃ f : K ≃+* K, ∃ θ : AlgebraicClosure K ≃+* AlgebraicClosure K,
+        ∃ hθ : ∀ a : K, θ (algebraMap K _ a) = algebraMap K _ (f a),
+          ∀ σ, α σ = conjugate hθ σ
+
+/-- η^∞ is injective: field automorphisms `f f' : K ≃+* K` with extensions `θ`, `θ'` to the
+algebraic closure that conjugate alike are equal. -/
+def AbsoluteEtaInjective (K : Type*) [Field K] : Prop :=
+  ∀ (f f' : K ≃+* K) (θ θ' : AlgebraicClosure K ≃+* AlgebraicClosure K)
+      (hθ : ∀ a : K, θ (algebraMap K _ a) = algebraMap K _ (f a))
+      (hθ' : ∀ a : K, θ' (algebraMap K _ a) = algebraMap K _ (f' a)),
+      (∀ σ : Field.absoluteGaloisGroup K, conjugate hθ σ = conjugate hθ' σ) →
+        f = f'
 
 /-- The kernel of the maximal pro-`p` quotient of `Field.absoluteGaloisGroup K`: the intersection of
 its open normal subgroups with quotient a `p`-group. -/
