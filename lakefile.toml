@@ -16,10 +16,14 @@ name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.38.0-rc2"
 
+# For now, a fork of Tau Ceti `v4.38.0-rc2` with one proof changed: the kernel takes over 14 GB to
+# check `exists_relBrInfl_eq_layerInv_eq` from an export, so `lake comparator` cannot finish on a
+# 16 GB runner (TauCetiProject/TauCeti#75050). Back to TauCetiProject/TauCeti at the first release
+# with a fix.
 [[require]]
 name = "TauCeti"
-git = "https://github.com/TauCetiProject/TauCeti"
-rev = "v4.38.0-rc2"
+git = "https://github.com/0stellensatz/TauCeti"
+rev = "v4.38.0-rc2+lfr1"
 
 [[lean_lib]]
 name = "LocalFieldReconstruction"

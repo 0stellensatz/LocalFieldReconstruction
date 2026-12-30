@@ -72,6 +72,11 @@ lake build                             # every module, the Challenge included
 Without the first two steps, `lake build` compiles Mathlib and the Tau Ceti modules imported here
 from source, which takes hours.
 
+For now Tau Ceti comes from a fork of its `v4.38.0-rc2` release with one proof changed, so that
+Comparator's kernel check fits on a standard runner (see `lakefile.toml`). The cache holds only the
+release's outputs, so `lake build` compiles the Tau Ceti modules that depend on the changed file,
+about 20 of those imported here.
+
 ## Checking with Comparator
 
 `lake comparator`, part of Lake since Lean v4.35, checks that `LocalFieldReconstruction/Main.lean`
