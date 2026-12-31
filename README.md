@@ -4,11 +4,12 @@ Lean 4 statements, over [Mathlib](https://github.com/leanprover-community/mathli
 [Tau Ceti](https://github.com/TauCetiProject/TauCeti), on the anabelian reconstruction of
 nonarchimedean local fields.
 
-**Status: draft.** The targets are stated; seven are proved, and checked by Comparator in CI (see
+**Status: draft.** The targets are stated; eight are proved, and checked by Comparator in CI (see
 *Checking with Comparator*): Abrashkin's theorem, for absolute Galois groups and for maximal
 pro-`p` quotients, in both characteristics; for maximal pro-`p` quotients, the theorem in either
-characteristic and the isomorphism of the fields it gives; and the strong `m`-step solvable theorem
-in positive characteristic, with a loss of two levels.
+characteristic and the isomorphism of the fields it gives; in positive characteristic, the
+determination of the field by its abelianization; and the strong `m`-step solvable theorem in
+positive characteristic, with a loss of two levels.
 
 ## Layout
 

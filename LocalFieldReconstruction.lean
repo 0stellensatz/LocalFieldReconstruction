@@ -99,6 +99,7 @@ public import LocalFieldReconstruction.EqualChar.Reduction.Compatibility
 public import LocalFieldReconstruction.EqualChar.Reduction.Gluing
 public import LocalFieldReconstruction.EqualChar.Reduction.MaximalPExtensionTransport
 public import LocalFieldReconstruction.EqualChar.Reduction.Rigidity
+public import LocalFieldReconstruction.EqualChar.Solvable.Abelianization
 public import LocalFieldReconstruction.EqualChar.Solvable.ClassTwoQuotient
 public import LocalFieldReconstruction.EqualChar.Solvable.ClassTwoRealization
 public import LocalFieldReconstruction.EqualChar.Solvable.ClassTwoRestriction
@@ -121,6 +122,7 @@ public import LocalFieldReconstruction.LocalField.PBasis
 public import LocalFieldReconstruction.LocalField.PadicStructure
 public import LocalFieldReconstruction.LocalField.PadicStructure.Norm
 public import LocalFieldReconstruction.LocalField.ResidueCard
+public import LocalFieldReconstruction.LocalField.TameCharacter
 public import LocalFieldReconstruction.Main
 public import LocalFieldReconstruction.MixedChar.Characteristic
 public import LocalFieldReconstruction.MixedChar.ClassFieldTower

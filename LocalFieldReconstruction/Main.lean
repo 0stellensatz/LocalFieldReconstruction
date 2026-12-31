@@ -4,6 +4,7 @@ public import Mathlib
 public import TauCeti.NumberTheory.LocalField.Herbrand.AbsoluteFiltration
 public import LocalFieldReconstruction.Basic
 public import LocalFieldReconstruction.EqualChar.ProP.Theorem
+public import LocalFieldReconstruction.EqualChar.Solvable.Abelianization
 public import LocalFieldReconstruction.EqualChar.Solvable.Theorem
 public import LocalFieldReconstruction.MixedChar.ProP
 
@@ -460,11 +461,15 @@ Implementation notes:
   does not ask it.
 * In equal characteristic, the abelianization of a local field with residue field of q elements is
   Ẑ × 𝔽_qˣ × U¹, the profinite completion of `K₀ˣ` by the reciprocity map, with the principal units
-  U¹ torsion-free, so its torsion is 𝔽_qˣ, of order q - 1, and `α` determines q. A complete
-  discretely valued field of the characteristic of its perfect residue field k is isomorphic to
-  k((T)) ([Serre 1979, Chap. II, §4, Thm. 2][Serre1979]), so `K₀` and `K₁` are both 𝔽_q((T)). In
-  mixed characteristic the abelianization does not determine the field, even with its filtration,
-  which is why level `2` is asked there.
+  U¹ torsion-free, so its torsion is 𝔽_qˣ, of order q - 1, and `α` determines q. The proof reads q
+  off `α` without the reciprocity map: for n prime to p, the continuous characters with values in
+  ℤ/n factor through the tame quotient, presented by σ, τ and `σ⁻¹ τ σ = τ ^ q`, and are n * n
+  exactly when n divides q - 1
+  (`LocalFieldReconstruction.natCard_continuousMonoidHom_eq_mul_self_iff`). A complete discretely
+  valued field of the characteristic of its perfect residue field k is isomorphic to k((T))
+  ([Serre 1979, Chap. II, §4, Thm. 2][Serre1979]), so `K₀` and `K₁` are both 𝔽_q((T)). In mixed
+  characteristic the abelianization does not determine the field, even with its filtration, which is
+  why level `2` is asked there.
 * `exists_isFiltered_not_nonempty_ringEquiv` follows from the structure of the principal units U¹ of
   a mixed-characteristic local field `K` as a filtered ℤ_p-module: when `K` has no primitive pth
   root of unity, U¹ is the free filtered module determined by the residue degree and the absolute
@@ -491,11 +496,12 @@ variable (K₀ K₁ : Type)
     [Field K₁] [ValuativeRel K₁] [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁]
 
 /-- An equicharacteristic local field `K₀` and a local field `K₁` with an isomorphism
-`SolvableQuotient K₀ 1 ≃ₜ* SolvableQuotient K₁ 1` are isomorphic. -/
+`SolvableQuotient K₀ 1 ≃ₜ* SolvableQuotient K₁ 1` are isomorphic: the case `m = 1` of
+`LocalFieldReconstruction.nonempty_ringEquiv_of_continuousMulEquiv_solvableQuotient`. -/
 theorem nonempty_ringEquiv_of_ringChar_ne_zero (h₀ : ringChar K₀ ≠ 0)
     (α : SolvableQuotient K₀ 1 ≃ₜ* SolvableQuotient K₁ 1) :
     Nonempty (K₀ ≃+* K₁) :=
-  sorry
+  nonempty_ringEquiv_of_continuousMulEquiv_solvableQuotient h₀ le_rfl α
 
 /-- There are mixed-characteristic local fields `K₀`, `K₁` with a filtered isomorphism
 `SolvableQuotient K₀ 1 ≃ₜ* SolvableQuotient K₁ 1` that are not isomorphic: in mixed characteristic
