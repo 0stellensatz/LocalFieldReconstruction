@@ -4,11 +4,12 @@ Lean 4 statements, over [Mathlib](https://github.com/leanprover-community/mathli
 [Tau Ceti](https://github.com/TauCetiProject/TauCeti), on the anabelian reconstruction of
 nonarchimedean local fields.
 
-**Status: draft.** The targets are stated; seven are proved, and checked by Comparator in CI (see
+**Status: draft.** The targets are stated; eight are proved, and checked by Comparator in CI (see
 *Checking with Comparator*): Abrashkin's theorem, for absolute Galois groups and for maximal
 pro-`p` quotients, in both characteristics; for maximal pro-`p` quotients, the theorem in either
-characteristic and the isomorphism of the fields it gives; and the strong `m`-step solvable theorem
-in positive characteristic, with a loss of two levels.
+characteristic and the isomorphism of the fields it gives; the strong `m`-step solvable theorem
+in positive characteristic, with a loss of two levels; and, in characteristic `0`, non-isomorphic
+fields with a filtered isomorphism of the abelianizations of their absolute Galois groups.
 
 ## Layout
 
@@ -24,7 +25,8 @@ in positive characteristic, with a loss of two levels.
     the maximal `p`-extension, Artin–Schreier extensions, and the restriction of an isomorphism of
     absolute Galois groups to a subextension;
   - `Ramification/`: upper ramification groups inside the absolute Galois group, inertia, Herbrand
-    functions, and the ramification of Artin–Schreier extensions;
+    functions, Hasse–Arf for the abelianization, and the ramification of Artin–Schreier
+    extensions;
   - `LaurentSeries/`: Artin–Schreier rigidity of Laurent series fields, substitution charts,
     Cartier's identity and the residue of a trace;
   - `WittVector/`: Witt vectors over rings of characteristic `p` and over finite fields;
@@ -61,6 +63,9 @@ in positive characteristic, with a loss of two levels.
     automorphism of the tilt back to the fields, through the cyclotomic character;
   - `ProP.lean` and `ProP/`: the theorem for maximal pro-`p` quotients;
   - `Reduction.lean` and `Reduction/`: the theorem for absolute Galois groups from it.
+  - `Abelian/`: the fields `ℚ₅(√5)` and `ℚ₅(√10)`, not isomorphic, whose unit groups are
+    isomorphic with their filtrations through the logarithm, so that local class field theory gives
+    a filtered isomorphism of the abelianizations of their absolute Galois groups.
 - `docs/`: the conventions the repository is written to: `convention-formalization-project.md`
   for the layout, the Challenge and Main pair, imports, naming, and building;
   `convention-documentation.md` for docstrings and citations; `convention-comments.md` for the

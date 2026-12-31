@@ -62,8 +62,8 @@ classification:
   msc2020: ["11S20", "11S15"]
 
 status:
-  scope: "Draft: the targets are stated in Challenge.lean; seven are proved, and checked by Comparator in CI: Abrashkin's theorem for the absolute Galois groups and for the maximal pro-p quotients, in positive characteristic and in characteristic 0, the latter through the field of norms, for the maximal pro-p quotients, the theorem in either characteristic and the isomorphism of the fields it gives, and the strong m-step solvable theorem in positive characteristic, with a loss of two levels."
-  sorry_count: 6
+  scope: "Draft: the targets are stated in Challenge.lean; eight are proved, and checked by Comparator in CI: Abrashkin's theorem for the absolute Galois groups and for the maximal pro-p quotients, in positive characteristic and in characteristic 0, the latter through the field of norms, for the maximal pro-p quotients, the theorem in either characteristic and the isomorphism of the fields it gives, the strong m-step solvable theorem in positive characteristic, with a loss of two levels, and, in characteristic 0, the existence of non-isomorphic fields with a filtered isomorphism of the abelianizations."
+  sorry_count: 5
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
@@ -98,6 +98,11 @@ status:
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
     - declaration: "LocalFieldReconstruction.StrongMStepSolvable.exists_ringEquiv_eq_conjugate_of_isFiltered_of_ringChar_ne_zero"
+      file: "LocalFieldReconstruction/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LocalFieldReconstruction.WeakMStepSolvable.exists_isFiltered_not_nonempty_ringEquiv"
       file: "LocalFieldReconstruction/Main.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]

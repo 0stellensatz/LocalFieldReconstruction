@@ -5,6 +5,7 @@ public import TauCeti.NumberTheory.LocalField.Herbrand.AbsoluteFiltration
 public import LocalFieldReconstruction.Basic
 public import LocalFieldReconstruction.EqualChar.ProP.Theorem
 public import LocalFieldReconstruction.EqualChar.Solvable.Theorem
+public import LocalFieldReconstruction.MixedChar.Abelian.Counterexample
 public import LocalFieldReconstruction.MixedChar.ProP
 
 /-!
@@ -475,6 +476,14 @@ Implementation notes:
   pth root of unity, the same residue degree 1 and the same ramification index 2, so their
   abelianizations, Ẑ × 𝔽_pˣ × U¹ through a choice of uniformizer, are isomorphic as filtered groups;
   they are not isomorphic.
+* The proof takes p = 5 and u = 2, so `K₀` is ℚ₅(√5) and `K₁` is ℚ₅(√10)
+  (`LocalFieldReconstruction.MixedChar.exists_isFiltered_not_nonempty_ringEquiv`), and does not
+  need the classification of filtered modules: since the ramification index 2 is less than p - 1,
+  the logarithm carries U(K, n) onto the nth power of the maximal ideal for every n ≥ 1, and the
+  ℚ₅-linear map a + b√5 ↦ a + b√10 preserves the valuation. Local class field theory for the
+  profinite completions of `K₀ˣ` and `K₁ˣ`, and the Hasse–Arf theorem for the upper filtration at
+  non-integral indices, then give the filtered isomorphism of abelianizations. The two fields are
+  not isomorphic since 5 is not a square in ℚ₅(√10).
 * The filtered isomorphisms of the source respect the upper ramification groups of every index
   `v ≥ 0`, which `hα` asks. In equal characteristic the filtration is not used, and `α` enters only
   through the isomorphism `SolvableQuotient.lowerEquiv α` it induces at level `1`.
@@ -512,7 +521,7 @@ theorem exists_isFiltered_not_nonempty_ringEquiv :
             (solvableFiltration K₀ 1 v).map (α : SolvableQuotient K₀ 1 →* SolvableQuotient K₁ 1) =
               solvableFiltration K₁ 1 v) ∧
         ¬ Nonempty (K₀ ≃+* K₁) :=
-  sorry
+  MixedChar.exists_isFiltered_not_nonempty_ringEquiv
 
 /-- A mixed-characteristic local field `K₀` and a local field `K₁` with a filtered isomorphism
 `SolvableQuotient K₀ 2 ≃ₜ* SolvableQuotient K₁ 2` are isomorphic
