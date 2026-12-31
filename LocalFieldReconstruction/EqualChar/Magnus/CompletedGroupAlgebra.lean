@@ -291,7 +291,7 @@ omit [TotallyDisconnectedSpace Γ] in
 /-- For generators `τ x` with coefficients at the letters `Pi.single x 1`, the extension of `ρ`
 after the evaluation at the `of ℤ_[p] Γ (τ x) - 1` is an automorphism of word series, by the
 automorphism criterion. -/
-private theorem bijective_comp_magnusSubst [DecidableEq ι] (hρ : IsMagnusEmbedding ρ)
+theorem bijective_comp_magnusSubst [DecidableEq ι] (hρ : IsMagnusEmbedding ρ)
     (hΓ : IsProP p Γ) {τ : ι → Γ} (hτ : Tendsto τ cofinite (𝓝 1))
     (hτ' : ∀ x, magnusLinear ρ hρ.constantCoeff_eq_one (τ x) =
       Multiplicative.ofAdd (Pi.single x 1)) :

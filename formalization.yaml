@@ -62,8 +62,8 @@ classification:
   msc2020: ["11S20", "11S15"]
 
 status:
-  scope: "Draft: the targets are stated in Challenge.lean; six are proved, and checked by Comparator in CI: Abrashkin's theorem for the absolute Galois groups and for the maximal pro-p quotients, in positive characteristic and in characteristic 0, the latter through the field of norms, and, for the maximal pro-p quotients, the theorem in either characteristic and the isomorphism of the fields it gives."
-  sorry_count: 7
+  scope: "Draft: the targets are stated in Challenge.lean; seven are proved, and checked by Comparator in CI: Abrashkin's theorem for the absolute Galois groups and for the maximal pro-p quotients, in positive characteristic and in characteristic 0, the latter through the field of norms, for the maximal pro-p quotients, the theorem in either characteristic and the isomorphism of the fields it gives, and the strong m-step solvable theorem in positive characteristic, with a loss of two levels."
+  sorry_count: 6
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
@@ -97,6 +97,11 @@ status:
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
+    - declaration: "LocalFieldReconstruction.StrongMStepSolvable.exists_ringEquiv_eq_conjugate_of_isFiltered_of_ringChar_ne_zero"
+      file: "LocalFieldReconstruction/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
 
 automation:
   methods:
@@ -104,7 +109,7 @@ automation:
       models: ["claude-opus-5-5"]
       framework: "Claude Code"
       tool_setup: "lean-lsp-mcp"
-      prompting_notes: "Statements drafted by an agent from questions posed by the author. The proof of Abrashkin's theorem in positive characteristic written by agents from a blueprint of Abrashkin 2010, each file implemented, reviewed, and checked for faithfulness to the paper by separate agents; gaps in the paper were repaired on paper before they were formalized. The proof in characteristic 0 written the same way, from a blueprint reducing it to the one in positive characteristic through Wintenberger's field of norms, realized inside the tilt of the completed algebraic closure of Q_p."
+      prompting_notes: "Statements drafted by an agent from questions posed by the author. The proof of Abrashkin's theorem in positive characteristic written by agents from a blueprint of Abrashkin 2010, each file implemented, reviewed, and checked for faithfulness to the paper by separate agents; gaps in the paper were repaired on paper before they were formalized. The proof in characteristic 0 written the same way, from a blueprint reducing it to the one in positive characteristic through Wintenberger's field of norms, realized inside the tilt of the completed algebraic closure of Q_p. The strong m-step solvable theorem in positive characteristic, which appears in no publication, written the same way from an original proof: it adapts the method of Abrashkin 2010, §§3, 5, 6 to the class-two quotients of the finite levels and glues by compactness."
 
 review:
   status: unchecked

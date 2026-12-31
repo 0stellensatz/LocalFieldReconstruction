@@ -304,6 +304,84 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [CharP K p] {N0 : ℕ} [Algebra (ZMod p) 𝓀[K]]
   (d : MagnusData K p N0)
 
+/-- Let `d` be Magnus data whose basis is the trace basis (`hα : ⇑d.α = traceBasis d.hN`), `f` an
+algebra endomorphism of Abrashkin's algebra and `T` a linear endomorphism of
+`ArtinSchreierQuotient K p` such that the coefficient modulo `p` at the letter `y` of the image
+under `f` of `X x` is the coordinate at `x` of the image under `T` of the class of the letter
+element of `y` (`hf`). Then the residues of the one-letter coefficients of the image of
+`D d.hN a 0` under `f`, extended to the Witt vectors of `𝓀[K]`, are the values at the classes of the
+letter elements of the coordinate of index `a` composed with `T`
+([Abrashkin 2010, §2.3][Abrashkin2010], [Abrashkin 2010, §5][Abrashkin2010]). -/
+theorem residueLinearCoeff_baseChange_D_of_linearModP_X (hα : ⇑d.α = traceBasis d.hN)
+    (f : magnusAlgebra p N0 →ₐ[ℤ_[p]] magnusAlgebra p N0)
+    (T : ArtinSchreierQuotient K p →ₗ[ZMod p] ArtinSchreierQuotient K p)
+    (hf : ∀ x y, linearModP (f (X x)) y =
+      (asBasis d.hπ (WittVector.basisResidue d.α)
+        (WittVector.trace_coeff_zero_eq_one d.hN d.hα₀)).repr
+        (T (asBasis d.hπ (WittVector.basisResidue d.α)
+          (WittVector.trace_coeff_zero_eq_one d.hN d.hα₀) y)) x)
+    (a : PrimeToPNat p) :
+    residueLinearCoeff (baseChange d.hN f (D d.hN a 0)) =
+      magnusDual d.hπ (WittVector.basisResidue d.α)
+        (WittVector.trace_coeff_zero_eq_one d.hN d.hα₀) 𝓀[K]
+        (artinSchreierQuotientCoord d.hπ a ∘ₗ T) := by
+  funext y
+  rw [residueLinearCoeff_baseChange_D, Finset.sum_apply, magnusDual_apply, LinearMap.comp_apply,
+    ← asBasis_apply d.hπ (WittVector.basisResidue d.α)
+      (WittVector.trace_coeff_zero_eq_one d.hN d.hα₀),
+    artinSchreierQuotientCoord_eq_sum d.hπ (WittVector.basisResidue d.α)
+      (WittVector.trace_coeff_zero_eq_one d.hN d.hα₀)]
+  refine Finset.sum_congr rfl fun r _ ↦ ?_
+  rw [Pi.smul_apply, Function.comp_apply, smul_eq_mul, hf, WittVector.basisResidue_apply, hα,
+    mul_comm, RingHom.ext_zmod (algebraMap (ZMod p) 𝓀[K]) (ZMod.castHom (dvd_refl p) 𝓀[K])]
+
+/-- Under the hypotheses of
+`LocalFieldReconstruction.residueLinearCoeff_baseChange_D_of_linearModP_X`, the residue of the
+coefficient at the letter `DLetter.mk b' m` of the image of `D d.hN a 0` under `f`, extended to the
+Witt vectors of `𝓀[K]`, is the coordinate, in the sense of `LocalFieldReconstruction.dCoord`, at
+the generator `D d.hN b' m` of the family of the values at the classes of the letter elements of the
+coordinate of index `a` composed with `T` ([Abrashkin 2010, §2.3][Abrashkin2010],
+[Abrashkin 2010, §5][Abrashkin2010]). -/
+theorem coeff_zero_dCoeff_baseChange_of_linearModP_X (hα : ⇑d.α = traceBasis d.hN)
+    (f : magnusAlgebra p N0 →ₐ[ℤ_[p]] magnusAlgebra p N0)
+    (T : ArtinSchreierQuotient K p →ₗ[ZMod p] ArtinSchreierQuotient K p)
+    (hf : ∀ x y, linearModP (f (X x)) y =
+      (asBasis d.hπ (WittVector.basisResidue d.α)
+        (WittVector.trace_coeff_zero_eq_one d.hN d.hα₀)).repr
+        (T (asBasis d.hπ (WittVector.basisResidue d.α)
+          (WittVector.trace_coeff_zero_eq_one d.hN d.hα₀) y)) x)
+    (a b' : PrimeToPNat p) (m : ZMod N0) :
+    (dCoeff d.hN (FreeMonoid.of (DLetter.mk b' m)) (baseChange d.hN f (D d.hN a 0))).coeff 0 =
+      dCoord d.hN (magnusDual d.hπ (WittVector.basisResidue d.α)
+        (WittVector.trace_coeff_zero_eq_one d.hN d.hα₀) 𝓀[K]
+        (artinSchreierQuotientCoord d.hπ a ∘ₗ T)) b' m := by
+  rw [coeff_zero_dCoeff_of_mk, residueLinearCoeff_baseChange_D_of_linearModP_X d hα f T hf]
+
+/-- Under the hypotheses of
+`LocalFieldReconstruction.residueLinearCoeff_baseChange_D_of_linearModP_X`, the coefficient of index
+`n` of the expansion in the powers of the Frobenius of the map sending `x : 𝓀[K]` to the coordinate
+of index `a` of the image under `T` of the class of the monomial of exponent `b'` and coefficient
+`x` is the residue of the coefficient at the letter `DLetter.mk b' ((n : ℕ) : ZMod N0)` of the image
+of `D d.hN a 0` under `f`, extended to the Witt vectors of `𝓀[K]`
+([Abrashkin 2010, §2.3][Abrashkin2010], [Abrashkin 2010, §5][Abrashkin2010]). -/
+theorem frobeniusCoeff_eq_coeff_zero_dCoeff_baseChange_of_linearModP_X
+    (hα : ⇑d.α = traceBasis d.hN) (f : magnusAlgebra p N0 →ₐ[ℤ_[p]] magnusAlgebra p N0)
+    (T : ArtinSchreierQuotient K p →ₗ[ZMod p] ArtinSchreierQuotient K p)
+    (hf : ∀ x y, linearModP (f (X x)) y =
+      (asBasis d.hπ (WittVector.basisResidue d.α)
+        (WittVector.trace_coeff_zero_eq_one d.hN d.hα₀)).repr
+        (T (asBasis d.hπ (WittVector.basisResidue d.α)
+          (WittVector.trace_coeff_zero_eq_one d.hN d.hα₀) y)) x)
+    (a b' : PrimeToPNat p) (n : Fin N0) :
+    frobeniusCoeff p N0 d.hN (artinSchreierQuotientCoord d.hπ a ∘ₗ T ∘ₗ
+        artinSchreierQuotientMonomial d.π b') n =
+      (dCoeff d.hN (FreeMonoid.of (DLetter.mk b' ((n : ℕ) : ZMod N0)))
+        (baseChange d.hN f (D d.hN a 0))).coeff 0 := by
+  rw [coeff_zero_dCoeff_baseChange_of_linearModP_X d hα f T hf,
+    ← frobeniusCoeff_comp_monomial d.hπ _ _ d.hN
+      (fun r ↦ by rw [WittVector.basisResidue_apply, hα]),
+    LinearMap.comp_assoc]
+
 /-- For an automorphism `g` of `ProPQuotient K p` and Magnus data `d` whose basis is the trace basis
 (`hα : ⇑d.α = traceBasis d.hN`), the residues of the one-letter coefficients of the image of
 `D d.hN a 0` under the automorphism induced by `g`, extended to the Witt vectors of `𝓀[K]`, are the
@@ -315,17 +393,9 @@ theorem residueLinearCoeff_baseChange_ramificationAlgEquiv_D (hα : ⇑d.α = tr
       magnusDual d.hπ (WittVector.basisResidue d.α)
         (WittVector.trace_coeff_zero_eq_one d.hN d.hα₀) 𝓀[K]
         (artinSchreierQuotientCoord d.hπ a ∘ₗ
-          artinSchreierTranspose p g.toContinuousMonoidHom) := by
-  funext y
-  rw [residueLinearCoeff_baseChange_D, Finset.sum_apply, magnusDual_apply, LinearMap.comp_apply,
-    ← asBasis_apply d.hπ (WittVector.basisResidue d.α)
-      (WittVector.trace_coeff_zero_eq_one d.hN d.hα₀),
-    artinSchreierQuotientCoord_eq_sum d.hπ (WittVector.basisResidue d.α)
-      (WittVector.trace_coeff_zero_eq_one d.hN d.hα₀)]
-  refine Finset.sum_congr rfl fun r _ ↦ ?_
-  rw [Pi.smul_apply, Function.comp_apply, smul_eq_mul, AlgEquiv.toAlgHom_apply,
-    linearModP_ramificationAlgEquiv_X, WittVector.basisResidue_apply, hα, mul_comm,
-    RingHom.ext_zmod (algebraMap (ZMod p) 𝓀[K]) (ZMod.castHom (dvd_refl p) 𝓀[K])]
+          artinSchreierTranspose p g.toContinuousMonoidHom) :=
+  residueLinearCoeff_baseChange_D_of_linearModP_X d hα _ _
+    (linearModP_ramificationAlgEquiv_X d d g) a
 
 /-- The coordinates modulo `p` of the automorphism induced by an automorphism `g` of
 `ProPQuotient K p`: for Magnus data `d` whose basis is the trace basis
@@ -343,8 +413,9 @@ theorem coeff_zero_dCoeff_baseChange_ramificationAlgEquiv (hα : ⇑d.α = trace
       dCoord d.hN (magnusDual d.hπ (WittVector.basisResidue d.α)
         (WittVector.trace_coeff_zero_eq_one d.hN d.hα₀) 𝓀[K]
         (artinSchreierQuotientCoord d.hπ a ∘ₗ
-          artinSchreierTranspose p g.toContinuousMonoidHom)) b' m := by
-  rw [coeff_zero_dCoeff_of_mk, residueLinearCoeff_baseChange_ramificationAlgEquiv_D d hα]
+          artinSchreierTranspose p g.toContinuousMonoidHom)) b' m :=
+  coeff_zero_dCoeff_baseChange_of_linearModP_X d hα _ _
+    (linearModP_ramificationAlgEquiv_X d d g) a b' m
 
 /-- For `N0 ≠ 0`, an automorphism `g` of `ProPQuotient K p` and Magnus data `d` whose basis is the
 trace basis (`hα : ⇑d.α = traceBasis d.hN`), the sum over `m : ZMod N0` of `x ^ p ^ m.val` times the
