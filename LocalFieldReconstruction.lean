@@ -122,6 +122,7 @@ public import LocalFieldReconstruction.LocalField.PadicStructure
 public import LocalFieldReconstruction.LocalField.PadicStructure.Norm
 public import LocalFieldReconstruction.LocalField.ResidueCard
 public import LocalFieldReconstruction.Main
+public import LocalFieldReconstruction.MixedChar.Abelian.Abelianization
 public import LocalFieldReconstruction.MixedChar.Abelian.RamifiedQuadratic
 public import LocalFieldReconstruction.MixedChar.Abelian.UnitGroup
 public import LocalFieldReconstruction.MixedChar.Characteristic
