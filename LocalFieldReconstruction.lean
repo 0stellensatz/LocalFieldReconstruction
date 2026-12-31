@@ -164,6 +164,7 @@ public import LocalFieldReconstruction.MixedChar.Untilt.Tate
 public import LocalFieldReconstruction.Ramification.AbsoluteSubgroup
 public import LocalFieldReconstruction.Ramification.AdditiveArtinSchreier
 public import LocalFieldReconstruction.Ramification.ArtinSchreierBreak
+public import LocalFieldReconstruction.Ramification.HasseArf
 public import LocalFieldReconstruction.Ramification.HerbrandExamples
 public import LocalFieldReconstruction.Ramification.HerbrandUpper
 public import LocalFieldReconstruction.Ramification.Inertia
