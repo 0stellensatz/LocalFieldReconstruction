@@ -640,11 +640,12 @@ variable (m : ℕ) (K₀ K₁ : Type)
 filtered isomorphism `α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3)`, from an
 equicharacteristic local field `K₀`, is induced by an isomorphism `θ` of algebraic closures
 extending a field isomorphism `f : K₀ ≃+* K₁`: whenever `α` maps the image of `σ` to that of `τ`,
-`conjugate hθ σ` and `τ` have the same image at level `m + 1`. The proof applies Abrashkin's
-method to the class-two quotients of the finite levels: the results on one field give, for each
-finite Galois extension fixed at level `m + 1`, an isomorphism onto its corresponding field that is
-equivariant with respect to `α`, and these glue by compactness
-([Abrashkin 2010, §§3, 5, 6][Abrashkin2010]). -/
+`conjugate hθ σ` and `τ` have the same image at level `m + 1`. The result appears in no
+publication; the proof here is original. It adapts the method of
+[Abrashkin 2010, §§3, 5, 6][Abrashkin2010] to the class-two quotients of the finite levels: the
+results on one field give, for each finite Galois extension fixed at level `m + 1`, an isomorphism
+onto its corresponding field that is equivariant with respect to `α`, and these glue by
+compactness. -/
 theorem exists_ringEquiv_eq_conjugate_of_isFiltered_of_ringChar_ne_zero (h₀ : ringChar K₀ ≠ 0)
     (α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3))
     (hα : ∀ v : TauCeti.LocalFieldsRamification.RamificationIndexDomain, 0 ≤ (v : ℝ) →

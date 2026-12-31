@@ -13,7 +13,9 @@ Let `K₀` be a local field of characteristic `p > 0`, `K₁` a local field, and
 `α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3)` an isomorphism that maps the
 ramification filtrations onto each other. This file proves that the isomorphism of the quotients of
 level `m + 1` that `α` induces is induced by an isomorphism of fields: the equal-characteristic
-counterpart of the strong bi-anabelian theorem of Hyeon, with a loss of two levels.
+counterpart of the strong bi-anabelian theorem of Hyeon, with a loss of two levels. The result
+appears in no publication; the proof here is original, an adaptation of the method of
+[Abrashkin 2010, §§3, 5, 6][Abrashkin2010] to the class-two quotients of the finite levels.
 
 The proof reduces to an automorphism `α` of `SolvableQuotient E (m + 3)` for one local field `E`
 (`LocalFieldReconstruction.exists_ringEquiv_eq_conjugate_of_isFiltered_of_automorphism`). For a
@@ -23,7 +25,7 @@ corresponding field `N'`, compatible with the inclusions of the levels and with 
 Galois group. Their compatible system is of Galois type, through the realization of the class-two
 automorphisms on Abrashkin's algebra and the paper's results on one field, and its normalizing
 family gives, at the level `0`, an isomorphism `N ≃+* N'` that is equivariant with respect to `α`.
-These isomorphisms glue by compactness ([Abrashkin 2010, §§3, 5, 6][Abrashkin2010]).
+These isomorphisms glue by compactness.
 
 ## Main statements
 
@@ -75,8 +77,8 @@ a ring isomorphism `μ` of `N` onto `solvableCorrespondingField α N` that is eq
 to `α`: whenever `α` maps the class of `σ` to that of `τ`, `μ` turns the action of `σ` into that of
 `τ`. It is, at the level `0`, the inverse of the normalizing family of the compatible system of the
 isomorphisms `classTwoTowerEquiv` of the class-two quotients of the levels of the two unramified
-towers; their naturality with respect to the Galois group makes this family equivariant
-([Abrashkin 2010, §6][Abrashkin2010]). -/
+towers; their naturality with respect to the Galois group makes this family equivariant. The
+normalizing family adapts the field isomorphism of [Abrashkin 2010, §6][Abrashkin2010]. -/
 theorem exists_ringEquiv_solvableCorrespondingField_equivariant
     {α : SolvableQuotient E (m + 3) ≃ₜ* SolvableQuotient E (m + 3)}
     (hα : ∀ v : RamificationIndexDomain, 0 ≤ (v : ℝ) →
@@ -164,8 +166,7 @@ filtration onto itself, the automorphism of `SolvableQuotient E (m + 1)` that `�
 induced by an automorphism of `AlgebraicClosure E` that extends an automorphism of `E`. The
 equivariant isomorphisms of
 `LocalFieldReconstruction.exists_ringEquiv_solvableCorrespondingField_equivariant` glue
-(`LocalFieldReconstruction.exists_ringEquiv_eq_conjugate_of_forall_exists_equivariant`)
-([Abrashkin 2010, §6][Abrashkin2010]). -/
+(`LocalFieldReconstruction.exists_ringEquiv_eq_conjugate_of_forall_exists_equivariant`). -/
 theorem exists_ringEquiv_eq_conjugate_of_isFiltered_of_charP
     (α' : SolvableQuotient E (m + 3) ≃ₜ* SolvableQuotient E (m + 3))
     (hα' : ∀ v : RamificationIndexDomain, 0 ≤ (v : ℝ) →
@@ -185,8 +186,8 @@ theorem exists_ringEquiv_eq_conjugate_of_isFiltered_of_charP
 `α : SolvableQuotient K₀ (m + 3) ≃ₜ* SolvableQuotient K₁ (m + 3)`, from a local field `K₀` of
 positive characteristic, is induced by an isomorphism of algebraic closures extending a field
 isomorphism `K₀ ≃+* K₁`. It reduces to the case of an automorphism,
-`LocalFieldReconstruction.exists_ringEquiv_eq_conjugate_of_isFiltered_of_charP`
-([Abrashkin 2010, §6][Abrashkin2010]). -/
+`LocalFieldReconstruction.exists_ringEquiv_eq_conjugate_of_isFiltered_of_charP`. The result
+appears in no publication. -/
 theorem strongSolvableTheorem (m : ℕ) (K₀ K₁ : Type)
     [Field K₀] [ValuativeRel K₀] [TopologicalSpace K₀] [IsNonarchimedeanLocalField K₀]
     [Field K₁] [ValuativeRel K₁] [TopologicalSpace K₁] [IsNonarchimedeanLocalField K₁]
