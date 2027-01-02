@@ -20,6 +20,11 @@ rm -rf "$out" && mkdir -p "$out"
 # `Challenge.lean` is left out: it has no docstrings, and the names of the Solution.
 git ls-files '*.lean' ':!Challenge.lean' | sed 's/\.lean$//' | while read -r path; do
   printf '%s %s\n' "${path//\//.}" "$url/$path.lean"
-done | xargs -P "${JOBS:-2}" -L 1 sh -c \
-  'lake env "$0" single --build "$1" "$2" api-docs.db "$3"' "$bin" "$out"
+done > "$out/modules"
+document() {
+  xargs -P "$1" -L 1 sh -c 'lake env "$0" single --build "$1" "$2" api-docs.db "$3"' "$bin" "$out"
+}
+# The first module goes alone: processes that create the database at the same time can fail.
+head -n 1 "$out/modules" | document 1
+tail -n +2 "$out/modules" | document "${JOBS:-2}"
 "$bin" fromDb --build "$out" "$out/api-docs.db"
