@@ -123,7 +123,6 @@ public import LocalFieldReconstruction.LocalField.PadicStructure
 public import LocalFieldReconstruction.LocalField.PadicStructure.Norm
 public import LocalFieldReconstruction.LocalField.ResidueCard
 public import LocalFieldReconstruction.LocalField.TameCharacter
-public import LocalFieldReconstruction.Main
 public import LocalFieldReconstruction.MixedChar.Abelian.Abelianization
 public import LocalFieldReconstruction.MixedChar.Abelian.Counterexample
 public import LocalFieldReconstruction.MixedChar.Abelian.RamifiedQuadratic

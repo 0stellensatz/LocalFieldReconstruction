@@ -1,6 +1,7 @@
-# Checks with Comparator that `Main.lean` proves what `Challenge.lean` states, for the targets in
-# `comparator.json`, with no axiom beyond the three it permits. It runs on the same events as the
-# build (`build.yml`), as a check of its own, and takes about half an hour.
+# Checks with Comparator that `Solution.lean` proves what `Challenge.lean` states, for the targets in
+# `comparator.json`, with no axiom beyond the three it permits, and that the proofs pass Lean's kernel
+# and the independent ones of the toolchain, con-ron and, when it has it, NanoDa. It runs on the
+# same events as the build (`build.yml`), as a check of its own.
 name: Comparator
 
 on:
@@ -21,7 +22,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Free disk space
         run: |
@@ -38,7 +39,7 @@ jobs:
 
       # elan and the Mathlib cache only, and no `.lake` from the GitHub cache: nothing of this
       # package comes from outside the sandbox.
-      - uses: leanprover/lean-action@v1
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
         with:
           auto-config: false
           use-mathlib-cache: true
@@ -49,15 +50,30 @@ jobs:
 
       # The sandboxed build reads no download cache, so Tau Ceti's outputs are restored into its
       # package first, for the modules imported here and what they import. Nothing of this package
-      # is built outside the sandbox. Before the Tau Ceti fork pin, the whole library was restored,
-      # which with the fork would compile all 375 modules downstream of its changed file:
-      #   lake build TauCeti
+      # is built outside the sandbox: with no module to restore, `lake build` must not run at all,
+      # since without a target it builds this package.
       - name: Get the Tau Ceti outputs
         run: |
-          lake cache get --package=TauCeti
           mods=$(grep -rhoE --include='*.lean' '^(public )?(meta )?import (all )?TauCeti(\.[^ ]+)*' \
-            LocalFieldReconstruction | awk '{print "+" $NF}' | sort -u)
-          lake build $mods
+            LocalFieldReconstruction Challenge.lean Solution.lean | awk '{print "+" $NF}' | sort -u)
+          if [ -n "$mods" ]; then
+            lake cache get --package=TauCeti
+            lake build $mods
+          fi
 
+      # The other kernels come with the toolchain. They are added to a copy of the configuration,
+      # since Palomar, which adds them itself, rejects a `comparator.json` that names them. Lean
+      # leaves NanoDa out of its releases from v4.38.0-rc1 on, until NanoDa follows its changes to
+      # the kernel (leanprover/lean4#16903); it runs again once a toolchain has it.
       - name: Comparator
-        run: lake comparator
+        run: |
+          bin="$(lean --print-prefix)/bin"
+          kernels=$(jq -n --arg bin "$bin" '{"con-ron": [$bin + "/con-ron"]}')
+          if [ -x "$bin/nanoda_bin" ]; then
+            kernels=$(jq --arg bin "$bin" '.nanoda = [$bin + "/nanoda_bin"]' <<< "$kernels")
+          else
+            echo "::warning::This toolchain has no NanoDa; the proofs are checked by Lean's kernel and con-ron."
+          fi
+          jq --argjson kernels "$kernels" '.external_kernels = $kernels' comparator.json \
+            > "$RUNNER_TEMP/comparator.json"
+          lake comparator --config "$RUNNER_TEMP/comparator.json"

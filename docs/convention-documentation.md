@@ -69,7 +69,7 @@ This is a menu, not a checklist: take the headings that apply and leave the rest
   ```
 
   This replaces the older habit of opening the docstring with a bold marker. The content of the statement comes first and the provenance last, so the hover text reads as mathematics rather than as a catalog entry. An unnumbered claim taken from running text cites the page in the same slot—`([Serre 1978, p.5][Serre1978])`.
-- The file's `## References` section lists every work cited in it, **spelled out in full** and not only by key—the project is not built by `doc-gen`, so a bare key resolves to nothing for a reader who does not have the bibliography at hand:
+- The file's `## References` section lists every work cited in it, **spelled out in full** and not only by key—`doc-gen` is given no bibliography here, so a bare key resolves to nothing for a reader who does not have the bibliography at hand:
 
   ```lean
   /-!
@@ -90,5 +90,5 @@ Do not record in a docstring what the code already says (the binder list, the `s
 
 - **Declarations are named by what they state**, as Mathlib names them, not after a source's labels or a question's parts (`./convention-formalization-project.md` § *Namespaces and naming*); a declaration formalizing a source's result cites it instead (*Citing other works*).
 - **A question's target** states the conjectured answer to one part of the question; its docstring says so in one sentence, with its citation when the question comes from the literature (`./convention-formalization-project.md` § *Question targets*).
-- **Docstrings live in `Main.lean` and the subject modules, never in `Challenge.lean`**: a target is documented where it is proved, and the Challenge is its bare statement.
+- **Docstrings live in `Solution.lean` and the subject modules, never in `Challenge.lean`**: a target is documented where it is proved, and the Challenge is its bare statement.
 - The informal proof a body follows is its blueprint, not documentation: the body's structure follows its steps, and a `-- step 3` comment at each is enough to keep them aligned. The comment names the step, never where the informal proof is written.

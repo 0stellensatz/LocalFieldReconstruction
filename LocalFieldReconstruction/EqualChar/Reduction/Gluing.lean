@@ -15,7 +15,7 @@ each `N` in `𝓕` an isomorphism `Θ N : AlgebraicClosure K₀ ≃+* AlgebraicC
 (`LocalFieldReconstruction.IsASCompatible`), as the theorem for maximal pro-`p` quotients provides.
 This file shows that `α` is then conjugation by an isomorphism of algebraic closures extending one
 of `K₀` onto `K₁`, which is the conclusion of the theorem for absolute Galois groups in
-characteristic `p` stated in `LocalFieldReconstruction/Main.lean`.
+characteristic `p` stated in `Solution.lean`.
 
 By compatibility (`LocalFieldReconstruction.eq_of_isASCompatible_of_le_of_le`), the isomorphisms for
 `N ≤ M` agree on `N`, so, through a common upper bound in `𝓕`, those for any two members agree on

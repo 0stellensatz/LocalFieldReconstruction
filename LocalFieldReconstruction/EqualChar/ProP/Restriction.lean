@@ -458,8 +458,7 @@ filtration of `ProPQuotient K p` at every positive index `w` onto that of
 second the part in `proPFixingSubgroup (proPCorrespondingField g K) p` of that of
 `ProPQuotient E₁ p` at `herbrand E₁ (proPCorrespondingField g K) w`, the same index; `g` maps the
 one onto the other. This is the hypothesis `hg` of the theorem for maximal pro-`p` quotients in
-`LocalFieldReconstruction.Main`, for `K` and `proPCorrespondingField g K`
-([Abrashkin 2010, §6][Abrashkin2010]). -/
+`Solution`, for `K` and `proPCorrespondingField g K` ([Abrashkin 2010, §6][Abrashkin2010]). -/
 theorem map_proPSubgroupEquiv_proPFiltration (w : RamificationIndexDomain) (hw : 0 < (w : ℝ)) :
     (proPFiltration K p w).map (proPSubgroupEquiv g K hK :
         ProPQuotient K p →* ProPQuotient (proPCorrespondingField g K) p) =

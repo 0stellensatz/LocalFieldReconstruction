@@ -1,4 +1,4 @@
-# Builds every module, the Challenge included. Comparator runs apart from this, on the same events
+# Builds every module, the Challenge included, and the API documentation. Comparator runs apart from this, on the same events
 # (`comparator.yml`).
 name: Build
 
@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # Mathlib's and Tau Ceti's build outputs, with this project's, need more than the runner's
       # free space; the preinstalled SDKs below are not used here.
@@ -30,7 +30,7 @@ jobs:
           df -h /
 
       # elan and the Mathlib cache only: Tau Ceti's cache must come before the build.
-      - uses: leanprover/lean-action@v1
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
         with:
           auto-config: false
           use-mathlib-cache: true
@@ -44,3 +44,12 @@ jobs:
 
       - name: Build
         run: lake build
+
+      - name: Build the API documentation
+        run: scripts/build-docs.sh
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: api-docs
+          path: .lake/docs/doc
+          if-no-files-found: error

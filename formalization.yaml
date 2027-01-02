@@ -5,18 +5,19 @@ project:
   name: "LocalFieldReconstruction"
   description: "Statements on the anabelian reconstruction of local fields from their absolute Galois groups and the filtered maximal m-step solvable quotients of these groups."
   authors: ["Hyeon Seung-Hyeon"]
+  responsible_maintainers: ["Hyeon Seung-Hyeon"]
   license: "Apache-2.0"
 
 sources:
   - title: "Filtered automorphisms of the solvable quotients of the absolute Galois group of a local field"
     authors: ["Hyeon Seung-Hyeon"]
-    type: "original-proof"
+    type: "other"
     relationship: "other"
-    note: "Questions posed by the author; the formalization states them."
+    note: "Questions posed by the author; the formalization states them. The strong m-step solvable theorem in positive characteristic is new: it appears in no publication, and its proof here is original. The determination of a local field by its abelianization in positive characteristic, and its failure in characteristic 0 even with the filtration, are proved here too, with no claim that they are new."
   - title: "The m-step solvable anabelian geometry of mixed-characteristic local fields"
     authors: ["Hyeon Seung-Hyeon"]
     id: "J. Lond. Math. Soc. (2) 112 (2025), no. 6"
-    type: "article"
+    type: "paper"
     location: "Thms. 1.4, 1.5"
     relationship: "formalizes"
     note: "Thm. 1.4 is stated, and Thm. 1.5 as its existence part, the uniqueness in (i) and (ii) not being a target; the reconstruction target in equal characteristic is the counterpart of Thm. 1.5."
@@ -24,35 +25,35 @@ sources:
   - title: "A version of the Grothendieck conjecture for p-adic local fields"
     authors: ["Shinichi Mochizuki"]
     id: "Internat. J. Math. 8 (1997), no. 4, 499–506"
-    type: "article"
+    type: "paper"
     location: "Thm. 4.2"
     relationship: "formalizes"
     note: "The surjectivity is stated; the injectivity is not a target."
   - title: "Modified proof of a local analogue of the Grothendieck conjecture"
     authors: ["Victor A. Abrashkin"]
     id: "J. Théor. Nombres Bordeaux 22 (2010), no. 1, 1–50"
-    type: "article"
+    type: "paper"
     location: "Thm. A; p.2"
     relationship: "formalizes"
     note: "Thm. A for the maximal p-extensions, and the remark on p.2 extending it to the absolute Galois groups."
   - title: "A counterexample for the local analogy of a theorem by Iwasawa and Uchida"
     authors: ["Shuji Yamagata"]
     id: "Proc. Japan Acad. 52 (1976), no. 6, 276–278"
-    type: "article"
+    type: "paper"
     location: "Thm."
     relationship: "formalizes"
     note: "Non-isomorphic finite extensions of Q_p with isomorphic absolute Galois groups."
   - title: "On the characterization of local fields by their absolute Galois groups"
     authors: ["Moshe Jarden", "Jürgen Ritter"]
     id: "J. Number Theory 11 (1979), no. 1, 1–13"
-    type: "article"
+    type: "paper"
     location: "p.10"
     relationship: "formalizes"
     note: "Further examples of the same; cited with Yamagata's."
   - title: "Le corps des normes de certaines extensions infinies de corps locaux; applications"
     authors: ["Jean-Pierre Wintenberger"]
     id: "Ann. Sci. École Norm. Sup. (4) 16 (1983), no. 1, 59–89"
-    type: "article"
+    type: "paper"
     location: "§§2–3"
     relationship: "background"
     note: "The field of norms, through which Abrashkin's theorem in characteristic 0 is reduced to the one in positive characteristic."
@@ -68,47 +69,47 @@ status:
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
     - declaration: "LocalFieldReconstruction.Galois.exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero'"
-      file: "LocalFieldReconstruction/Main.lean"
+      file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
     - declaration: "LocalFieldReconstruction.Galois.exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero"
-      file: "LocalFieldReconstruction/Main.lean"
+      file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
     - declaration: "LocalFieldReconstruction.GaloisProP.exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero"
-      file: "LocalFieldReconstruction/Main.lean"
+      file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
     - declaration: "LocalFieldReconstruction.GaloisProP.exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero"
-      file: "LocalFieldReconstruction/Main.lean"
+      file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
     - declaration: "LocalFieldReconstruction.GaloisProP.exists_ringEquiv_eq_conjugate"
-      file: "LocalFieldReconstruction/Main.lean"
+      file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
     - declaration: "LocalFieldReconstruction.GaloisProP.nonempty_ringEquiv"
-      file: "LocalFieldReconstruction/Main.lean"
+      file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
     - declaration: "LocalFieldReconstruction.WeakMStepSolvable.nonempty_ringEquiv_of_ringChar_ne_zero"
-      file: "LocalFieldReconstruction/Main.lean"
+      file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
     - declaration: "LocalFieldReconstruction.StrongMStepSolvable.exists_ringEquiv_eq_conjugate_of_isFiltered_of_ringChar_ne_zero"
-      file: "LocalFieldReconstruction/Main.lean"
+      file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
     - declaration: "LocalFieldReconstruction.WeakMStepSolvable.exists_isFiltered_not_nonempty_ringEquiv"
-      file: "LocalFieldReconstruction/Main.lean"
+      file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"

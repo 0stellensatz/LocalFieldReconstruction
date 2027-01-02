@@ -86,7 +86,7 @@ characteristic of a residue field, and that `proPKernel K p` is Tau Ceti's `TauC
   `restrictEquiv α N` respects the upper ramification groups of positive index.
 * `LocalFieldReconstruction.map_proPRestrictEquiv_proPFiltration`: so does
   `proPRestrictEquiv α N p`, in the form of the hypothesis `hg` of the theorem for maximal pro-`p`
-  quotients in `LocalFieldReconstruction.Main`.
+  quotients in `Solution`.
 
 ## Implementation notes
 
@@ -469,8 +469,7 @@ theorem map_restrictEquiv_localAbsoluteUpperRamificationGroup
 /-- For `α` respecting the upper ramification groups of positive index, `proPRestrictEquiv α N p`
 maps the image of the upper ramification group of `N` of every positive index onto that of
 `correspondingField α N`: the hypothesis `hg` of the theorem for maximal pro-`p` quotients in
-`LocalFieldReconstruction.Main`, for `N` and `correspondingField α N`
-([Abrashkin 2010, Thm. A][Abrashkin2010]). -/
+`Solution`, for `N` and `correspondingField α N` ([Abrashkin 2010, Thm. A][Abrashkin2010]). -/
 theorem map_proPRestrictEquiv_proPFiltration
     (hα : ∀ v : RamificationIndexDomain, 0 < (v : ℝ) →
       (TauCeti.localAbsoluteUpperRamificationGroup K₀ v).map

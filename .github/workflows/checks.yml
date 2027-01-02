@@ -1,0 +1,39 @@
+# Checks what needs no build: the metadata, and the layout of the Lean files.
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  metadata:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # In the template itself the placeholders stand, and the schema rejects them.
+      - name: Check the metadata against the conventions
+        run: pipx run scripts/check-metadata.py ${{ github.event.repository.is_template && '--template' || '' }}
+      - name: Check formalization.yaml against its schema
+        if: ${{ !github.event.repository.is_template }}
+        run: |
+          pipx run check-jsonschema==0.40.0 \
+            --schemafile https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json \
+            $(git ls-files formalization.yaml 'palomar/*/formalization.yaml')
+
+  sources:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check the Lean files against the conventions
+        run: python3 scripts/check-sources.py

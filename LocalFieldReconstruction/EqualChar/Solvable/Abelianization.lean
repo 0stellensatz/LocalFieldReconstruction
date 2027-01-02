@@ -24,9 +24,9 @@ shows that `q₀ - 1` divides `q₁ - 1`, and symmetrically, so `q₀ = q₁`, a
 isomorphic (`LocalFieldReconstruction.nonempty_ringEquiv_of_natCard_residueField_eq`).
 
 The torsion subgroup of the abelianization, of order `q₀ - 1` by the reciprocity map, is how the
-implementation notes of `LocalFieldReconstruction.Main` read the order of the residue field off
-`α`. The characters used here see the same group without the reciprocity map: their values on tame
-inertia are the characters of its coinvariants under Frobenius, a cyclic group of order `q₀ - 1`.
+implementation notes of `Solution` read the order of the residue field off `α`. The characters used
+here see the same group without the reciprocity map: their values on tame inertia are the characters
+of its coinvariants under Frobenius, a cyclic group of order `q₀ - 1`.
 
 ## Main statements
 

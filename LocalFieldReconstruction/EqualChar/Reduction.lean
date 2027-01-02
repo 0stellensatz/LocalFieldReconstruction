@@ -65,19 +65,17 @@ rigidity asks (`LocalFieldReconstruction.eq_refl_of_forall_exists_mem_add_pow_su
 ## Implementation notes
 
 * `LocalFieldReconstruction.ProPTheorem` is the statement of the theorem for maximal pro-`p`
-  quotients for `K₀` of positive characteristic in `LocalFieldReconstruction/Main.lean`, quantified
-  over the two fields, in `Type` as there, so that `LocalFieldReconstruction/Main.lean` can import
-  this file and deduce its theorem for absolute Galois groups from its theorem for maximal pro-`p`
-  quotients. An intermediate field of `AlgebraicClosure K₀` with `K₀ : Type` is again in `Type`, so
-  the hypothesis applies to it.
+  quotients for `K₀` of positive characteristic in `Solution.lean`, quantified over the two fields,
+  in `Type` as there, so that `Solution.lean` can import this file and deduce its theorem for
+  absolute Galois groups from its theorem for maximal pro-`p` quotients. An intermediate field of
+  `AlgebraicClosure K₀` with `K₀ : Type` is again in `Type`, so the hypothesis applies to it.
 * The local-field structures on `N` and on `correspondingField α N` are Tau Ceti's, installed inside
   the proofs; `LocalFieldReconstruction.exists_ringEquiv_mk_restrictEquiv_eq_of_proPTheorem` takes
   any compatible ones as instance arguments, as
   `LocalFieldReconstruction.AbsoluteGaloisGroup.Restriction` does.
-* That `K₁` has characteristic `p` is not assumed, as `LocalFieldReconstruction/Main.lean` does not
-  assume it; it is read off the field isomorphism that the theorem for maximal pro-`p` quotients
-  gives for `N = ⊥`, before the Artin–Schreier compatibility, which is stated in characteristic `p`
-  on both sides, is proved.
+* That `K₁` has characteristic `p` is not assumed, as `Solution.lean` does not assume it; it is read
+  off the field isomorphism that the theorem for maximal pro-`p` quotients gives for `N = ⊥`, before
+  the Artin–Schreier compatibility, which is stated in characteristic `p` on both sides, is proved.
 * For `p ≠ 2`, the element `ρ` defining the family is `0`, and every finite Galois subextension
   contains it.
 
@@ -97,8 +95,8 @@ namespace LocalFieldReconstruction
 a proposition: every isomorphism `g : ProPQuotient K₀ p ≃ₜ* ProPQuotient K₁ p` respecting the upper
 ramification filtrations, for `K₀` of residue characteristic `p`, is induced by an isomorphism `θ`
 of algebraic closures extending a field isomorphism `f : K₀ ≃+* K₁`
-([Abrashkin 2010, Thm. A, §6][Abrashkin2010]). It is word for word the statement in
-`LocalFieldReconstruction/Main.lean`, quantified over `K₀` and `K₁`. -/
+([Abrashkin 2010, Thm. A, §6][Abrashkin2010]). It is word for word the statement in `Solution.lean`,
+quantified over `K₀` and `K₁`. -/
 def ProPTheorem : Prop :=
   ∀ (K₀ K₁ : Type) [Field K₀] [ValuativeRel K₀] [TopologicalSpace K₀]
     [IsNonarchimedeanLocalField K₀] [Field K₁] [ValuativeRel K₁] [TopologicalSpace K₁]

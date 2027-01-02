@@ -7,13 +7,13 @@ public import LocalFieldReconstruction.EqualChar.ProP.Characteristic
 # The strong `m`-step solvable theorem in equal characteristic, reduced to automorphisms
 
 Let `K₀` and `K₁` be nonarchimedean local fields, `K₀` of positive characteristic, and
-`α : SolvableQuotient K₀ n ≃ₜ* SolvableQuotient K₁ n` an isomorphism of topological groups, for
-some `1 ≤ n`, mapping `solvableFiltration K₀ n v` onto `solvableFiltration K₁ n v` for every
-`0 ≤ (v : ℝ)`. This file shows that `K₀` and `K₁` are isomorphic, and reduces the strong
-`m`-step solvable theorem in equal characteristic,
-`StrongMStepSolvable.exists_ringEquiv_eq_conjugate_of_isFiltered_of_ringChar_ne_zero` in
-`LocalFieldReconstruction.Main`, to the case where `K₁` is `K₀`, as
-[Abrashkin 2010, §6, p.44][Abrashkin2010] does for the maximal pro-`p` quotients.
+`α : SolvableQuotient K₀ n ≃ₜ* SolvableQuotient K₁ n` an isomorphism of topological groups, for some
+`1 ≤ n`, mapping `solvableFiltration K₀ n v` onto `solvableFiltration K₁ n v` for every
+`0 ≤ (v : ℝ)`. This file shows that `K₀` and `K₁` are isomorphic, and reduces the strong `m`-step
+solvable theorem in equal characteristic,
+`StrongMStepSolvable.exists_ringEquiv_eq_conjugate_of_isFiltered_of_ringChar_ne_zero` in `Solution`,
+to the case where `K₁` is `K₀`, as [Abrashkin 2010, §6, p.44][Abrashkin2010] does for the maximal
+pro-`p` quotients.
 
 Let `p` be the residue characteristic of `K₀`, which is its characteristic. Every continuous
 character of `Field.absoluteGaloisGroup K` with values in `Multiplicative (ZMod p)` is trivial on

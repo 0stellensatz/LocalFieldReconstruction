@@ -1,7 +1,7 @@
 name = "LocalFieldReconstruction"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["LocalFieldReconstruction"]
+defaultTargets = ["LocalFieldReconstruction", "Challenge", "Solution"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -27,5 +27,13 @@ rev = "v4.38.0-rc2+lfr2"
 
 [[lean_lib]]
 name = "LocalFieldReconstruction"
-# every module on its own, so that `Challenge.lean`, which the root never imports, is built too
+# every module on its own, so that one missing from the root module is built too
 globs = ["LocalFieldReconstruction.*"]
+
+# The two modules Comparator compares. They declare the same names, so neither imports the other,
+# and the library imports neither.
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

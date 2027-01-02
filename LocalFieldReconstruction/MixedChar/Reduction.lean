@@ -62,9 +62,9 @@ concludes.
 ## Implementation notes
 
 * `LocalFieldReconstruction.MixedChar.ProPTheorem₀` is the statement of the theorem for maximal
-  pro-`p` quotients for `K₀` of characteristic `0` in `LocalFieldReconstruction/Main.lean`,
-  quantified over the two fields, in `Type` as there, as `LocalFieldReconstruction.ProPTheorem` is
-  in positive characteristic.
+  pro-`p` quotients for `K₀` of characteristic `0` in `Solution.lean`, quantified over the two
+  fields, in `Type` as there, as `LocalFieldReconstruction.ProPTheorem` is in positive
+  characteristic.
 * The local-field structures on `N` and on `correspondingField α N` are Tau Ceti's, installed
   inside the proofs; the statements about one `N` take any compatible ones as instance arguments.
 * Nothing is assumed of `K₁`: the characteristic and residue characteristic of
@@ -90,8 +90,8 @@ namespace LocalFieldReconstruction.MixedChar
 proposition: every isomorphism `g : ProPQuotient K₀ p ≃ₜ* ProPQuotient K₁ p` respecting the upper
 ramification filtrations, for `K₀` of residue characteristic `p`, is induced by an isomorphism `θ`
 of algebraic closures extending a field isomorphism `f : K₀ ≃+* K₁`
-([Abrashkin 2010, Thm. A, §7][Abrashkin2010]). It is word for word the statement in
-`LocalFieldReconstruction/Main.lean`, quantified over `K₀` and `K₁`. -/
+([Abrashkin 2010, Thm. A, §7][Abrashkin2010]). It is word for word the statement in `Solution.lean`,
+quantified over `K₀` and `K₁`. -/
 def ProPTheorem₀ : Prop :=
   ∀ (K₀ K₁ : Type) [Field K₀] [ValuativeRel K₀] [TopologicalSpace K₀]
     [IsNonarchimedeanLocalField K₀] [Field K₁] [ValuativeRel K₁] [TopologicalSpace K₁]

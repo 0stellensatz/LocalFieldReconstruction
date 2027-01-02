@@ -1,6 +1,6 @@
 {
-    "challenge_module": "LocalFieldReconstruction.Challenge",
-    "solution_module": "LocalFieldReconstruction.Main",
+    "challenge_module": "Challenge",
+    "solution_module": "Solution",
     "theorem_names": [
         "LocalFieldReconstruction.Galois.exists_ringEquiv_eq_conjugate_of_ringChar_eq_zero'",
         "LocalFieldReconstruction.Galois.exists_ringEquiv_eq_conjugate_of_ringChar_ne_zero",

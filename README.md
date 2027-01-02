@@ -14,9 +14,9 @@ filtered isomorphism of the abelianizations of their absolute Galois groups.
 
 ## Layout
 
-- `LocalFieldReconstruction/Challenge.lean`: every target, stated over Mathlib and Tau Ceti alone,
-  each `sorry`, without documentation. This is the file to read against the literature.
-- `LocalFieldReconstruction/Main.lean`: the targets, documented; those not yet proved are `sorry`.
+- `Challenge.lean`: every target, stated over Mathlib and Tau Ceti alone, each `sorry`, without
+  documentation. This is the file to read against the literature.
+- `Solution.lean`: the targets, documented; those not yet proved are `sorry`.
 - `LocalFieldReconstruction/Basic.lean`: the definitions the targets are stated over.
 - Subjects shared by the targets, under `LocalFieldReconstruction/`:
   - `LocalField/`: local fields of characteristic `p` as Laurent series fields, `p`-bases, the
@@ -68,9 +68,11 @@ filtered isomorphism of the abelianizations of their absolute Galois groups.
     isomorphic with their filtrations through the logarithm, so that local class field theory gives
     a filtered isomorphism of the abelianizations of their absolute Galois groups.
 - `docs/`: the conventions the repository is written to: `convention-formalization-project.md`
-  for the layout, the Challenge and Main pair, imports, naming, and building;
+  for the layout, the Challenge and Solution pair, imports, naming, metadata, and building;
   `convention-documentation.md` for docstrings and citations; `convention-comments.md` for the
-  prose inside a comment. Read them before changing a file here.
+  prose inside a comment. They are copied from
+  [LeanTemplate](https://github.com/0stellensatz/LeanTemplate) and changed there. Read them before
+  changing a file here.
 
 ## Building
 
@@ -86,23 +88,26 @@ from source, which takes hours.
 For now Tau Ceti comes from a fork of its `v4.38.0-rc2` release with one proof changed, so that
 Comparator's kernel check fits on a standard runner (see `lakefile.toml`). The cache holds only the
 release's outputs, so `lake build` compiles the Tau Ceti modules that depend on the changed file,
-about 20 of those imported here.
+about 20 of those imported here. The pin goes back to Tau Ceti itself at its first release that fixes
+the proof (https://github.com/TauCetiProject/TauCeti/issues/75050).
 
 ## Checking with Comparator
 
-`lake comparator`, part of Lake since Lean v4.35, checks that `LocalFieldReconstruction/Main.lean`
-proves exactly what `LocalFieldReconstruction/Challenge.lean` states, using no axioms beyond
-`propext`, `Classical.choice`, and `Quot.sound`. Its configuration is `comparator.json`, whose
-`theorem_names` lists the targets proved so far. It runs on Linux only, since it sandboxes the build
-with `bwrap`:
+`lake comparator`, part of Lake since Lean v4.35, checks that `Solution.lean` proves
+exactly what `Challenge.lean` states, using no axioms beyond `propext`, `Classical.choice`, and
+`Quot.sound`. Its configuration is `comparator.json`, whose `theorem_names` lists the targets proved
+so far. It runs on Linux only, since it sandboxes the build with `bwrap`:
 
 ```bash
 lake comparator
 ```
 
-CI runs it on every push to `main` and every pull request (`.github/workflows/comparator.yml`), in
-about half an hour, as a check apart from the build (`.github/workflows/build.yml`). Both can also
-be run by hand from the Actions tab, on any branch.
+CI runs it on every push to `main` and every pull request (`.github/workflows/comparator.yml`), as a
+check apart from the build (`.github/workflows/build.yml`), and has the proofs checked by the
+independent kernels that come with the toolchain, con-ron and, when it has it, NanoDa, besides
+Lean's own. A third workflow, `checks.yml`, checks the metadata and the Lean files against the
+conventions. All can also be run by hand from the Actions tab, on any branch. Each build has the API
+documentation as an artifact, `api-docs`; `scripts/build-docs.sh` builds it locally.
 
 ## License
 
